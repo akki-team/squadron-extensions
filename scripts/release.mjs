@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { KEPT, buildRelease, entryOf, logoOf, releaseOf } from './catalog.mjs'
+import { KEPT, buildRelease, categoryOf, entryOf, logoOf, releaseOf } from './catalog.mjs'
 
 const { ID: id, TAG: tag, GITHUB_REPOSITORY: repo } = process.env
 const version = /^v(\d+\.\d+\.\d+)$/.exec(tag ?? '')?.[1]
@@ -35,7 +35,7 @@ async function previousVersions() {
 
 const release = buildRelease({ version, commit: meta.commit, archive: `${repository}/releases/download/${tag}/${file}`, sha256, manifest, changelog: meta.changelog })
 const versions = [release, ...(await previousVersions()).filter((r) => r.version !== version)].slice(0, KEPT)
-const catalog = entryOf({ id, name: manifest.name, description: manifest.description, logo: logoOf(path, manifest), repository, versions })
+const catalog = entryOf({ id, name: manifest.name, description: manifest.description, logo: logoOf(path, manifest), category: categoryOf(manifest), repository, versions })
 writeFileSync('out/catalog.json', JSON.stringify(catalog, null, 2) + '\n')
 
 const gh = (...args) => execFileSync('gh', [...args, '--repo', repo], { stdio: 'inherit' })

@@ -1,5 +1,28 @@
 {
   "api": 1,
+  "categories": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Themes",
+        "fr": "Thèmes"
+      }
+    },
+    {
+      "id": "forge",
+      "name": {
+        "en": "Forges",
+        "fr": "Forges"
+      }
+    },
+    {
+      "id": "tools",
+      "name": {
+        "en": "Tools",
+        "fr": "Outils"
+      }
+    }
+  ],
   "extensions": [
     {
       "id": "agent-office",
@@ -12,6 +35,7 @@
         "fr": "Vos agents au travail dans un bureau isométrique : une pièce par projet, leur état en direct, et les limites de Claude sur un mur d’état"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNhMzIzOCIvPjxwYXRoIGQ9Ik01IDE4bDgtNCA4IDQtOCA0eiIgZmlsbD0iI2M5YzJiNiIvPjxwYXRoIGQ9Ik01IDE4djRsOCA0di00eiIgZmlsbD0iIzhkODU5MCIvPjxwYXRoIGQ9Ik0yMSAxOHY0bC04IDR2LTR6IiBmaWxsPSIjNmE1ZTY2Ii8+PHBhdGggZD0iTTEzIDExbDctMy41IDcgMy41LTcgMy41eiIgZmlsbD0iI2U5ZTRkYyIvPjxwYXRoIGQ9Ik0xMyAxMXY4bDcgMy41di04eiIgZmlsbD0iI2E4YTE5NiIvPjxwYXRoIGQ9Ik0yNyAxMXY4bC03IDMuNXYtOHoiIGZpbGw9IiM3YTZlNzYiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjYiIHI9IjEuOCIgZmlsbD0iI0UwOEE1QiIvPjwvc3ZnPgo=",
+      "category": "tools",
       "repository": "https://github.com/akki-team/squadron-agent-office",
       "version": "0.2.0",
       "commit": "fe89f936f48c98c8389eb9bbe9fe63fb24e9c46a",
@@ -174,6 +198,7 @@
         "fr": "Les pull requests et les builds de pipelines de vos projets Azure DevOps dans Squadron : relire, commenter, fusionner"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFmOGJmZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMCA4Ljg3N0wyLjI0NyA1LjkxbDguNDA1LTMuNDE2Vi4wMjJsNy4zNyA1LjM5M0wyLjk2NiA4LjMzOHY4LjIyNUwwIDE1LjcwN3ptMjQtNC40NXYxNC42NTFsLTUuNzUzIDQuOS05LjMwMy0zLjA1N3YzLjA1NmwtNS45NzgtNy40MTYgMTUuMDU3IDEuNzk4VjUuNDE1eiIvPjwvc3ZnPgo=",
+      "category": "forge",
       "repository": "https://github.com/akki-team/squadron-azure",
       "version": "0.3.0",
       "commit": "e4ab816d77440f3b8f3ed8eab3e8417c3bae96a8",
@@ -433,6 +458,7 @@
         "fr": "Les pull requests et les runs Pipelines de vos projets Bitbucket Cloud dans Squadron : relire, commenter, fusionner"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI2ODRmZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNzggNS43NCkgc2NhbGUoLjA0KSIgZmlsbD0iI2ZmZiIgZD0iTTIyLjIgMzJBMTYgMTYgMCAwIDAgNiA0Ny44YTI2LjM1IDI2LjM1IDAgMCAwIC4yIDIuOGw2Ny45IDQxMi4xYTIxLjc3IDIxLjc3IDAgMCAwIDIxLjMgMTguMmgzMjUuN2ExNiAxNiAwIDAgMCAxNi0xMy40TDUwNSA1MC43YTE2IDE2IDAgMCAwLTEzLjItMTguMyAyNC41OCAyNC41OCAwIDAgMC0yLjgtLjJMMjIuMiAzMnptMjg1LjkgMjk3LjhoLTEwNGwtMjguMS0xNDdoMTU3LjNsLTI1LjIgMTQ3eiIvPjwvc3ZnPgo=",
+      "category": "forge",
       "repository": "https://github.com/akki-team/squadron-bitbucket",
       "version": "0.3.0",
       "commit": "f5cd0ff3ae4b29a1a84d1c3affc43943cd651d07",
@@ -696,6 +722,7 @@
         "fr": "Les pull requests et les runs GitHub Actions de vos projets GitHub dans Squadron : relire, commenter, fusionner"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI0MjkyZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYuMjUgNS45NSkgc2NhbGUoLjAzOTMpIiBmaWxsPSIjZmZmIiBkPSJNMjQ0LjggOEMxMDYuMSA4IDAgMTEzLjMgMCAyNTJjMCAxMTAuOSA2OS44IDIwNS44IDE2OS41IDIzOS4yIDEyLjggMi4zIDE3LjMtNS42IDE3LjMtMTIuMSAwLTYuMi0uMy00MC40LS4zLTYxLjQgMCAwLTcwIDE1LTg0LjctMjkuOCAwIDAtMTEuNC0yOS4xLTI3LjgtMzYuNiAwIDAtMjIuOS0xNS43IDEuNi0xNS40IDAgMCAyNC45IDIgMzguNiAyNS44IDIxLjkgMzguNiA1OC42IDI3LjUgNzIuOSAyMC45IDIuMy0xNiA4LjgtMjcuMSAxNi0zMy43LTU1LjktNi4yLTExMi4zLTE0LjMtMTEyLjMtMTEwLjUgMC0yNy41IDcuNi00MS4zIDIzLjYtNTguOS0yLjYtNi41LTExLjEtMzMuMyAyLjYtNjcuOSAyMC45LTYuNSA2OSAyNyA2OSAyNyAyMC01LjYgNDEuNS04LjUgNjIuOC04LjVzNDIuOCAyLjkgNjIuOCA4LjVjMCAwIDQ4LjEtMzMuNiA2OS0yNyAxMy43IDM0LjcgNS4yIDYxLjQgMi42IDY3LjkgMTYgMTcuNyAyNS44IDMxLjUgMjUuOCA1OC45IDAgOTYuNS01OC45IDEwNC4yLTExNC44IDExMC41IDkuMiA3LjkgMTcgMjIuOSAxNyA0Ni40IDAgMzMuNy0uMyA3NS40LS4zIDgzLjYgMCA2LjUgNC42IDE0LjQgMTcuMyAxMi4xQzQyOC4yIDQ1Ny44IDQ5NiAzNjIuOSA0OTYgMjUyIDQ5NiAxMTMuMyAzODMuNSA4IDI0NC44IDh6Ii8+PC9zdmc+Cg==",
+      "category": "forge",
       "repository": "https://github.com/akki-team/squadron-github",
       "version": "0.4.1",
       "commit": "227b040dc7af166da1780660043b0cf391415fa8",
@@ -1263,6 +1290,7 @@
         "fr": "Les merge requests et les pipelines de vos projets GitLab dans Squadron, sur gitlab.com ou votre propre serveur : relire, commenter, fusionner"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ZjNmQyNiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNzYgNS45KSBzY2FsZSguMDQpIiBmaWxsPSIjZmZmIiBkPSJNNTAzLjUgMjA0LjZMNTAyLjggMjAyLjhMNDMzLjEgMjEuMDJDNDMxLjcgMTcuNDUgNDI5LjIgMTQuNDMgNDI1LjkgMTIuMzhDNDIzLjUgMTAuODMgNDIwLjggOS44NjUgNDE3LjkgOS41N0M0MTUgOS4yNzUgNDEyLjIgOS42NTMgNDA5LjUgMTAuNjhDNDA2LjggMTEuNyA0MDQuNCAxMy4zNCA0MDIuNCAxNS40NkM0MDAuNSAxNy41OCAzOTkuMSAyMC4xMyAzOTguMyAyMi45TDM1MS4zIDE2Ni45SDE2MC44TDExMy43IDIyLjlDMTEyLjkgMjAuMTMgMTExLjUgMTcuNTkgMTA5LjYgMTUuNDdDMTA3LjYgMTMuMzUgMTA1LjIgMTEuNzIgMTAyLjUgMTAuN0M5OS44NiA5LjY3NSA5Ni45OCA5LjI5NSA5NC4xMiA5LjU4N0M5MS4yNiA5Ljg3OCA4OC41MSAxMC44MyA4Ni4wOCAxMi4zOEM4Mi44NCAxNC40MyA4MC4zMyAxNy40NSA3OC45MiAyMS4wMkw5LjI2NyAyMDIuOEw4LjU0MyAyMDQuNkMtMS40ODQgMjMwLjgtMi43MiAyNTkuNiA1LjAyMyAyODYuNkMxMi43NyAzMTMuNSAyOS4wNyAzMzcuMyA1MS40NyAzNTQuMkw1MS43NCAzNTQuNEw1Mi4zMyAzNTQuOEwxNTguMyA0MzQuM0wyMTAuOSA0NzRMMjQyLjkgNDk4LjJDMjQ2LjYgNTAwLjEgMjUxLjIgNTAyLjUgMjU1LjkgNTAyLjVDMjYwLjYgNTAyLjUgMjY1LjIgNTAwLjEgMjY4LjkgNDk4LjJMMzAwLjkgNDc0TDM1My41IDQzNC4zTDQ2MC4yIDM1NC40TDQ2MC41IDM1NC4xQzQ4Mi45IDMzNy4yIDQ5OS4yIDMxMy41IDUwNi4xIDI4Ni42QzUxNC43IDI1OS42IDUxMy41IDIzMC44IDUwMy41IDIwNC42eiIvPjwvc3ZnPgo=",
+      "category": "forge",
       "repository": "https://github.com/akki-team/squadron-gitlab",
       "version": "0.3.0",
       "commit": "c91d796602592c5966d6c7cd9262be93997f1de5",
@@ -1510,6 +1538,7 @@
         "fr": "Partage un artifact html avec votre équipe en app web Google Apps Script, avec un état que tout le monde modifie ensemble"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMSAxNiAyMSAxME0xMSAxNiAyMSAyMiIgc3Ryb2tlPSIjRkJCQzA0IiBzdHJva2Utd2lkdGg9IjIuNCIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMTAiIHI9IjMuNCIgZmlsbD0iI0VBNDMzNSIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTYiIHI9IjMuNCIgZmlsbD0iIzQyODVGNCIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMjIiIHI9IjMuNCIgZmlsbD0iIzM0QTg1MyIvPjwvc3ZnPgo=",
+      "category": "tools",
       "repository": "https://github.com/akki-team/squadron-google-workspace-share",
       "version": "0.3.0",
       "commit": "966d91b7c22999353555b8002a5488fd0595521d",
@@ -1719,6 +1748,7 @@
         "en": "Example extension written in Rust",
         "fr": "Extension d’exemple écrite en Rust"
       },
+      "category": "tools",
       "repository": "https://github.com/akki-team/squadron-extensions",
       "version": "1.1.0",
       "commit": "50555f791ed6c4b4aae81e8d48429f1dc6286c7f",
@@ -1832,6 +1862,7 @@
         "fr": "Le sprint en cours de vos projets Jira à côté de vos agents : lire un ticket, le mettre dans votre message ou en faire une consigne"
       },
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4NjhEQiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+Cg==",
+      "category": "tools",
       "repository": "https://github.com/akki-team/squadron-jira",
       "version": "0.8.0",
       "commit": "b62e779f33bff2dad0a2dfe6b01ca4a64bef89a9",

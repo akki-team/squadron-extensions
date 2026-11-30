@@ -2,7 +2,7 @@ name: Check
 
 on:
   pull_request:
-    paths: ['api/**', 'scripts/**', 'examples/**', '.github/workflows/**']
+    paths: ['api/**', 'scripts/**', 'examples/**', '.github/workflows/**', 'categories.json']
 
 permissions:
   contents: read
@@ -18,6 +18,16 @@ jobs:
       - name: Build the API
         run: cargo build --locked --target wasm32-wasip2
         working-directory: api
+      - name: Categories
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            import { categoryOf } from "./scripts/catalog.mjs"
+            const of = (d) => categoryOf(JSON.parse(readFileSync(`examples/${d}/extension.json`, "utf8")))
+            const cases = [["hello", "tools"], ["effect-snow", "theme"]]
+            for (const [d, want] of cases) if (of(d) !== want) throw new Error(`${d}: ${of(d)}, expected ${want}`)
+            if (categoryOf({ contributes: { forge: {} } }) !== "forge" || categoryOf({ category: "tools", contributes: { theme: {} } }) !== "tools") throw new Error("categoryOf")
+          '
       - name: Pack hello
         run: ID=hello VERSION=$(jq -r .version examples/hello/extension.json) SOURCE=. SUBDIR=examples/hello node scripts/pack.mjs
       - name: Pack the effects
@@ -35,3 +45,5 @@ jobs:
           if pack '"squadron":">=0.63.0",' '[{"program":"java","secrets":true}]'; then exit 1; fi
           pack '"squadron":">=0.64.0",' '["git",{"program":"java","secrets":true}]'
           pack '' '["git"]'
+          if pack '"category":"nope",' '["git"]'; then exit 1; fi
+          pack '"category":"forge",' '["git"]'

@@ -8,6 +8,7 @@ The catalog of extensions for [Squadron](https://github.com/akki-team/squadron),
 - `examples/hello/`: a complete extension: buttons, a panel, tools for agents, a secret and HTTPS requests.
 - `examples/effect-*/`: seven animated theme effects (snow, code rain, fireflies, embers, stars, rain, aurora), each a `contributes.overlay` page with its own settings.
 - `registry.json`: the extensions in the catalog, one entry each.
+- `categories.json`: the sections of the Extensions list, in display order. A new category is a pull request on this file.
 - `index.json`: what Squadron reads, written by CI. Do not edit it.
 - `rejected.json`: the tags CI refused, with the reason, written by CI.
 
