@@ -1,6 +1,21 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 
 export const KEPT = 10
+
+export const categories = JSON.parse(readFileSync(new URL('../categories.json', import.meta.url), 'utf8'))
+if (!Array.isArray(categories) || !categories.length) throw new Error('categories.json must be a non-empty array')
+for (const [i, c] of categories.entries()) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(c?.id ?? '')) throw new Error(`categories.json: the id of entry ${i} takes lowercase letters, digits and dashes`)
+  if (categories.findIndex((o) => o.id === c.id) !== i) throw new Error(`categories.json: ${c.id} is listed twice`)
+  if (typeof c.name?.en !== 'string' || !c.name.en.trim()) throw new Error(`categories.json: ${c.id} needs a name with en`)
+}
+
+export const categoryOf = (manifest) => {
+  if (manifest.category !== undefined) return manifest.category
+  const c = manifest.contributes ?? {}
+  return c.theme || c.overlay ? 'theme' : c.forge ? 'forge' : 'tools'
+}
 
 export const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split('.').map(Number))
@@ -34,4 +49,4 @@ export const buildRelease = ({ version, commit, archive, sha256, manifest, chang
     changelog,
   })
 
-export const entryOf = ({ id, name, description, logo, repository, versions }) => ({ id, name, description, logo, repository, ...versions[0], versions })
+export const entryOf = ({ id, name, description, logo, category, repository, versions }) => ({ id, name, description, logo, category, repository, ...versions[0], versions })

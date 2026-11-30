@@ -1,0 +1,5 @@
+[
+  { "id": "theme", "name": { "en": "Themes", "fr": "Thèmes" } },
+  { "id": "forge", "name": { "en": "Forges", "fr": "Forges" } },
+  { "id": "tools", "name": { "en": "Tools", "fr": "Outils" } }
+]

@@ -74,6 +74,7 @@ Every problem in the manifest shows under the extension in Settings › Extensio
 | `squadron` | no | The Squadron versions the extension runs on: `">=0.45.0"`, or `">=0.45.0 <0.50.0"` when it stops working from a version on. Discover and updates offer the newest version that fits the user's Squadron; an installed version that does not fit is turned off until the user updates one or the other. |
 | `name` | yes | A text: `{ "en": "…", "fr": "…" }`. English is required; other languages are optional and fall back to English. |
 | `description` | no | A text. |
+| `category` | no | The section of Settings › Extensions that lists the extension: an id from [`categories.json`](../categories.json) (`theme`, `forge`, `tools`…). Without it, the registry files an extension with `contributes.theme` or `contributes.overlay` under `theme`, one with `contributes.forge` under `forge`, and any other under `tools`. The registry refuses an id that `categories.json` does not list; Squadron derives the category the same way when it does not know the id. See [Categories](#categories). |
 | `logo` | no | The path of an `.svg` file inside the extension folder, not hidden, 64 KB at most. Squadron shows it as an image, so its scripts never run, on the extension's page, in Settings, Manage, updates and About, and on items with `"icon": "logo"`. The registry copies it into `index.json`, so the catalog shows it before install. Without it, the first letter of the name on a color. A logo that is missing, too large or not SVG puts the extension in error. Since Squadron 0.47.0. |
 | `wasm` | no | The path of the compiled component, inside the extension folder. Needed for `run` actions, tools without `command`, and anything in [Logic in Rust](#logic-in-rust). |
 | `permissions` | no | See [Permissions and approval](#permissions-and-approval). |
@@ -996,7 +997,7 @@ To publish a version, raise `version` in `extension.json`, add its section to `C
 
 Before that workflow, and for Squadron versions that predate it, CI of this repository takes the newest tag of each listed repository every hour, builds it the same way, publishes the archive as a release of this repository and adds it to `index.json`. It keeps running; a tag your repository already released is built there too.
 
-The workflow checks that `extension.json` has the registry's id and the tag's version, a valid `squadron` range, a range starting at 0.64.0 or later when `permissions.exec` has an object entry (an older Squadron would offer the extension, then refuse it at install), and a changelog section for the version, builds the Rust code, then fails the run with the reason when a check does not pass. Nothing is released then; fix the commit and move the tag, or push the next one.
+The workflow checks that `extension.json` has the registry's id and the tag's version, a `category` listed in `categories.json`, a valid `squadron` range, a range starting at 0.64.0 or later when `permissions.exec` has an object entry (an older Squadron would offer the extension, then refuse it at install), and a changelog section for the version, builds the Rust code, then fails the run with the reason when a check does not pass. Nothing is released then; fix the commit and move the tag, or push the next one.
 
 The archive holds `extension.json`, the `.wasm` file and every file of the folder that is not Rust source (`src/`, `Cargo.toml`, `Cargo.lock`, `build.rs`). Squadron installs exactly what CI built from the tagged commit. Users get a notification and update in one click; a new command or host asks for their approval again.
 
@@ -1032,6 +1033,16 @@ Run it from the Actions tab with a `tag` to release a tag your repository alread
 The release holds `<id>-<version>.tar.gz` and `catalog.json`, and is marked latest. An extension in a folder of a larger repository (`path` in `registry.json`, tags `<id>/v*`), like `hello` here, has no release of its own to read: it keeps going through the hourly run and `index.json`.
 
 An extension hosted on GitLab or Bitbucket can't use that workflow, which runs on GitHub Actions only. Its own CI publishes the same two files, `<id>-<version>.tar.gz` and `catalog.json` (the shape of an `index.json` entry), at the URLs Squadron reads: `<repo>/-/releases/permalink/latest/downloads/catalog.json` on GitLab, `<repo>/downloads/catalog.json` on Bitbucket. The `archive` in `catalog.json` must sit under the repository: `<repo>/-/releases/<tag>/downloads/<file>` on GitLab (not a `/api/v4/.../packages/generic/...` URL), `<repo>/downloads/<file>` on Bitbucket. Users add it with **From a repository**; the official registry lists GitHub repositories only.
+
+### Categories
+
+[`categories.json`](../categories.json) lists the sections of Settings › Extensions, in display order, each with an id (lowercase letters, digits and dashes) and a translated name:
+
+```json
+{ "id": "forge", "name": { "en": "Forges", "fr": "Forges" } }
+```
+
+The registry copies it into `index.json` as `categories`, and gives every extension a `category`: the one in its `extension.json`, or the one derived from what it contributes. Squadron merges the `categories` of all its sources, the first source wins for an id, and adds `theme`, `forge` and `tools` at the end when a source leaves them out. To propose a new category, open a pull request that adds an entry to `categories.json`; once it is merged, extensions can declare it.
 
 ### Changelog
 
