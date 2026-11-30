@@ -1,0 +1,107 @@
+{
+  "id": "effect-aurora",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Aurora",
+    "fr": "Aurore boréale"
+  },
+  "description": {
+    "en": "Northern lights waving at the top of the window.",
+    "fr": "Une aurore boréale qui ondule en haut de la fenêtre."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 300,
+          "default": 100
+        },
+        {
+          "id": "intensity",
+          "label": {
+            "en": "Intensity (%)",
+            "fr": "Intensité (%)"
+          },
+          "kind": "number",
+          "min": 10,
+          "max": 100,
+          "default": 30
+        },
+        {
+          "id": "bands",
+          "label": {
+            "en": "Bands",
+            "fr": "Bandes"
+          },
+          "kind": "number",
+          "min": 1,
+          "max": 4,
+          "default": 3
+        },
+        {
+          "id": "area",
+          "label": {
+            "en": "Area",
+            "fr": "Zone"
+          },
+          "kind": "select",
+          "default": "top",
+          "choices": [
+            {
+              "value": "top",
+              "label": {
+                "en": "Top of the window",
+                "fr": "Haut de la fenêtre"
+              }
+            },
+            {
+              "value": "header",
+              "label": {
+                "en": "Header only",
+                "fr": "Bandeau seulement"
+              }
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "aurora",
+          "choices": [
+            {
+              "value": "aurora",
+              "label": {
+                "en": "Aurora",
+                "fr": "Aurore"
+              }
+            },
+            {
+              "value": "theme",
+              "label": {
+                "en": "Theme colors",
+                "fr": "Couleurs du thème"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

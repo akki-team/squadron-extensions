@@ -20,6 +20,8 @@ jobs:
         working-directory: api
       - name: Pack hello
         run: ID=hello VERSION=$(jq -r .version examples/hello/extension.json) SOURCE=. SUBDIR=examples/hello node scripts/pack.mjs
+      - name: Pack the effects
+        run: for d in examples/effect-*; do ID=$(basename $d) VERSION=$(jq -r .version $d/extension.json) SOURCE=. SUBDIR=$d node scripts/pack.mjs; done
       - name: Pack rules
         run: |
           mkdir -p "$RUNNER_TEMP/x" && cd "$RUNNER_TEMP/x" && git init -q

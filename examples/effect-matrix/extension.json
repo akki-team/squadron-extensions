@@ -1,0 +1,111 @@
+{
+  "id": "effect-matrix",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Code rain",
+    "fr": "Pluie de code"
+  },
+  "description": {
+    "en": "Columns of code raining down the whole window.",
+    "fr": "Des colonnes de code qui tombent sur toute la fenêtre."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Columns (%)",
+            "fr": "Colonnes (%)"
+          },
+          "kind": "number",
+          "min": 10,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 250,
+          "default": 100
+        },
+        {
+          "id": "size",
+          "label": {
+            "en": "Glyph size (px)",
+            "fr": "Taille des caractères (px)"
+          },
+          "kind": "number",
+          "min": 10,
+          "max": 22,
+          "default": 14
+        },
+        {
+          "id": "opacity",
+          "label": {
+            "en": "Opacity (%)",
+            "fr": "Opacité (%)"
+          },
+          "kind": "number",
+          "min": 5,
+          "max": 100,
+          "default": 25
+        },
+        {
+          "id": "trail",
+          "label": {
+            "en": "Trail length",
+            "fr": "Longueur des traînées"
+          },
+          "kind": "number",
+          "min": 4,
+          "max": 30,
+          "default": 16
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "green",
+          "choices": [
+            {
+              "value": "green",
+              "label": {
+                "en": "Green",
+                "fr": "Vert"
+              }
+            },
+            {
+              "value": "accent",
+              "label": {
+                "en": "Theme accent",
+                "fr": "Accent du thème"
+              }
+            },
+            {
+              "value": "ok",
+              "label": {
+                "en": "Theme green",
+                "fr": "Vert du thème"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

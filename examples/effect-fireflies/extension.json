@@ -1,0 +1,89 @@
+{
+  "id": "effect-fireflies",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Fireflies",
+    "fr": "Lucioles"
+  },
+  "description": {
+    "en": "Fireflies drifting and glowing over the window.",
+    "fr": "Des lucioles qui flottent et s’allument sur la fenêtre."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Density",
+            "fr": "Densité"
+          },
+          "kind": "number",
+          "min": 5,
+          "max": 60,
+          "default": 18
+        },
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 250,
+          "default": 60
+        },
+        {
+          "id": "size",
+          "label": {
+            "en": "Size (%)",
+            "fr": "Taille (%)"
+          },
+          "kind": "number",
+          "min": 50,
+          "max": 200,
+          "default": 100
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "warm",
+          "choices": [
+            {
+              "value": "warm",
+              "label": {
+                "en": "Warm",
+                "fr": "Chaud"
+              }
+            },
+            {
+              "value": "green",
+              "label": {
+                "en": "Green",
+                "fr": "Vert"
+              }
+            },
+            {
+              "value": "accent",
+              "label": {
+                "en": "Theme accent",
+                "fr": "Accent du thème"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

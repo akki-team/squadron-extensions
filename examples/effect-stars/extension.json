@@ -1,0 +1,118 @@
+{
+  "id": "effect-stars",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Starry sky",
+    "fr": "Ciel étoilé"
+  },
+  "description": {
+    "en": "Twinkling stars and shooting stars, in the header or over the window.",
+    "fr": "Des étoiles qui scintillent et des étoiles filantes, dans le bandeau ou sur la fenêtre."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Density",
+            "fr": "Densité"
+          },
+          "kind": "number",
+          "min": 10,
+          "max": 200,
+          "default": 70
+        },
+        {
+          "id": "twinkle",
+          "label": {
+            "en": "Twinkle speed (%)",
+            "fr": "Vitesse du scintillement (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 300,
+          "default": 100
+        },
+        {
+          "id": "shooting",
+          "label": {
+            "en": "Shooting stars",
+            "fr": "Étoiles filantes"
+          },
+          "hint": {
+            "en": "About this many per minute",
+            "fr": "Environ autant par minute"
+          },
+          "kind": "number",
+          "min": 0,
+          "max": 20,
+          "default": 6
+        },
+        {
+          "id": "area",
+          "label": {
+            "en": "Area",
+            "fr": "Zone"
+          },
+          "kind": "select",
+          "default": "header",
+          "choices": [
+            {
+              "value": "header",
+              "label": {
+                "en": "Header only",
+                "fr": "Bandeau seulement"
+              }
+            },
+            {
+              "value": "window",
+              "label": {
+                "en": "Whole window",
+                "fr": "Toute la fenêtre"
+              }
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "white",
+          "choices": [
+            {
+              "value": "white",
+              "label": {
+                "en": "White",
+                "fr": "Blanc"
+              }
+            },
+            {
+              "value": "blue",
+              "label": {
+                "en": "Blue",
+                "fr": "Bleu"
+              }
+            },
+            {
+              "value": "soft",
+              "label": {
+                "en": "Light accent",
+                "fr": "Accent clair"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "effect-embers",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Embers",
+    "fr": "Braises"
+  },
+  "description": {
+    "en": "Embers rising from the bottom of the window.",
+    "fr": "Des braises qui montent du bas de la fenêtre."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Density",
+            "fr": "Densité"
+          },
+          "kind": "number",
+          "min": 5,
+          "max": 80,
+          "default": 30
+        },
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 250,
+          "default": 100
+        },
+        {
+          "id": "size",
+          "label": {
+            "en": "Size (%)",
+            "fr": "Taille (%)"
+          },
+          "kind": "number",
+          "min": 50,
+          "max": 250,
+          "default": 140
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "accent",
+          "choices": [
+            {
+              "value": "accent",
+              "label": {
+                "en": "Theme accent",
+                "fr": "Accent du thème"
+              }
+            },
+            {
+              "value": "soft",
+              "label": {
+                "en": "Light accent",
+                "fr": "Accent clair"
+              }
+            },
+            {
+              "value": "gold",
+              "label": {
+                "en": "Gold",
+                "fr": "Or"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
