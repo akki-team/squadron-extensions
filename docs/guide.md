@@ -89,12 +89,13 @@ Buttons and menu entries. Squadron draws them in its own style: an extension cho
 | `label` | A text. |
 | `hint` | Optional text, shown under the label in menus and as a tooltip on buttons. |
 | `icon` | Optional, one of `editor`, `pull`, `terminal`, `diff`, `kanban`, `remote`, `subagents`, `artifact`, `branch`, `options`, `context`, `turns`, `tasks`, `persona`, `plus`, `copy`, `folder`, `archive`, `stop`, `pin`, `grid`, `jump`, `update`, `mcp`, or `logo` for the extension's `logo` in color (since Squadron 0.47.0). |
+| `keys` | Optional keyboard shortcut that runs the item as if clicked: `"Ctrl+Shift+G"`, `"F9"`. Written as Squadron shows its shortcuts: `Ctrl`, `Alt`, `Shift`, `Meta` in that order, then the key, a letter in upper case. It needs `Ctrl`, `Alt` or `Meta`, unless the key is `F1` to `F24`. Not on `artifact.actions`. It acts on the agent on screen, from anywhere but the terminal and the code editor, and never while a dialog is open. Squadron's shortcuts, including those the user rebound, come first; when two items share keys, the first in the spotlight order wins. Keys written otherwise put the extension in error. Since Squadron 0.70.0. |
 | `action` | Exactly one of the actions below. |
 
 | Action | What a click does |
 | --- | --- |
 | `{ "terminal.run": "lando logs -f" }` | Runs the command in the agent's terminal and shows it. One line. The user allows the command first. |
-| `{ "prompt.insert": "Review this diff…" }` | Adds the text to the message the user is writing to the agent. |
+| `{ "prompt.insert": "Review this diff…" }` | Adds the text to the message the user is writing to the agent. `{agent.id}` and `{agent.dir}` become the agent's id and folder, its worktree when it has one (since Squadron 0.70.0). |
 | `{ "url.open": "https://…" }` | Opens the link in the browser. `https://` only. |
 | `{ "squadron": "kanban" }` | Runs a Squadron action: `newAgent`, `jump`, `kanban`, `editor`, `terminal`, `diff`, `sidebar`, `find`, `interrupt`, `back`, `forward`, `search`, `projects`, `quit`. |
 | `{ "run": "count" }` | Calls `run("count", agent)` in the extension's WebAssembly. Needs `wasm`. |
@@ -377,10 +378,38 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::authorize(account, url, field)` | Runs an OAuth sign-in in the user's browser. Squadron listens on a free port of `127.0.0.1`, replaces `{{redirect}}` in `url` by that address and `{{state}}` by a value it checks on the way back, both URL-encoded, opens `url` and returns the redirect address at once. `url` is `https://`, to the account's `host` or a host of `permissions.network`. The code the service sends back goes into the `captured` field `field` of `account`, never to the WebAssembly; the event `account.authorized` tells how it ended. See [Tokens from a service](#tokens-from-a-service). Since 1.18.0. |
 | `host::account_secrets(account)` | The ids of the `secret` and `captured` fields that are set on `account`, never their values, to know a captured token is there before using it. Inside `check_account`, it answers for the account being tested, saved or not. Since 1.17.0. |
 | `host::tool_file(path) -> Result<(), String>` | While `call_tool` runs, adds a file of the data folder to the tool's result, after its text, so the agent sees it without a `Read` outside its project, which asks for permission per file. `path` is what `host::download` or `host::data_dir` gives, `~/…` included, and stays inside the data folder. PNG, JPEG, GIF and WebP go as images, 5 MB at most each; a PDF goes as an embedded resource. See [Files and images](#files-and-images). Since 1.19.0, so declare `"squadron": ">=0.66.0"`. |
+| `host::open_in_editor(agent, path, line) -> Result<(), String>` | Opens a file in Squadron's editor of the project of `agent`, at `line` when given, counted from 1. `path` is relative to the agent's folder, its worktree when it has one, made of plain names: no `..`, no absolute path. Only for the agent on screen, like `host::insert_prompt`; otherwise nothing opens and a warning goes to the console. Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
+| `host::set_vignette(item, html, width) -> Result<(), String>` | Draws `html` in place of the badge of one of the extension's `agent.tools` buttons, 18 px high and `width` px wide, 1 to 120; an empty `html` removes it. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
+| `host::set_waiting(item, count, detail, project) -> Result<(), String>` | Says that `count` things wait for the user behind one of the extension's items, 0 clearing it: a row in the Overview and the count on the Overview tab, and on a project's tab with `project`. `detail` is one line of 60 characters at most. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
 
 `host::projects`, `host::groups` and `host::all_agents` give a project's `id`, a group's `id` and `parent`, and an agent's `project` as opaque ids: the same across restarts, different for each extension, never the folder. An `Agent` that an event, an action or a tool receives with `exec` or `agents: ["read"]` carries the folder as `project` instead. Agent ids are the same everywhere.
 
 The WebAssembly has no access to files, the network or environment variables other than through these functions.
+
+### What waits and vignettes
+
+`host::set_waiting` tells the user that something waits for them behind an item: mails to sort, reviews asked, a failed pipeline. `host::set_vignette` draws a small picture on a toolbar button: a gauge, a sparkline, a coloured state. Since API 1.20.0, Squadron 0.70.0, so declare `"squadron": ">=0.70.0"`.
+
+```rust
+fn on_event(name: String, _agent: Option<Agent>, _data: String) {
+    if name == "timer" {
+        let pending = count_reviews();
+        let detail = format!("{pending} reviews asked");
+        let _ = host::set_waiting("reviews", pending, Some(&detail), None);
+        let _ = host::set_vignette(
+            "reviews",
+            &format!(r#"<div style="height:18px;width:{}px;background:var(--accent)"></div>"#, pending.min(12) * 10),
+            120,
+        );
+        host::set_timer(300);
+    }
+}
+```
+
+- `set_waiting`: the count adds to the badge of the Overview tab, and the item gets a row at the top of the Overview with its label, `detail` and an Open button that runs the item. One call per item, the last one wins; `count` 0 removes it.
+- `detail` is one line of 60 characters at most, or `set_waiting` returns an error.
+- `project` is a project's folder, as the `project` of an `Agent` gives it with `exec` or `agents: ["read"]`, not the opaque id of `host::projects`. The count then also adds to that project's tab, which rings like a project with a waiting agent, and Open runs the item in that project. A folder Squadron does not know only reaches the Overview.
+- `set_vignette`: on an `agent.tools` button, in place of its badge, which it wins over. HTML and CSS only, 16 KB at most, `width` from 1 to 120, or it returns an error. No script runs, nothing is fetched and clicks go to the button: images and fonts go as `data:` URLs. The page gets the variables of extension pages (see [Theme](#theme)), but not Squadron's fonts: `var(--sans)` falls back to the system's.
 
 ## Sharing an artifact
 
@@ -914,7 +943,7 @@ Since 1.17.0, a tool with a `command` receives no secret: Squadron no longer set
 "permissions": { "exec": ["git"], "network": ["api.github.com"] }
 ```
 
-- `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it.
+- `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it. Since Squadron 0.70.0, a path starting with `./` and made of plain names, `"./bin/review.sh"` or `{ "program": "./tool", "secrets": true }`, names a program shipped in the extension folder; Squadron resolves it there, symlinks included, and refuses it outside. It runs without a shell, so the file must be executable, with its shebang for a script. An older Squadron puts such an extension in error: declare `">=0.70.0"`.
 - `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
 - `agents`: `read` for `host::agents`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
 - `projects`: `read` for `host::projects`, `host::groups` and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
@@ -965,6 +994,7 @@ An extension built against a newer API than the installed Squadron fails to load
 | 1.17.0 | `>=0.64.0` |
 | 1.18.0 | `>=0.64.0` |
 | 1.19.0 | `>=0.66.0` |
+| 1.20.0 | `>=0.70.0` |
 
 Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
