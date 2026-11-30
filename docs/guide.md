@@ -34,7 +34,7 @@ An extension adds things to Squadron without rebuilding it: buttons and menu ent
    cargo build --release --target wasm32-wasip2
    ```
 
-4. In Squadron, open Settings › Extensions (also in the Squadron menu), click **Add an extension**, then **A folder on this computer**, and choose your folder.
+4. In Squadron, open Settings › Extensions (also in the Squadron menu), open the ▾ menu of **From a repository**, click **Folder…**, and choose your folder. Before Squadron 0.70.0: **Add an extension**, then **A folder on this computer**.
 
 Squadron reloads the extension within a second each time `extension.json` or the `.wasm` file changes. A local folder comes before an installed extension with the same id, so you can work on a published extension without uninstalling it.
 
@@ -971,7 +971,7 @@ Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
 ## Test and debug
 
-- Load the folder with **A folder on this computer**; each build reloads it.
+- Load the folder with **From a repository** ▾ **Folder…**; each build reloads it.
 - Errors in the manifest, a missing `.wasm` file and crashes show on the extension's card (badge **Error**) and in its details.
 - `host::log` writes to Squadron's log.
 - An item's action error (from `run`) shows in a dialog.
@@ -1059,6 +1059,8 @@ CI copies the 20 newest sections into `index.json`, as `changelog: [{ "version",
 
 ### Your own source
 
-Users can add other sources than the official one, in **Settings › Extensions**, tab **All extensions**: the **Marketplaces** button adds a marketplace, **From a repository** adds a single extension. A source is the https URL of a GitHub, GitLab (gitlab.com or self-hosted, subgroups included) or Bitbucket repository, a GitHub `owner/repo`, or the https URL of a `.json` file (`registry.json`, `index.json` or `catalog.json`).
+Users can add other sources than the official one, in **Settings › Extensions**, tab **All extensions**: **From a repository** adds a single extension, and its ▾ menu holds **Marketplaces…**, which adds a marketplace. A source is the https URL of a GitHub, GitLab (gitlab.com or self-hosted, subgroups included) or Bitbucket repository, a GitHub `owner/repo`, or the https URL of a `.json` file (`registry.json`, `index.json` or `catalog.json`).
+
+The same ▾ menu holds **Archive…**, which installs a `.zip` or `.tar.gz` with `extension.json` at its root or in a single folder: Squadron copies it into its extensions folder and installs it, with no update source; importing a newer archive updates it. Since Squadron 0.70.0.
 
 A marketplace is a repository organized like this one: on GitHub, fork it, enable GitHub Actions in the fork, empty `registry.json`, `rejected.json` (`{}`) and `index.json` (`{ "api": 1, "extensions": [] }`), and publish your extensions the same way. Squadron reads `registry.json` (or `index.json`) on the default branch, then the `catalog.json` of the latest release of each repository `registry.json` lists, except entries with `path`; a repository without one falls back to its `index.json` entry. Archives are downloaded only from the source's repository, or from the repository its `registry.json` lists for that id. Its extensions show as **Imported** and are not reviewed for Squadron; an extension updates only from the source it was installed from.
