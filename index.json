@@ -460,10 +460,10 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI2ODRmZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNzggNS43NCkgc2NhbGUoLjA0KSIgZmlsbD0iI2ZmZiIgZD0iTTIyLjIgMzJBMTYgMTYgMCAwIDAgNiA0Ny44YTI2LjM1IDI2LjM1IDAgMCAwIC4yIDIuOGw2Ny45IDQxMi4xYTIxLjc3IDIxLjc3IDAgMCAwIDIxLjMgMTguMmgzMjUuN2ExNiAxNiAwIDAgMCAxNi0xMy40TDUwNSA1MC43YTE2IDE2IDAgMCAwLTEzLjItMTguMyAyNC41OCAyNC41OCAwIDAgMC0yLjgtLjJMMjIuMiAzMnptMjg1LjkgMjk3LjhoLTEwNGwtMjguMS0xNDdoMTU3LjNsLTI1LjIgMTQ3eiIvPjwvc3ZnPgo=",
       "category": "forge",
       "repository": "https://github.com/akki-team/squadron-bitbucket",
-      "version": "0.3.0",
-      "commit": "f5cd0ff3ae4b29a1a84d1c3affc43943cd651d07",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.3.0/bitbucket-0.3.0.tar.gz",
-      "sha256": "743373ba299d9190cde5aab90274f5c701c7f563cb4c4d39b1fc6e215cd7be58",
+      "version": "0.3.1",
+      "commit": "f1eed057180130a826fb67125eae9f7628285e10",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.3.1/bitbucket-0.3.1.tar.gz",
+      "sha256": "739916e8d552f040bb128e3db427b8e7892b60c5cbdfb172c06608348bdb2d7e",
       "squadron": ">=0.56.0",
       "permissions": {
         "network": [
@@ -476,6 +476,20 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.3.1",
+          "date": "2026-11-30",
+          "notes": {
+            "en": [
+              "Merge stays available on any open pull request that is not a draft: Bitbucket alone decides whether approvals, builds or branch rules block it",
+              "When Bitbucket refuses a merge, its own reason shows, including the merge checks that failed"
+            ],
+            "fr": [
+              "Fusionner reste possible sur toute pull request ouverte qui n’est pas un brouillon : Bitbucket seul décide si les approbations, les builds ou les règles de branche la bloquent",
+              "Quand Bitbucket refuse une fusion, sa propre raison s’affiche, y compris les merge checks en échec"
+            ]
+          }
+        },
         {
           "version": "0.3.0",
           "date": "2026-11-20",
@@ -534,6 +548,95 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.3.1",
+          "commit": "f1eed057180130a826fb67125eae9f7628285e10",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.3.1/bitbucket-0.3.1.tar.gz",
+          "sha256": "739916e8d552f040bb128e3db427b8e7892b60c5cbdfb172c06608348bdb2d7e",
+          "squadron": ">=0.56.0",
+          "permissions": {
+            "network": [
+              "api.bitbucket.org"
+            ]
+          },
+          "forge": {
+            "remotes": [
+              "^(?:ssh\\.)?bitbucket\\.org/(?<owner>[A-Za-z0-9_.-]+)/(?<name>[A-Za-z0-9_.-]+)$"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.3.1",
+              "date": "2026-11-30",
+              "notes": {
+                "en": [
+                  "Merge stays available on any open pull request that is not a draft: Bitbucket alone decides whether approvals, builds or branch rules block it",
+                  "When Bitbucket refuses a merge, its own reason shows, including the merge checks that failed"
+                ],
+                "fr": [
+                  "Fusionner reste possible sur toute pull request ouverte qui n’est pas un brouillon : Bitbucket seul décide si les approbations, les builds ou les règles de branche la bloquent",
+                  "Quand Bitbucket refuse une fusion, sa propre raison s’affiche, y compris les merge checks en échec"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Open a pull request on Bitbucket from an agent's pushed branch, with its title, description and draft state",
+                  "The new pull request gets the repository's default reviewers, as when you open it on Bitbucket",
+                  "A clear message when the branch has no changes to merge or already has an open pull request"
+                ],
+                "fr": [
+                  "Ouvrez une pull request sur Bitbucket depuis la branche poussée d’un agent, avec son titre, sa description et son état brouillon",
+                  "La nouvelle pull request reçoit les relecteurs par défaut du dépôt, comme quand vous l’ouvrez sur Bitbucket",
+                  "Un message clair quand la branche n’a aucun changement à fusionner ou a déjà une pull request ouverte"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merges use the method set in Squadron's Settings › Pull requests when the destination branch allows it: merge commit, squash, or rebase",
+                  "The merge confirmation starts from the pull request's \"Close source branch\" box, and Bitbucket deletes the source branch, or keeps it, as you choose",
+                  "Merging no longer unticks \"Close source branch\" on a pull request where it was ticked after it was created",
+                  "Requires Squadron 0.56.0 or later"
+                ],
+                "fr": [
+                  "Les fusions utilisent la méthode choisie dans Réglages › Pull requests de Squadron quand la branche de destination l’autorise : commit de fusion, squash ou rebase",
+                  "La confirmation de fusion part de la case « Fermer la branche source » de la pull request, et Bitbucket supprime la branche source, ou la garde, selon votre choix",
+                  "Fusionner ne décoche plus « Fermer la branche source » sur une pull request où elle a été cochée après sa création",
+                  "Nécessite Squadron 0.56.0 ou plus récent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "Pull requests of your Bitbucket Cloud projects in Squadron: the pull request of each agent's branch, the ones to review, yours and the others, with their checks and reviewers",
+                  "Reviews with line comments, a summary and a verdict, replies to remarks, resolved threads shown and resolved from Squadron, merges, and title and description changes",
+                  "Pipelines runs of each project, with a notification when one ends",
+                  "Pipelines run on a pull request show its number and title and are filed under PR checks",
+                  "Chips for Bitbucket pull request links in conversations",
+                  "Bitbucket accounts with an email and an API token checked before it is saved, one per Atlassian user"
+                ],
+                "fr": [
+                  "Les pull requests de vos projets Bitbucket Cloud dans Squadron : celle de la branche de chaque agent, celles à relire, les vôtres et les autres, avec leurs checks et leurs relecteurs",
+                  "Des revues avec commentaires de ligne, résumé et verdict, des réponses aux remarques, des fils résolus affichés et résolus depuis Squadron, des fusions, et le changement du titre et de la description",
+                  "Les runs Pipelines de chaque projet, avec une notification à la fin de chacun",
+                  "Les pipelines lancés sur une pull request affichent son numéro et son titre et sont rangés dans les checks de PR",
+                  "Des puces pour les liens de pull requests Bitbucket dans les conversations",
+                  "Des comptes Bitbucket avec un e-mail et un jeton d’API vérifié avant d’être enregistré, un par utilisateur Atlassian"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "commit": "f5cd0ff3ae4b29a1a84d1c3affc43943cd651d07",
