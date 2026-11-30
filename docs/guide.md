@@ -383,6 +383,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::open_in_editor(agent, path, line) -> Result<(), String>` | Opens a file in Squadron's editor of the project of `agent`, at `line` when given, counted from 1. `path` is relative to the agent's folder, its worktree when it has one, made of plain names: no `..`, no absolute path. Only for the agent on screen, like `host::insert_prompt`; otherwise nothing opens and a warning goes to the console. Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
 | `host::set_vignette(item, html, width) -> Result<(), String>` | Draws `html` in place of the badge of one of the extension's `agent.tools` buttons, 18 px high and `width` px wide, 1 to 120; an empty `html` removes it. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
 | `host::set_waiting(item, count, detail, project) -> Result<(), String>` | Says that `count` things wait for the user behind one of the extension's items, 0 clearing it: a row in the Overview and the count on the Overview tab, and on a project's tab with `project`. `detail` is one line of 60 characters at most. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
+| `host::usage_stats() -> Result<String, String>` | Claude Code's statistics over the last 92 days, as on Squadron's Usage page, in JSON: `hours`, a list of `[hour, totals]` with the hour in seconds since 1970 and its tokens by kind (`input`, `cache_write`, `cache_read`, `output`, `advisor`), `turns`, and its tokens by `sources`, `projects` (folders), `models`, `contexts` (5 context sizes) and `calls`; `sessions`, each with `id`, `project` (folder), `title`, `tokens`, `turns`, `peak`, `start` and `end`; `bigs`, the large outputs Claude read again, with `label`, `source`, `tokens`, `rereads`, `project` and `at`; `plugins`, the installed plugins with `id`, `name`, `enabled` and `hooks`, their number of hooks, none when disabled; `compact_window`, the auto-compact threshold set in Squadron, 0 by default. The first call can take up to a minute while Squadron reads the transcripts. Read only: disabling a plugin or setting the auto-compact stays in Squadron. Needs `usage: ["stats"]`. Since 1.21.0, so declare `"squadron": ">=0.72.0"`. |
 
 `host::projects`, `host::groups` and `host::all_agents` give a project's `id`, a group's `id` and `parent`, and an agent's `project` as opaque ids: the same across restarts, different for each extension, never the folder. An `Agent` that an event, an action or a tool receives with `exec` or `agents: ["read"]` carries the folder as `project` instead. Agent ids are the same everywhere.
 
@@ -949,7 +950,7 @@ Since 1.17.0, a tool with a `command` receives no secret: Squadron no longer set
 - `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
 - `agents`: `read` for `host::agents`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
 - `projects`: `read` for `host::projects`, `host::groups` and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
-- `usage`: `read` for `host::usage` and the `usage` event. Since 1.7.0.
+- `usage`: `read` for `host::usage` and the `usage` event. Since 1.7.0. `stats` for `host::usage_stats`; the user approves it as "Sees your Claude Code statistics: tokens per hour, project folders, session titles, the large outputs and the plugins you installed". Since 1.21.0, so declare `"squadron": ">=0.72.0"`.
 
 When an extension arrives or changes, Squadron shows the user what it asks for: the programs of `exec`, and for those with `"secrets": true` that they receive secrets on their standard input, the hosts of `network`, the access to agents, every `terminal.run` command, every tool `command` and the skills of `contributes.skills`. Until the user allows them, its buttons ask first, its tools stay hidden from agents, `host::exec` and `host::fetch` fail. Any new or changed command or host asks again.
 
@@ -997,6 +998,7 @@ An extension built against a newer API than the installed Squadron fails to load
 | 1.18.0 | `>=0.64.0` |
 | 1.19.0 | `>=0.66.0` |
 | 1.20.0 | `>=0.70.0` |
+| 1.21.0 | `>=0.72.0` |
 
 Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
