@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      const DEFAULTS = { density: 50, speed: 100, size: 14, opacity: 25, trail: 16, color: 'green' }
+      const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789:=*+<>'
+
+      const rnd = (a, b) => a + Math.random() * (b - a)
+
+      function effect({ w, h, o, color, mono }) {
+        const speed = o.speed / 100
+        const opacity = o.opacity / 100
+        const glyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0]
+        const rows = Math.ceil(h / o.size)
+        const [head, body] = o.color === 'accent' ? [color('--accent-link'), color('--accent')] : o.color === 'ok' ? [color('--ok-text'), color('--ok-text')] : ['#7dffa0', '#2fd16b']
+        const drop = (i, anywhere) => ({ x: i * o.size, y: anywhere ? rnd(0, rows) : -rnd(0, rows / 2), v: rnd(6, 16), cells: Array.from({ length: 64 }, glyph) })
+        const cols = Array.from({ length: Math.floor(w / o.size) }, (_, i) => i)
+          .filter(() => Math.random() < o.density / 100)
+          .map((i) => drop(i, true))
+        return (ctx, dt) => {
+          ctx.font = `${o.size}px ${mono}`
+          ctx.textBaseline = 'top'
+          for (const c of cols) {
+            c.y += c.v * speed * dt
+            if (Math.random() < 0.08) c.cells[(Math.random() * 64) | 0] = glyph()
+            const top = Math.floor(c.y)
+            if (top - o.trail > rows) {
+              Object.assign(c, drop(c.x / o.size, false))
+              continue
+            }
+            for (let k = 0; k < o.trail; k++) {
+              const row = top - k
+              if (row < 0 || row > rows) continue
+              ctx.globalAlpha = k === 0 ? Math.min(1, opacity * 2.2) : opacity * (1 - k / o.trail)
+              ctx.fillStyle = k === 0 ? head : body
+              ctx.fillText(c.cells[row % 64], c.x, row * o.size)
+            }
+          }
+        }
+      }
+
+      const heightOf = (o) => (o.area === 'header' ? 54 : o.area === 'top' ? 180 : innerHeight)
+      const canvas = document.querySelector('canvas')
+      const ctx = canvas.getContext('2d')
+      const style = getComputedStyle(document.documentElement)
+      const color = (name) => style.getPropertyValue(name).trim()
+      let o = DEFAULTS
+      let paint = () => {}
+      let w = 0
+      let h = 0
+      let frame = 0
+      let last = 0
+
+      const size = () => {
+        w = innerWidth
+        h = heightOf(o)
+        const dpr = devicePixelRatio || 1
+        canvas.width = w * dpr
+        canvas.height = h * dpr
+        canvas.style.width = `${w}px`
+        canvas.style.height = `${h}px`
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        paint = effect({ w, h, o, color, mono: color('--mono') || 'monospace' })
+      }
+      const tick = (now) => {
+        frame = requestAnimationFrame(tick)
+        ctx.clearRect(0, 0, w, h)
+        paint(ctx, Math.min(0.05, (now - last) / 1000), now / 1000)
+        ctx.globalAlpha = 1
+        last = now
+      }
+      const run = () => {
+        cancelAnimationFrame(frame)
+        if (document.hidden) return
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+
+      squadron.options((values) => {
+        o = { ...DEFAULTS, ...values }
+        size()
+      })
+      addEventListener('message', (e) => e.data?.squadron === 'theme' && size())
+      addEventListener('resize', size)
+      document.addEventListener('visibilitychange', run)
+      size()
+      run()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      const DEFAULTS = { density: 50, speed: 100, wind: -30, length: 18, splash: true, color: 'blue' }
+      const STATUS = 26
+
+      const rnd = (a, b) => a + Math.random() * (b - a)
+
+      function effect({ w, h, o, color }) {
+        const c = o.color === 'white' ? '#ffffff' : o.color === 'soft' ? color('--accent-link') : '#b9d6f7'
+        const speed = o.speed / 100
+        const floor = h - STATUS
+        const vx = (o.wind / 100) * 0.35
+        const spawn = (anywhere) => {
+          const z = Math.random()
+          return { x: rnd(-w * 0.3, w * 1.3), y: anywhere ? rnd(0, h) : rnd(-80, -10), z, v: 500 + z * 400 }
+        }
+        const drops = Array.from({ length: Math.round((o.density * w * h) / 2e5) }, () => spawn(true))
+        let rings = []
+        return (ctx, dt) => {
+          ctx.strokeStyle = c
+          ctx.lineCap = 'round'
+          for (const p of drops) {
+            const d = p.v * speed * dt
+            p.y += d
+            p.x += d * vx
+            if (p.y >= floor) {
+              if (o.splash && p.z > 0.4) rings.push({ x: p.x, age: 0 })
+              Object.assign(p, spawn(false))
+              continue
+            }
+            const l = o.length * (0.5 + p.z)
+            ctx.globalAlpha = 0.15 + p.z * 0.35
+            ctx.lineWidth = 0.6 + p.z * 0.8
+            ctx.beginPath()
+            ctx.moveTo(p.x - l * vx, p.y - l)
+            ctx.lineTo(p.x, p.y)
+            ctx.stroke()
+          }
+          ctx.lineWidth = 1
+          rings = rings.filter((r) => (r.age += dt) < 0.35)
+          for (const r of rings) {
+            const k = r.age / 0.35
+            ctx.globalAlpha = 0.6 * (1 - k)
+            ctx.beginPath()
+            ctx.ellipse(r.x, floor, 2 + k * 9, 1 + k * 2.5, 0, Math.PI, 0)
+            ctx.stroke()
+          }
+        }
+      }
+
+      const heightOf = (o) => (o.area === 'header' ? 54 : o.area === 'top' ? 180 : innerHeight)
+      const canvas = document.querySelector('canvas')
+      const ctx = canvas.getContext('2d')
+      const style = getComputedStyle(document.documentElement)
+      const color = (name) => style.getPropertyValue(name).trim()
+      let o = DEFAULTS
+      let paint = () => {}
+      let w = 0
+      let h = 0
+      let frame = 0
+      let last = 0
+
+      const size = () => {
+        w = innerWidth
+        h = heightOf(o)
+        const dpr = devicePixelRatio || 1
+        canvas.width = w * dpr
+        canvas.height = h * dpr
+        canvas.style.width = `${w}px`
+        canvas.style.height = `${h}px`
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        paint = effect({ w, h, o, color, mono: color('--mono') || 'monospace' })
+      }
+      const tick = (now) => {
+        frame = requestAnimationFrame(tick)
+        ctx.clearRect(0, 0, w, h)
+        paint(ctx, Math.min(0.05, (now - last) / 1000), now / 1000)
+        ctx.globalAlpha = 1
+        last = now
+      }
+      const run = () => {
+        cancelAnimationFrame(frame)
+        if (document.hidden) return
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+
+      squadron.options((values) => {
+        o = { ...DEFAULTS, ...values }
+        size()
+      })
+      addEventListener('message', (e) => e.data?.squadron === 'theme' && size())
+      addEventListener('resize', size)
+      document.addEventListener('visibilitychange', run)
+      size()
+      run()
+    </script>
+  </body>
+</html>

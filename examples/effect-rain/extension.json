@@ -1,0 +1,113 @@
+{
+  "id": "effect-rain",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Rain",
+    "fr": "Pluie"
+  },
+  "description": {
+    "en": "Rain falling over the window, with splashes at the bottom.",
+    "fr": "De la pluie sur la fenêtre, avec des éclaboussures en bas."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Density",
+            "fr": "Densité"
+          },
+          "kind": "number",
+          "min": 5,
+          "max": 150,
+          "default": 50
+        },
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 40,
+          "max": 250,
+          "default": 100
+        },
+        {
+          "id": "wind",
+          "label": {
+            "en": "Wind",
+            "fr": "Vent"
+          },
+          "hint": {
+            "en": "From −100, blowing left, to 100, blowing right",
+            "fr": "De −100, vers la gauche, à 100, vers la droite"
+          },
+          "kind": "number",
+          "min": -100,
+          "max": 100,
+          "default": -30
+        },
+        {
+          "id": "length",
+          "label": {
+            "en": "Drop length (px)",
+            "fr": "Longueur des gouttes (px)"
+          },
+          "kind": "number",
+          "min": 6,
+          "max": 40,
+          "default": 18
+        },
+        {
+          "id": "splash",
+          "label": {
+            "en": "Splashes at the bottom",
+            "fr": "Éclaboussures en bas"
+          },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "color",
+          "label": {
+            "en": "Color",
+            "fr": "Couleur"
+          },
+          "kind": "select",
+          "default": "blue",
+          "choices": [
+            {
+              "value": "blue",
+              "label": {
+                "en": "Blue",
+                "fr": "Bleu"
+              }
+            },
+            {
+              "value": "white",
+              "label": {
+                "en": "White",
+                "fr": "Blanc"
+              }
+            },
+            {
+              "value": "soft",
+              "label": {
+                "en": "Light accent",
+                "fr": "Accent clair"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

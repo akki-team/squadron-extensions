@@ -1,0 +1,131 @@
+{
+  "id": "effect-snow",
+  "version": "1.0.0",
+  "squadron": ">=0.69.0",
+  "api": 1,
+  "name": {
+    "en": "Snow",
+    "fr": "Neige"
+  },
+  "description": {
+    "en": "Snow falling over the window or the header.",
+    "fr": "De la neige qui tombe sur la fenêtre ou sur le bandeau."
+  },
+  "contributes": {
+    "overlay": {
+      "page": "overlay.html",
+      "area": "window"
+    },
+    "settings": {
+      "options": [
+        {
+          "id": "density",
+          "label": {
+            "en": "Density",
+            "fr": "Densité"
+          },
+          "kind": "number",
+          "min": 5,
+          "max": 150,
+          "default": 40
+        },
+        {
+          "id": "speed",
+          "label": {
+            "en": "Speed (%)",
+            "fr": "Vitesse (%)"
+          },
+          "kind": "number",
+          "min": 20,
+          "max": 250,
+          "default": 100
+        },
+        {
+          "id": "size",
+          "label": {
+            "en": "Size (%)",
+            "fr": "Taille (%)"
+          },
+          "kind": "number",
+          "min": 50,
+          "max": 200,
+          "default": 100
+        },
+        {
+          "id": "wind",
+          "label": {
+            "en": "Wind",
+            "fr": "Vent"
+          },
+          "hint": {
+            "en": "From −100, blowing left, to 100, blowing right",
+            "fr": "De −100, vers la gauche, à 100, vers la droite"
+          },
+          "kind": "number",
+          "min": -100,
+          "max": 100,
+          "default": 20
+        },
+        {
+          "id": "area",
+          "label": {
+            "en": "Area",
+            "fr": "Zone"
+          },
+          "kind": "select",
+          "default": "window",
+          "choices": [
+            {
+              "value": "window",
+              "label": {
+                "en": "Whole window",
+                "fr": "Toute la fenêtre"
+              }
+            },
+            {
+              "value": "header",
+              "label": {
+                "en": "Header only",
+                "fr": "Bandeau seulement"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "label": {
+            "en": "Flakes",
+            "fr": "Flocons"
+          },
+          "kind": "select",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": {
+                "en": "Dots",
+                "fr": "Points"
+              }
+            },
+            {
+              "value": "crystals",
+              "label": {
+                "en": "Crystals",
+                "fr": "Cristaux"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pile",
+          "label": {
+            "en": "Snow piles up at the bottom",
+            "fr": "La neige s’accumule en bas"
+          },
+          "kind": "toggle",
+          "default": false
+        }
+      ]
+    }
+  }
+}

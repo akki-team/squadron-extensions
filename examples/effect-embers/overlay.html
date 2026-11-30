@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      const DEFAULTS = { density: 30, speed: 100, size: 140, color: 'accent' }
+      const STATUS = 26
+
+      const rnd = (a, b) => a + Math.random() * (b - a)
+      const dot = (ctx, x, y, r) => {
+        ctx.beginPath()
+        ctx.arc(x, y, r, 0, 6.283)
+        ctx.fill()
+      }
+
+      function effect({ w, h, o, color }) {
+        const speed = o.speed / 100
+        const c = o.color === 'soft' ? color('--accent-link') : o.color === 'gold' ? '#f4dc8a' : color('--accent')
+        const spawn = (anywhere) => {
+          const life = rnd(3, 7)
+          return { x: rnd(0, w), life, age: anywhere ? rnd(0, life) : 0, vy: rnd(30, 70), ph: rnd(0, 6.28), f: rnd(1, 3), r: rnd(0.8, 2) }
+        }
+        const sparks = Array.from({ length: Math.round((o.density * w) / 1000) }, () => spawn(true))
+        return (ctx, dt, t) => {
+          ctx.fillStyle = c
+          for (const p of sparks) {
+            p.age += dt * speed
+            if (p.age > p.life) {
+              Object.assign(p, spawn(false))
+              continue
+            }
+            const k = p.age / p.life
+            const x = p.x + Math.sin(p.age * p.f + p.ph) * 18 * k
+            const y = h - STATUS - p.vy * p.age
+            const flicker = 0.6 + 0.4 * Math.sin(t * 13 + p.ph)
+            const r = ((p.r * o.size) / 100) * (1 - k * 0.6)
+            ctx.globalAlpha = 0.18 * (1 - k) * flicker
+            dot(ctx, x, y, r * 3.5)
+            ctx.globalAlpha = (1 - k) * flicker
+            dot(ctx, x, y, r)
+          }
+        }
+      }
+
+      const heightOf = (o) => (o.area === 'header' ? 54 : o.area === 'top' ? 180 : innerHeight)
+      const canvas = document.querySelector('canvas')
+      const ctx = canvas.getContext('2d')
+      const style = getComputedStyle(document.documentElement)
+      const color = (name) => style.getPropertyValue(name).trim()
+      let o = DEFAULTS
+      let paint = () => {}
+      let w = 0
+      let h = 0
+      let frame = 0
+      let last = 0
+
+      const size = () => {
+        w = innerWidth
+        h = heightOf(o)
+        const dpr = devicePixelRatio || 1
+        canvas.width = w * dpr
+        canvas.height = h * dpr
+        canvas.style.width = `${w}px`
+        canvas.style.height = `${h}px`
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        paint = effect({ w, h, o, color, mono: color('--mono') || 'monospace' })
+      }
+      const tick = (now) => {
+        frame = requestAnimationFrame(tick)
+        ctx.clearRect(0, 0, w, h)
+        paint(ctx, Math.min(0.05, (now - last) / 1000), now / 1000)
+        ctx.globalAlpha = 1
+        last = now
+      }
+      const run = () => {
+        cancelAnimationFrame(frame)
+        if (document.hidden) return
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+
+      squadron.options((values) => {
+        o = { ...DEFAULTS, ...values }
+        size()
+      })
+      addEventListener('message', (e) => e.data?.squadron === 'theme' && size())
+      addEventListener('resize', size)
+      document.addEventListener('visibilitychange', run)
+      size()
+      run()
+    </script>
+  </body>
+</html>

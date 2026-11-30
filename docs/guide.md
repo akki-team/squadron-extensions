@@ -239,6 +239,28 @@ The user allows them first, like commands. Squadron copies them into a plugin fo
 
 Squadron color variables and their values, for example `{ "accent": "#4fa3e0" }`. Values are colors only: `#rgb`, `#rrggbb`, `rgb()`, `rgba()`, `hsl()`, `hsla()`.
 
+### contributes.overlay
+
+A page of the extension that Squadron lays over the window while the extension's theme is chosen in Settings › Preferences › Theme: snow, rain, a code rain. Since Squadron 0.69.0, so declare `"squadron": ">=0.69.0"`.
+
+```json
+"overlay": { "page": "overlay.html", "area": "window" }
+```
+
+| Field | Rule |
+| --- | --- |
+| `page` | The path of an `.html` file inside the extension folder. |
+| `area` | `window` (the default) covers the whole window, `header` only the header, 54 px high. |
+
+- An extension with an overlay and no `theme` colors still shows in the list of themes.
+- The page sits in a sandboxed frame (`allow-scripts`) above the interface, which takes no click, focus or scroll: the user works through it. It draws what it wants, usually in a `<canvas>` sized to `innerWidth` and `innerHeight` and redrawn with `requestAnimationFrame`.
+- The frame is transparent. Give the page `html, body { margin: 0; background: transparent }` and leave out `kit.css`, which paints a background.
+- Never declare a `color-scheme`, neither in CSS nor in a `<meta name="color-scheme">`: WebKit then paints the frame opaque, and it hides the whole window.
+- Like a panel, the page gets the [theme variables](#theme) and `squadron.options(callback)`, which calls back with the values of [`contributes.settings`](#contributessettings) and again each time the user changes one. Keep the defaults in the page too and merge the values over them. Both arrive by message once the page has loaded, so read the variables with `getComputedStyle(document.documentElement)` in the callback, and again on a `message` event whose `data.squadron` is `'theme'`, sent when the user changes theme.
+- Squadron removes the overlay when the system asks for reduced motion (`prefers-reduced-motion`).
+
+The seven `effect-*` folders in [`examples`](../examples) are overlays with their own settings, one theme each: snow, code rain, fireflies, embers, stars, rain and aurora.
+
 ## Logic in Rust
 
 The WebAssembly runs inside Squadron, one instance per extension, and keeps running while its panels are closed. Implement only what you need:
