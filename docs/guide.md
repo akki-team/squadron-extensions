@@ -251,6 +251,7 @@ A page of the extension that Squadron lays over the window while the extension's
 | --- | --- |
 | `page` | The path of an `.html` file inside the extension folder. |
 | `area` | `window` (the default) covers the whole window, `header` only the header, 54 px high. |
+| `layer` | `above` (the default) keeps the overlay over the window. `behind` draws it under the header's buttons and tabs, on the header's transparent background; elsewhere the app's own backgrounds hide it, so it suits `"area": "header"`. Since Squadron 0.70.0, so declare `"squadron": ">=0.70.0"`: an older Squadron refuses the unknown key and shows the extension in error. |
 
 - An extension with an overlay and no `theme` colors still shows in the list of themes.
 - The page sits in a sandboxed frame (`allow-scripts`) above the interface, which takes no click, focus or scroll: the user works through it. It draws what it wants, usually in a `<canvas>` sized to `innerWidth` and `innerHeight` and redrawn with `requestAnimationFrame`.
