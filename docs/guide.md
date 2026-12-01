@@ -472,6 +472,7 @@ The page runs in an isolated frame:
 
 - it can use its own HTML, CSS, JavaScript, images and fonts from the extension folder;
 - it cannot reach the network, Squadron's window, Tauri, pop-ups (`alert`, `confirm`) or `localStorage`;
+- a left click on an `<a href="https://…">`, with or without `target`, opens the link in the user's browser. This works in a panel, a page of `header.pages`, a panel in its own window and the settings page: the script Squadron adds, `kit.js`, catches the click and posts `{ squadron: 'open', url }` to Squadron, which opens it only when the URL is `https://`, the frame holds the focus, and once a second at most. Other links (`http://`, `#…`, `javascript:`) do nothing. Since Squadron 0.73.0, with no API change: declare `"squadron": ">=0.73.0"`, since an older Squadron does nothing on the click;
 - keep its state in the WebAssembly with `host::state_set`.
 
 Squadron adds a small script at the top of every page, which gives `window.squadron`:
