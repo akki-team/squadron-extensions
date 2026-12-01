@@ -23,5 +23,8 @@
   },
   "azure": {
     "repository": "https://github.com/akki-team/squadron-azure"
+  },
+  "usage": {
+    "repository": "https://github.com/akki-team/squadron-usage"
   }
 }
