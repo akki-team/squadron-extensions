@@ -85,7 +85,7 @@ Buttons and menu entries. Squadron draws them in its own style: an extension cho
 
 | Field | Rule |
 | --- | --- |
-| `slot` | `agent.tools` (the toolbar of an agent), `agent.menu` (its ⋯ menu, before Archive), `menu.squadron` (the Squadron menu) or `artifact.actions` (the Share menu of the Artifacts panel, after Publish on claude.ai). |
+| `slot` | `agent.tools` (the toolbar of an agent), `agent.menu` (its ⋯ menu, before Archive), `menu.squadron` (the Squadron menu) `artifact.actions` (the Share menu of the Artifacts panel, after Publish on claude.ai) or `header.pages` (a global page in the Extensions menu of the header, opened in place of the agent list and the conversation like Overview, its action always `panel.open`; since Squadron 0.71.0). |
 | `id` | Lowercase letters, digits and dashes, unique in the extension. The item's key is `<extension>.<id>`. |
 | `label` | A text. |
 | `hint` | Optional text, shown under the label in menus and as a tooltip on buttons. |
@@ -329,6 +329,7 @@ Without `exec` nor `agents: ["read"]` in `permissions`, the `Agent` that events,
 | `panel.closed` | none | `{ "panel": "<id>" }`. One of the extension's panels closed. Since 1.7.0. |
 | `account.form` | none | `{ "form": "<id>", "account": "<id>" }` once the user saved the form of `host::open_account`, or `{ "form": "<id>", "error": "…" }` once they cancelled it, closed Settings, or another `host::open_account` of the extension replaced it. Since 1.16.0. |
 | `account.authorized` | none | `{ "account": "<id>", "field": "<id>" }` once the browser came back from `host::authorize` with the code, or the same with `"error": "…"` when the service refused, after 5 minutes without answer, or when another `host::authorize` of the extension replaced it. Since 1.18.0. |
+| `notification.clicked` | none | `{ "page": "<id>", "data": … }`. The user clicked a notification of `host::notify_page`, once its page is open. The page may still be loading: keep what to show and post it once the page says it is ready. Since 1.22.0. |
 | `agent.status` | none | The `AgentActivity` of an agent that changed, as `host::all_agents` gives it, with `unread` since 1.8.0. Needs `agents: ["activity"]`. Since 1.7.0. |
 | `agent.started` | none | The `AgentActivity` of an agent that started; `by` is the agent that started it, none when the user did. Needs `agents: ["activity"]`. Since 1.7.0. |
 | `agent.archived` | none | The `AgentActivity` of an agent that was archived. Needs `agents: ["activity"]`. Since 1.7.0. |
@@ -344,9 +345,11 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | Function | What it does |
 | --- | --- |
 | `host::log(message)` | Writes a line to Squadron's log. |
-| `host::notify(title, body)` | Shows a system notification. |
+| `host::notify(title, body)` | Shows a system notification. Since Squadron 0.72.0, whatever the API version, its title starts with the extension's name, `Jira · …`, unless it already does, and on Linux the notification shows the extension's `logo`. The switch "Extensions can notify you" still decides. |
+| `host::notify_page(title, body, page, data) -> Result<(), String>` | Like `host::notify`, and a click on the notification opens `page`, the id of one of the extension's `header.pages` items, as its menu would, in its own window when the user moved it there, then sends the event `notification.clicked` with `{ "page", "data" }`. `data` is JSON, 4 KB at most, or `None`. An unknown `page` gives a notification whose click opens the extension's settings, with a warning in the console. Since 1.22.0, so declare `"squadron": ">=0.72.0"`. |
 | `host::insert_prompt(agent, text)` | Adds text to the message the user is writing to an agent. |
 | `host::set_badge(item, badge)` | Shows a short badge on one of the extension's items, or removes it with `None`. |
+| `host::set_project_badge(item, project, badge)` | Like `host::set_badge`, for the agents of one project only: on the `agent.tools` button and in the `agent.menu` of its agents, and on the `agent.tools` button of its project view. `project` is the project's folder, as an `Agent`'s `project` gives it with `exec` or `agents: ["read"]`, not the id of `host::projects`. There it replaces the badge of `host::set_badge`, which stays everywhere else and comes back once `None` removes this one. Since 1.22.0, so declare `"squadron": ">=0.72.0"`. |
 | `host::set_label(item, label)` | Replaces an item's label, or restores the manifest's with `None`. |
 | `host::state_get(key)`, `host::state_set(key, value)` | The extension's storage, kept across restarts and updates. 1 MB in total. |
 | `host::exec(program, args, dir)` | Runs a program listed in `permissions.exec`, without a shell. `dir` defaults to the home folder. Returns `code`, `stdout` and `stderr`. |
@@ -366,13 +369,14 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::options()` | The values of the options of `contributes.settings`, as a JSON object by id, defaults included. Since 1.4.0. |
 | `host::settings_post(message)` | Sends a JSON message to the extension's settings page while it is open. Since 1.4.0. |
 | `host::open_new_agent(agent, draft)` | Opens the New agent window in the project of `agent`, filled from `draft`, and returns the id of the draft. See [Opening New agent](#opening-new-agent). Since 1.5.0. |
+| `host::open_new_agent_in(project, draft) -> Result<String, String>` | Like `host::open_new_agent`, in the project whose folder is `project`, as for `host::set_project_badge`, even when none of its agents is open. Since it moves the view, it works only within the gesture of `host::show_agent`, and shares its limit of one call a second. An unknown folder is refused. See [Opening New agent](#opening-new-agent). Since 1.22.0, so declare `"squadron": ">=0.72.0"`. |
 | `host::update_new_agent(id, draft)` | Fills the open draft `id`, leaving the name, first message and Done when the user edited. Since 1.5.0. |
 | `host::projects()` | The projects of Squadron, archived ones included, without their folder: `id`, `name`, `color` (`#rrggbb`, when the user gave one), `group`, `archived`, `active` (when one of its agents last changed, 0 without agents), `week_agents` (distinct agents that changed over the last 7 days) and `agents` (all its agents, archived ones included). Needs `projects: ["read"]`. Since 1.7.0. |
 | `host::groups()` | The groups of projects: `id`, `name` and `parent`, the group it is nested in. Needs `projects: ["read"]`. Since 1.7.0. |
 | `host::all_agents()` | Every agent, archived ones included, and what it is doing: `id`, `project`, `name` (empty until Squadron names it; text anyone can set, so show it as text), `status`, `waiting` (`permission` or `question`), `tool` (the name of the tool it runs, never its input), `error` (`crash` or `api` while `error`, `mcp` when one of its MCP servers failed to connect), `by` (the agent that started it, none when the user did), `archived` and `since`. Never its folder, conversation, prompts, tool inputs or outputs, or costs. Needs `agents: ["activity"]`. Since 1.7.0. |
 | `host::unread_agents()` | The ids of the live agents the user has not read since their last turn, as the dot of the agent list shows them. Needs `agents: ["activity"]`. Since 1.8.0. |
 | `host::usage()` | Claude's 5-hour and weekly limits, each a `utilization` from 0 to 1 and `resets_at`, none until Squadron has read them, and the state of its API: `ok`, `overloaded` (with the `retries` Claude Code made so far), `outage`, `offline` or `signed_out`, and `since`, when `api` last changed. Fails while Squadron does not know them yet. Needs `usage: ["read"]`. Since 1.7.0. |
-| `host::show_agent(agent)` | Brings an agent to the front in Squadron; an archived one opens read only in the archive of its project. Works only within 2 s of a `squadron.send` from one of the extension's panels, while that panel is on screen, holds the focus and has the pointer over it; from a panel window, it brings Squadron's window to the front. Once a second at most, otherwise it fails with "show-agent waits a second between two calls.". It never acts on the agent. Needs `agents: ["show"]`. Since 1.7.0. |
+| `host::show_agent(agent)` | Brings an agent to the front in Squadron; an archived one opens read only in the archive of its project. Works only within 2 s of a `squadron.send` from one of the extension's panels, while that panel is on screen, holds the focus and has the pointer over it; since 1.22.0, also from its page of `header.pages`, which needs `"squadron": ">=0.72.0"`. From a panel window, it brings Squadron's window to the front. Once a second at most, otherwise it fails with "show-agent waits a second between two calls.". It never acts on the agent. Needs `agents: ["show"]`. Since 1.7.0. |
 | `host::set_agent_chips(&agent_id, json)` | Puts the extension's chips on the row of an agent in the agent list, in place of those it put before; `[]` removes them. `json` is a list of 8 at most, each `{ "key", "title" }` with optional `url` (`https://` only, opened on click), `tone` (`ok`, `err` or `info`, a coloured dot before the key) and `logo` (`false` leaves the extension's logo out, decided chip by chip). The key is trimmed and cut at 40 characters, the title at 200. No permission needed; an extension only touches its own chips, and they stay with the agent across restarts. A call with bad JSON, more than 8 chips, a chip without `key` or `title`, or an unknown agent is dropped, with a warning in the main window's console. The row shows one chip at a time, then `+N` listing them all; the chips of every extension take turns, the draft `link` first, and a chip with `tone` `err` stops the turn on itself. The user sets the transition, the interval and whether every row turns in Settings › Preferences › Agent list. Since 1.15.0. |
 | `host::fetch_capture(request, account, fields)` | Like `host::fetch`, and on a 2xx answer whose body is a JSON object, saves the string at each top-level key of `fields` in the system keyring as a `captured` field of `account`, and gives the WebAssembly `[secret]` in its place. `fields` pairs a JSON key with a field id: `[("refresh_token", "refresh-token")]`. See [Tokens from a service](#tokens-from-a-service). Since 1.16.0. |
 | `host::open_account(account, values)` | Opens Settings on the extension's page with its account form unfolded: `None` to add an account, `Some(id)` to edit one. `values` is a JSON object of `text` and `host` fields to prefill, `{}` for none. Returns the form's id at once; the event `account.form` tells how it ended. See [Opening the account form](#opening-the-account-form). Since 1.16.0. |
@@ -532,6 +536,8 @@ Labels and texts are strings or `{ "en": "…", "fr": "…" }`. `null` removes t
 - Regenerate empties the first message, puts the band back to running and sends `new-agent.regenerate` with the ids that are checked: answer it with `host::update_new_agent`.
 - `new-agent.started` comes with the agent that started, to show it on the ticket; `new-agent.closed` when the user cancels or unlinks.
 - The rest of the window is Squadron's as usual: model, effort, advisor, permission mode, agent type, files.
+
+From a page of `header.pages`, with no agent on screen, `host::open_new_agent_in(project, draft)` opens the window in a project, from its folder, with or without an open agent. It works only within the gesture of `host::show_agent`, a message from the page less than 2 s ago while it holds the focus and the pointer, once a second at most between the two. Its draft sends the same events. Since 1.22.0, so declare `"squadron": ">=0.72.0"`.
 
 The Hello example opens one from **New agent from Hello** in the agent menu.
 
@@ -999,6 +1005,7 @@ An extension built against a newer API than the installed Squadron fails to load
 | 1.19.0 | `>=0.66.0` |
 | 1.20.0 | `>=0.70.0` |
 | 1.21.0 | `>=0.72.0` |
+| 1.22.0 | `>=0.72.0` |
 
 Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
