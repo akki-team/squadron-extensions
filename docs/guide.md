@@ -168,9 +168,10 @@ For a service whose address depends on the user, such as Jira or a self-hosted G
 | `fields[].url` | Optional `https://` link, such as the page that creates the token: the `hint` becomes the link, or "Create one" without a `hint`. Opens in the browser. Since Squadron 0.46.2. |
 | `fields[].kind` | `text` (the default), `host`, `secret` or `captured`. One `host` field at most. `captured` is a secret the user never types: the extension fills it from a service's answer with `host::fetch_capture`, such as an OAuth refresh token, or Squadron fills it with the code of `host::authorize` since 1.18.0. Since 1.16.0. |
 | `fields[].copy` | Optional list of one-line strings, each once, such as the scopes a token needs. Squadron shows each as a button under the field's hint; a click copies it and the button reads "Copied" for 1.5 s. Plain strings, not texts. Since Squadron 0.54.0. |
+| `fields[].group` | Optional text, such as `{ "en": "Google OAuth client", "fr": "Client OAuth Google" }`. Consecutive fields with the same `group` show together in a block titled with it. An older Squadron ignores it. Since Squadron 0.74.0, with no API change: declare `"squadron": ">=0.74.0"` to rely on it. |
 | `check` | Optional, `true` to test accounts before they are saved and show in the list whether each one works. Needs `wasm` and `check_account`. Since Squadron 0.49.0. See [Testing an account](#testing-an-account). |
 
-The user adds, edits and removes accounts in the extension's details, or in the form `host::open_account` opens. Every field is required but `captured` ones. A `host` field takes what the user types, such as `https://acme.atlassian.net/jira`, and keeps `acme.atlassian.net`. `secret` fields go to the system keyring; leaving one empty while editing keeps the saved value. A `captured` field shows as a status line, "Received from the service and saved in the system keyring" or "Filled in by the extension after you sign in"; saving the form keeps it. Removing an account removes its secrets, captured ones included; uninstalling the extension removes its accounts and their secrets.
+The user adds, edits and removes accounts in the extension's details, or in the form `host::open_account` opens. Since Squadron 0.74.0, the form shows one field per line, in the order of the manifest. Every field is required but `captured` ones. A `host` field takes what the user types, such as `https://acme.atlassian.net/jira`, and keeps `acme.atlassian.net`. `secret` fields go to the system keyring; leaving one empty while editing keeps the saved value. Since Squadron 0.74.0, all `captured` fields show as a single sign-in line, "Sign-in · after you save, the service opens in your browser", then "Signed in" once one of them is set, without their `label` and `hint`; saving the form keeps them. Removing an account removes its secrets, captured ones included; uninstalling the extension removes its accounts and their secrets.
 
 See [Accounts](#accounts).
 
@@ -364,6 +365,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::accounts()` | The extension's accounts: their `id` and their `text` and `host` fields, never the secrets. Since 1.3.0. |
 | `host::fetch_bytes(request)` | Like `host::fetch`, with the body as bytes, for images and files. Since 1.3.0. |
 | `host::download(request, name)` | Like `host::fetch`, writing the body to `name` in the data folder. `name` is a relative path of plain names, with no `..` and no hidden name. Returns `status`, `headers`, `path` and `size`. Since 1.3.0. |
+| `host::save_file(name, bytes) -> Result<String, String>` | Writes `bytes` to `name` in the data folder and returns its path, to pass to `host::open_file`. For bytes the WebAssembly decoded itself, such as a Gmail attachment the API returns in base64url inside JSON. `name` follows the rules of `host::download`, 200 MB at most, and an existing file is replaced. See [Files and images](#files-and-images). Since 1.23.0, so declare `"squadron": ">=0.74.0"`. |
 | `host::open_file(path)` | Opens a document or an image of the data folder in the user's app for it. Programs and files outside the data folder are refused. Since 1.3.0. |
 | `host::exec_input(program, args, dir, input)` | Like `host::exec`, writing `input` to the program's standard input. Since 1.3.0. Since 1.16.0, a program declared with `"secrets": true` gets `{{…}}` resolved in `input`, and only there. See [Secrets for a program](#secrets-for-a-program). |
 | `host::options()` | The values of the options of `contributes.settings`, as a JSON object by id, defaults included. Since 1.4.0. |
@@ -876,7 +878,7 @@ No `host` field here: an account with one captures only from that host, and its 
 
 - `fields` pairs a top-level key of the JSON answer with a field id. Each field must be of kind `captured`, and the account must exist; otherwise the call fails before sending.
 - Only a 2xx answer whose body is a JSON object is captured, each listed key that holds a non-empty string. The answer the WebAssembly gets has `[secret]` there, and wherever else the value appears, headers included.
-- The form shows a `captured` field as received or not yet; the user never types it, and saving the form keeps it. Removing the account removes it.
+- The form sums up the `captured` fields in one sign-in line, signed in or not yet; the user never types them, and saving the form keeps it. Removing the account removes it.
 - Never keep a token in the state, a file or a panel, and never send one to the WebAssembly in a `panel.message`.
 - `host::accounts()` does not tell whether a `captured` field is set: a request that uses it fails until it is. Since 1.17.0, `host::account_secrets(account)` gives the ids of the `secret` and `captured` fields that are set, never their values: check that `refresh-token` is there before using it, and lead the user to sign in otherwise.
 - With `"check": true`, an account is tested before it is saved, so before any capture. Inside `check_account`, `host::account_secrets(&account.id)` answers for that account, saved or not: answer `Ok` ("Sign in after saving") when the token is not there yet, instead of sending a request and swallowing its error, or the form never saves.
@@ -923,6 +925,8 @@ Once the account is saved, `sign_in` opens the consent page with `host::authoriz
 ### Files and images
 
 `host::fetch_bytes` keeps the body as bytes: send an image to a panel as a `data:` URL, which the panel's policy allows. `host::download` writes a larger file, 200 MB at most, to the data folder, and `host::open_file` opens it for the user.
+
+`host::save_file(name, bytes)` writes bytes the WebAssembly already has, such as an attachment it decoded from base64url, to `name` in the data folder and returns the path for `host::open_file`. `name` is a relative path of plain names, none starting with `.`, as for `host::download`; 200 MB at most; an existing file is replaced. Since API 1.23.0, Squadron 0.74.0, so declare `"squadron": ">=0.74.0"`.
 
 `host::tool_file` hands a file of the data folder to the agent with the tool's result, after its text: the agent sees it without a `Read` outside its project, which asks for permission per file. Since API 1.19.0, Squadron 0.66.0, so declare `"squadron": ">=0.66.0"`.
 
@@ -1007,6 +1011,7 @@ An extension built against a newer API than the installed Squadron fails to load
 | 1.20.0 | `>=0.70.0` |
 | 1.21.0 | `>=0.72.0` |
 | 1.22.0 | `>=0.72.0` |
+| 1.23.0 | `>=0.74.0` |
 
 Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
