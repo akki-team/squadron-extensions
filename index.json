@@ -1752,6 +1752,92 @@
       ]
     },
     {
+      "id": "google-calendar",
+      "name": {
+        "en": "Google Calendar",
+        "fr": "Google Agenda"
+      },
+      "description": {
+        "en": "Your week next to your agents: the meetings to come, a reminder 5 minutes before, and Join in one click",
+        "fr": "Votre semaine à côté de vos agents : les réunions à venir, un rappel 5 minutes avant, et Rejoindre en un clic"
+      },
+      "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmZmYiLz48cGF0aCBmaWxsPSIjMTk2N2QyIiBkPSJNNCAxM1Y4YTQgNCAwIDAgMSA0LTRoNXY5eiIvPjxwYXRoIGZpbGw9IiM0Mjg1ZjQiIGQ9Ik0xMyA0aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTM1IDRoNWE0IDQgMCAwIDEgNCA0djI3aC05eiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik0zNSA0NGw5LTloLTl6Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEzIDM1aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iIzE4ODAzOCIgZD0iTTQgMzVoOXY5SDhhNCA0IDAgMCAxLTQtNHoiLz48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNCAxM2g5djIySDR6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDI4NWY0IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYuNCAxOS42UTE3LjQgMTggMTkuOCAxOHEzLjIgMCAzLjIgM3QtMy42IDNxNCAwIDQgMy4ydC0zLjYgMy4zcS0yLjggMC0zLjYtMS45TTI3IDIwLjZsMy0yLjZ2MTIuNSIvPjwvc3ZnPgo=",
+      "category": "tools",
+      "repository": "https://github.com/akki-team/squadron-google-calendar",
+      "version": "0.1.0",
+      "commit": "4ae8a098639997eed0306f6022fa18a53a43a9b4",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.1.0/google-calendar-0.1.0.tar.gz",
+      "sha256": "5aa6046732926a5be51ab41af6da835f7ad3d4f9da2c3fa938090998eebb4e95",
+      "squadron": ">=0.72.0",
+      "permissions": {
+        "network": [
+          "accounts.google.com",
+          "oauth2.googleapis.com",
+          "www.googleapis.com"
+        ]
+      },
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-01",
+          "notes": {
+            "en": [
+              "First version: the Google Calendar page in the Extensions menu, your week from Monday to Friday or one day, for one Google account or all of them.",
+              "The Next strip shows the next meeting with a Google Meet, Zoom or Microsoft Teams link, its countdown and Join, which opens it in your browser.",
+              "Click a meeting to see its time, its link, who comes and their answer, and its description.",
+              "A meeting that starts within 5 minutes or is in progress shows in the Overview, and the Extensions button shows the time of the next one.",
+              "An optional notification 5 minutes before a meeting opens the page on it. Needs Squadron 0.72."
+            ],
+            "fr": [
+              "Première version : la page Google Agenda dans le menu Extensions, votre semaine du lundi au vendredi ou un jour, pour un compte Google ou tous.",
+              "Le bandeau Prochaine montre la prochaine réunion avec un lien Google Meet, Zoom ou Microsoft Teams, son compte à rebours et Rejoindre, qui l'ouvre dans votre navigateur.",
+              "Cliquez une réunion pour voir son heure, son lien, qui vient et sa réponse, et sa description.",
+              "Une réunion qui commence dans 5 minutes ou qui est en cours s'affiche dans l'Overview, et le bouton Extensions montre l'heure de la suivante.",
+              "Une notification facultative 5 minutes avant une réunion ouvre la page dessus. Nécessite Squadron 0.72."
+            ]
+          }
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "commit": "4ae8a098639997eed0306f6022fa18a53a43a9b4",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.1.0/google-calendar-0.1.0.tar.gz",
+          "sha256": "5aa6046732926a5be51ab41af6da835f7ad3d4f9da2c3fa938090998eebb4e95",
+          "squadron": ">=0.72.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "www.googleapis.com"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.1.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "First version: the Google Calendar page in the Extensions menu, your week from Monday to Friday or one day, for one Google account or all of them.",
+                  "The Next strip shows the next meeting with a Google Meet, Zoom or Microsoft Teams link, its countdown and Join, which opens it in your browser.",
+                  "Click a meeting to see its time, its link, who comes and their answer, and its description.",
+                  "A meeting that starts within 5 minutes or is in progress shows in the Overview, and the Extensions button shows the time of the next one.",
+                  "An optional notification 5 minutes before a meeting opens the page on it. Needs Squadron 0.72."
+                ],
+                "fr": [
+                  "Première version : la page Google Agenda dans le menu Extensions, votre semaine du lundi au vendredi ou un jour, pour un compte Google ou tous.",
+                  "Le bandeau Prochaine montre la prochaine réunion avec un lien Google Meet, Zoom ou Microsoft Teams, son compte à rebours et Rejoindre, qui l'ouvre dans votre navigateur.",
+                  "Cliquez une réunion pour voir son heure, son lien, qui vient et sa réponse, et sa description.",
+                  "Une réunion qui commence dans 5 minutes ou qui est en cours s'affiche dans l'Overview, et le bouton Extensions montre l'heure de la suivante.",
+                  "Une notification facultative 5 minutes avant une réunion ouvre la page dessus. Nécessite Squadron 0.72."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "google-workspace-share",
       "name": {
         "en": "Artifact share on Google Workspace",
