@@ -29,5 +29,8 @@
   },
   "gmail": {
     "repository": "https://github.com/akki-team/squadron-gmail"
+  },
+  "google-calendar": {
+    "repository": "https://github.com/akki-team/squadron-google-calendar"
   }
 }
