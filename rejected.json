@@ -1,1 +1,7 @@
-{}
+{
+  "gmail@0.1.0": {
+    "commit": "b6ca856cfa32543300969fb3d8bb8aa502f1fcf2",
+    "error": "CHANGELOG.md:5: a line holds 300 characters at most\nCHANGELOG.md: 0.1.0 lists no change\nCHANGELOG.fr.md:5: a line holds 300 characters at most\nCHANGELOG.fr.md: 0.1.0 lists no change",
+    "at": "2026-12-02"
+  }
+}

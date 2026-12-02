@@ -2088,11 +2088,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4NjhEQiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+Cg==",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-jira",
-      "version": "0.10.0",
-      "commit": "e2483c3a9eceff43314c52e86057c5a4568d8468",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.10.0/jira-0.10.0.tar.gz",
-      "sha256": "22085112e23763d8e8de09821b69ea5993e9617a02b60ff5e7940d154522dfde",
-      "squadron": ">=0.73.0",
+      "version": "0.12.0",
+      "commit": "aa2ad69fc5518ee9d5aae9f1f3894dce2ebda513",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.12.0/jira-0.12.0.tar.gz",
+      "sha256": "8bc713e1e4602a059c8158dd107b9b44dfe20094673b666626da807ee94ce322",
+      "squadron": ">=0.75.0",
       "permissions": {
         "exec": [
           "claude",
@@ -2108,6 +2108,44 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.12.0",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "Hide Jira for this project, at the bottom of the panel's Jira projects page (⚙) and on the welcome screen of a project not linked to Jira, removes the Jira button from that project only",
+              "Settings › Extensions › Jira lists the projects where Jira is hidden, each with Show",
+              "Needs Squadron 0.75"
+            ],
+            "fr": [
+              "Masquer Jira pour ce projet, en bas de la page des projets Jira du panneau (⚙) et sur l’écran d’accueil d’un projet non lié à Jira, retire le bouton Jira de ce seul projet",
+              "Réglages › Extensions › Jira liste les projets où Jira est masqué, chacun avec Afficher",
+              "Nécessite Squadron 0.75"
+            ]
+          }
+        },
+        {
+          "version": "0.11.0",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "A Squadron project not linked to Jira opens the Jira panel on a welcome screen that leads to its Jira projects",
+              "The Jira page has a Projects tab: every Squadron project with its Jira projects, linked or changed in place",
+              "Settings › Extensions › Jira lists every Squadron project too, with Link and Edit",
+              "Jira projects are picked with switches",
+              "A spinner and what is loading replace “Loading…”",
+              "Needs Squadron 0.74"
+            ],
+            "fr": [
+              "Un projet Squadron qui n’est pas lié à Jira ouvre le panneau Jira sur un écran d’accueil qui mène à ses projets Jira",
+              "La page Jira a un onglet Projets : chaque projet Squadron avec ses projets Jira, à lier ou modifier sur place",
+              "Réglages › Extensions › Jira liste aussi chaque projet Squadron, avec Lier et Modifier",
+              "Les projets Jira se choisissent avec des interrupteurs",
+              "Un indicateur de chargement et ce qui charge remplacent « Chargement… »",
+              "Nécessite Squadron 0.74"
+            ]
+          }
+        },
         {
           "version": "0.10.0",
           "date": "2026-12-01",
@@ -2322,6 +2360,279 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.12.0",
+          "commit": "aa2ad69fc5518ee9d5aae9f1f3894dce2ebda513",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.12.0/jira-0.12.0.tar.gz",
+          "sha256": "8bc713e1e4602a059c8158dd107b9b44dfe20094673b666626da807ee94ce322",
+          "squadron": ">=0.75.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.media.atlassian.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.12.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Hide Jira for this project, at the bottom of the panel's Jira projects page (⚙) and on the welcome screen of a project not linked to Jira, removes the Jira button from that project only",
+                  "Settings › Extensions › Jira lists the projects where Jira is hidden, each with Show",
+                  "Needs Squadron 0.75"
+                ],
+                "fr": [
+                  "Masquer Jira pour ce projet, en bas de la page des projets Jira du panneau (⚙) et sur l’écran d’accueil d’un projet non lié à Jira, retire le bouton Jira de ce seul projet",
+                  "Réglages › Extensions › Jira liste les projets où Jira est masqué, chacun avec Afficher",
+                  "Nécessite Squadron 0.75"
+                ]
+              }
+            },
+            {
+              "version": "0.11.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "A Squadron project not linked to Jira opens the Jira panel on a welcome screen that leads to its Jira projects",
+                  "The Jira page has a Projects tab: every Squadron project with its Jira projects, linked or changed in place",
+                  "Settings › Extensions › Jira lists every Squadron project too, with Link and Edit",
+                  "Jira projects are picked with switches",
+                  "A spinner and what is loading replace “Loading…”",
+                  "Needs Squadron 0.74"
+                ],
+                "fr": [
+                  "Un projet Squadron qui n’est pas lié à Jira ouvre le panneau Jira sur un écran d’accueil qui mène à ses projets Jira",
+                  "La page Jira a un onglet Projets : chaque projet Squadron avec ses projets Jira, à lier ou modifier sur place",
+                  "Réglages › Extensions › Jira liste aussi chaque projet Squadron, avec Lier et Modifier",
+                  "Les projets Jira se choisissent avec des interrupteurs",
+                  "Un indicateur de chargement et ce qui charge remplacent « Chargement… »",
+                  "Nécessite Squadron 0.74"
+                ]
+              }
+            },
+            {
+              "version": "0.10.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "From the Jira page of the Extensions menu, a ticket starts a new agent in its Squadron project, or goes to one of its open agents with ▾",
+                  "With nothing to show, For you and the Jira page say so in the middle of the page, with a link from Unread to the last 14 days"
+                ],
+                "fr": [
+                  "Depuis la page Jira du menu Extensions, un ticket lance un nouvel agent dans son projet Squadron, ou part vers l’un de ses agents ouverts avec ▾",
+                  "Quand il n’y a rien à afficher, Pour vous et la page Jira le disent au milieu de la page, avec un lien de Non lus vers les 14 derniers jours"
+                ]
+              }
+            },
+            {
+              "version": "0.9.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "What happens to you in Jira: assignments, mentions, comments and status changes on your tickets, checked every 2 minutes. Needs Squadron 0.73",
+                  "A Jira page in the header's Extensions menu lists the unread events of every project, grouped by Squadron project",
+                  "The panel's For you tab lists those of the agent's project",
+                  "An opened event stays in the list until you leave the page or close the panel",
+                  "The unread count shows in the Overview and on the project's tab, or only in the Extensions menu if you turn off Show in the Overview",
+                  "A system notification for mentions and assignments",
+                  "Settings choose what to follow, how often, the Overview and the notification; each project can override any option, and each site can be left out",
+                  "Send to this agent puts the ticket in your message; its ▾ sends it to another open agent of the project or opens a new one"
+                ],
+                "fr": [
+                  "Ce qui vous arrive dans Jira : assignations, mentions, commentaires et changements de statut sur vos tickets, consultés toutes les 2 minutes. Nécessite Squadron 0.73",
+                  "Une page Jira dans le menu Extensions du header liste les événements non lus de tous les projets, groupés par projet Squadron",
+                  "L’onglet Pour vous du panneau liste ceux du projet de l’agent",
+                  "Un événement ouvert reste dans la liste jusqu’à ce que vous quittiez la page ou fermiez le panneau",
+                  "Le nombre de non-lus s’affiche dans la vue d’ensemble et sur l’onglet du projet, ou seulement dans le menu Extensions si vous coupez Afficher dans la vue d’ensemble",
+                  "Une notification système pour les mentions et les assignations",
+                  "Les réglages choisissent quoi suivre, à quelle fréquence, la vue d’ensemble et la notification ; chaque projet peut surcharger une option, et chaque site peut être exclu",
+                  "Envoyer à cet agent met le ticket dans votre message ; sa flèche l’envoie à un autre agent ouvert du projet ou en ouvre un nouveau"
+                ]
+              }
+            },
+            {
+              "version": "0.8.0",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "`jira_attachment` hands screenshots and PDFs straight to the agent: no more permission to read a file outside the project. Needs Squadron 0.66"
+                ],
+                "fr": [
+                  "`jira_attachment` donne directement les captures d’écran et les PDF à l’agent : plus de permission à accorder pour lire un fichier hors du projet. Nécessite Squadron 0.66"
+                ]
+              }
+            },
+            {
+              "version": "0.7.0",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "Agents can open a ticket's attachments: `jira_ticket` lists each one with its id, and the new `jira_attachment` tool downloads it so the agent reads screenshots and PDFs"
+                ],
+                "fr": [
+                  "Les agents peuvent ouvrir les pièces jointes d’un ticket : `jira_ticket` donne l’id de chacune, et le nouvel outil `jira_attachment` la télécharge pour que l’agent lise les captures d’écran et les PDF"
+                ]
+              }
+            },
+            {
+              "version": "0.6.1",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "When Launch agent fails from a sprint board card, its error now shows above the board instead of nothing"
+                ],
+                "fr": [
+                  "Quand « Lancer un agent » échoue depuis une carte du tableau du sprint, l’erreur s’affiche au-dessus du tableau au lieu de rien"
+                ]
+              }
+            },
+            {
+              "version": "0.6.0",
+              "date": "2026-11-25",
+              "notes": {
+                "en": [
+                  "The open sprint shows all its tickets, no longer only the first 500",
+                  "A linked project your Jira account cannot see shows a \"no access\" badge and a notice, with a way to choose other projects",
+                  "Agents searching Jira get up to 200 tickets per site, and are told when more match",
+                  "The empty board no longer shows \"false\" under its message"
+                ],
+                "fr": [
+                  "Le sprint en cours affiche tous ses tickets, plus seulement les 500 premiers",
+                  "Un projet lié que votre compte Jira ne voit pas affiche un badge « pas d’accès » et un avertissement, avec un moyen de choisir d’autres projets",
+                  "Les agents qui cherchent dans Jira obtiennent jusqu’à 200 tickets par site, et sont prévenus quand il y en a d’autres",
+                  "Le tableau vide n’affiche plus « false » sous son message"
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-11-24",
+              "notes": {
+                "en": [
+                  "Once a ticket has agents, Launch agent becomes Agent ▾: launch a new agent or bring back one of the ticket's agents, and hover one to see its state, its branch and when it was launched",
+                  "Needs Squadron 0.52.0 and asks to see your agents and show them"
+                ],
+                "fr": [
+                  "Dès qu’un ticket a des agents, Lancer un agent devient Agent ▾ : lancez un nouvel agent ou reprenez un agent du ticket, et survolez-le pour voir son état, sa branche et quand il a été lancé",
+                  "Demande Squadron 0.52.0 et l’accès à vos agents pour les afficher"
+                ]
+              }
+            },
+            {
+              "version": "0.4.2",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "The current sprint shows the tickets of projects whose key is a JQL reserved word, such as MAX"
+                ],
+                "fr": [
+                  "Le sprint en cours affiche les tickets des projets dont la clé est un mot réservé du JQL, comme MAX"
+                ]
+              }
+            },
+            {
+              "version": "0.4.1",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "The filters of the panel stay as you set them when you switch conversation or reopen the panel"
+                ],
+                "fr": [
+                  "Les filtres du panneau restent tels que vous les avez réglés quand vous changez de conversation ou rouvrez le panneau"
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "Test the connection before saving a Jira site, and see in the list whether each one works: connected as whom and how many projects, or why it fails",
+                  "Scrollbars in the panel take their own space instead of covering the filter counts"
+                ],
+                "fr": [
+                  "Testez la connexion avant d’enregistrer un site Jira, et voyez dans la liste si chacun marche : connecté en tant que qui et combien de projets, ou pourquoi il échoue",
+                  "Les barres de défilement du panneau prennent leur propre place au lieu de couvrir les compteurs des filtres"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The board and the list follow the columns of your Jira board, in its order, with the statuses each column holds",
+                  "Drag a column header to move it; Jira order puts them back",
+                  "The filters on the left of the board fold away and come back with the button next to the search",
+                  "Launch agent on a card is an outlined button with a sparkle, no longer an arrow"
+                ],
+                "fr": [
+                  "Le tableau et la liste suivent les colonnes de votre board Jira, dans son ordre, avec les statuts que chaque colonne regroupe",
+                  "Glissez l’en-tête d’une colonne pour la déplacer ; Ordre de Jira les remet en place",
+                  "Les filtres à gauche du tableau se replient et reviennent avec le bouton à côté de la recherche",
+                  "Lancer un agent, sur une carte, est un bouton à contour avec une étincelle, plus une flèche"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The Jira logo on the extension and on the Jira button of each agent",
+                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
+                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
+                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
+                ],
+                "fr": [
+                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
+                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
+                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
+                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
+                ],
+                "fr": [
+                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-13",
+              "notes": {
+                "en": [
+                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
+                  "A ticket goes into your message, or Haiku turns it into an instruction",
+                  "Attachments open in their app",
+                  "Agents get jira_ticket, jira_sprint and jira_search"
+                ],
+                "fr": [
+                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
+                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
+                  "Les pièces jointes s’ouvrent dans leur application",
+                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.10.0",
           "commit": "e2483c3a9eceff43314c52e86057c5a4568d8468",
@@ -3587,72 +3898,6 @@
                 ]
               }
             },
-            {
-              "version": "0.2.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The Jira logo on the extension and on the Jira button of each agent",
-                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
-                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
-                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
-                ],
-                "fr": [
-                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
-                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
-                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
-                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
-                ]
-              }
-            },
-            {
-              "version": "0.1.1",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
-                ],
-                "fr": [
-                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
-                ]
-              }
-            },
-            {
-              "version": "0.1.0",
-              "date": "2026-11-13",
-              "notes": {
-                "en": [
-                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
-                  "A ticket goes into your message, or Haiku turns it into an instruction",
-                  "Attachments open in their app",
-                  "Agents get jira_ticket, jira_sprint and jira_search"
-                ],
-                "fr": [
-                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
-                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
-                  "Les pièces jointes s’ouvrent dans leur application",
-                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "version": "0.2.0",
-          "commit": "76666f73affcb6d6c5f0dffdac36590144c60e56",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.2.0/jira-0.2.0.tar.gz",
-          "sha256": "f58fe711a9a78c00c80b3c3358af0cc0625923239e483b7592aac5206c0232f8",
-          "squadron": ">=0.47.0",
-          "permissions": {
-            "exec": [
-              "claude",
-              "git"
-            ],
-            "network": [
-              "api.media.atlassian.com"
-            ]
-          },
-          "changelog": [
             {
               "version": "0.2.0",
               "date": "2026-11-16",
