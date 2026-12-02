@@ -26,5 +26,8 @@
   },
   "usage": {
     "repository": "https://github.com/akki-team/squadron-usage"
+  },
+  "gmail": {
+    "repository": "https://github.com/akki-team/squadron-gmail"
   }
 }
