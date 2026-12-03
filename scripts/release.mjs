@@ -57,9 +57,9 @@ for (let attempt = 1; ; attempt++) {
     const live = await (await fetch(`${repository}/releases/latest/download/catalog.json`)).json()
     const bytes = Buffer.from(await (await fetch(live.archive)).arrayBuffer())
     if (live.sha256 === sha256 && createHash('sha256').update(bytes).digest('hex') === sha256) break
-    throw new Error('the published files do not match yet')
+    throw new Error(`the published files do not match yet: latest is ${live.version}`)
   } catch (e) {
-    if (attempt === 12) throw e
+    if (attempt === 60) throw e
     await new Promise((r) => setTimeout(r, 10_000))
   }
 }
