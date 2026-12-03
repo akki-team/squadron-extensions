@@ -1752,6 +1752,130 @@
       ]
     },
     {
+      "id": "gmail",
+      "name": {
+        "en": "Gmail",
+        "fr": "Gmail"
+      },
+      "description": {
+        "en": "Your mailbox next to your agents: read and answer your mails, count the unread in the Overview, and hand a thread to an agent",
+        "fr": "Votre boîte mail à côté de vos agents : lire et répondre à vos mails, compter les non-lus dans l'Overview, et confier un fil à un agent"
+      },
+      "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDQyIDg4IDY2Ij48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNTggMTA4aDE0Vjc0TDUyIDU5djQzYzAgMy4zMiAyLjY5IDYgNiA2Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEyMCAxMDhoMTRjMy4zMiAwIDYtMi42OSA2LTZWNTlsLTIwIDE1Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTEyMCA0OHYyNmwyMC0xNXYtOGMwLTcuNDItOC40Ny0xMS42NS0xNC40LTcuMiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik03MiA3NFY0OGwyNCAxOCAyNC0xOHYyNkw5NiA5MiIvPjxwYXRoIGZpbGw9IiNjNTIyMWYiIGQ9Ik01MiA1MXY4bDIwIDE1VjQ4bC01LjYtNC4yYy01Ljk0LTQuNDUtMTQuNC0uMjItMTQuNCA3LjIiLz48L3N2Zz4K",
+      "category": "tools",
+      "repository": "https://github.com/akki-team/squadron-gmail",
+      "version": "0.1.1",
+      "commit": "d27e389b0de679a1b938ad06c63fbd5ed5edd9f8",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.1.1/gmail-0.1.1.tar.gz",
+      "sha256": "a3ae5e3b4dd7b48aa07cec7d9278eb324c48a0c8e0e1cc96ad2fba65f22bfa4b",
+      "squadron": ">=0.74.0",
+      "permissions": {
+        "network": [
+          "accounts.google.com",
+          "oauth2.googleapis.com",
+          "gmail.googleapis.com",
+          "people.googleapis.com",
+          "lh3.googleusercontent.com"
+        ],
+        "agents": [
+          "read",
+          "activity",
+          "show"
+        ]
+      },
+      "changelog": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "Deleting a thread no longer fails with “Gmail answered 411.”"
+            ],
+            "fr": [
+              "Supprimer un fil n'échoue plus avec « Gmail answered 411. »"
+            ]
+          }
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "The Gmail page in the Extensions menu: labels, mails, search, threads drawn as a discussion, attachments, reply and reply all",
+              "The unread count in the Overview and new-mail notifications, both optional",
+              "Gmail threads handed to agents: launch, link, or put in my message",
+              "The `gmail_linked`, `gmail_search`, `gmail_read` and `gmail_attachment` tools for agents",
+              "Needs Squadron 0.71"
+            ],
+            "fr": [
+              "La page Gmail dans le menu Extensions : libellés, mails, recherche, fils affichés comme une discussion, pièces jointes, répondre et répondre à tous",
+              "Le compteur de non-lus dans l'Overview et les notifications de nouveaux mails, tous deux facultatifs",
+              "Les fils Gmail confiés aux agents : lancer, lier ou mettre dans mon message",
+              "Les outils `gmail_linked`, `gmail_search`, `gmail_read` et `gmail_attachment` pour les agents",
+              "Nécessite Squadron 0.71"
+            ]
+          }
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.1",
+          "commit": "d27e389b0de679a1b938ad06c63fbd5ed5edd9f8",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.1.1/gmail-0.1.1.tar.gz",
+          "sha256": "a3ae5e3b4dd7b48aa07cec7d9278eb324c48a0c8e0e1cc96ad2fba65f22bfa4b",
+          "squadron": ">=0.74.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "gmail.googleapis.com",
+              "people.googleapis.com",
+              "lh3.googleusercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.1.1",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Deleting a thread no longer fails with “Gmail answered 411.”"
+                ],
+                "fr": [
+                  "Supprimer un fil n'échoue plus avec « Gmail answered 411. »"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "The Gmail page in the Extensions menu: labels, mails, search, threads drawn as a discussion, attachments, reply and reply all",
+                  "The unread count in the Overview and new-mail notifications, both optional",
+                  "Gmail threads handed to agents: launch, link, or put in my message",
+                  "The `gmail_linked`, `gmail_search`, `gmail_read` and `gmail_attachment` tools for agents",
+                  "Needs Squadron 0.71"
+                ],
+                "fr": [
+                  "La page Gmail dans le menu Extensions : libellés, mails, recherche, fils affichés comme une discussion, pièces jointes, répondre et répondre à tous",
+                  "Le compteur de non-lus dans l'Overview et les notifications de nouveaux mails, tous deux facultatifs",
+                  "Les fils Gmail confiés aux agents : lancer, lier ou mettre dans mon message",
+                  "Les outils `gmail_linked`, `gmail_search`, `gmail_read` et `gmail_attachment` pour les agents",
+                  "Nécessite Squadron 0.71"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "google-calendar",
       "name": {
         "en": "Google Calendar",
@@ -1764,19 +1888,48 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmZmYiLz48cGF0aCBmaWxsPSIjMTk2N2QyIiBkPSJNNCAxM1Y4YTQgNCAwIDAgMSA0LTRoNXY5eiIvPjxwYXRoIGZpbGw9IiM0Mjg1ZjQiIGQ9Ik0xMyA0aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTM1IDRoNWE0IDQgMCAwIDEgNCA0djI3aC05eiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik0zNSA0NGw5LTloLTl6Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEzIDM1aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iIzE4ODAzOCIgZD0iTTQgMzVoOXY5SDhhNCA0IDAgMCAxLTQtNHoiLz48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNCAxM2g5djIySDR6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDI4NWY0IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYuNCAxOS42UTE3LjQgMTggMTkuOCAxOHEzLjIgMCAzLjIgM3QtMy42IDNxNCAwIDQgMy4ydC0zLjYgMy4zcS0yLjggMC0zLjYtMS45TTI3IDIwLjZsMy0yLjZ2MTIuNSIvPjwvc3ZnPgo=",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-google-calendar",
-      "version": "0.1.0",
-      "commit": "4ae8a098639997eed0306f6022fa18a53a43a9b4",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.1.0/google-calendar-0.1.0.tar.gz",
-      "sha256": "5aa6046732926a5be51ab41af6da835f7ad3d4f9da2c3fa938090998eebb4e95",
+      "version": "0.3.0",
+      "commit": "6ed7feb6b6aed20dc352869df43e296ab35a8969",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.3.0/google-calendar-0.3.0.tar.gz",
+      "sha256": "20c58c30d495339be687d00441c3c61a4edb48509d0b5875340ba5b6965e8edc",
       "squadron": ">=0.72.0",
       "permissions": {
         "network": [
           "accounts.google.com",
           "oauth2.googleapis.com",
-          "www.googleapis.com"
+          "www.googleapis.com",
+          "people.googleapis.com"
         ]
       },
       "changelog": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "**Calendars** finds a colleague by name in your company directory as you type. It needs the People API and the `directory.readonly` scope on your Google client, then a new sign-in.",
+              "People you add to **Calendars** are no longer kept: they go when you leave the page, and × removes them sooner."
+            ],
+            "fr": [
+              "**Agendas** trouve un collègue par son nom dans l'annuaire de l'entreprise, dès la saisie. Il faut l'API People et la permission `directory.readonly` sur votre client Google, puis une nouvelle connexion.",
+              "Les personnes ajoutées dans **Agendas** ne sont plus gardées : elles partent quand vous quittez la page, et × les retire avant."
+            ]
+          }
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-02",
+          "notes": {
+            "en": [
+              "**Calendars** in the toolbar shows other people's calendars next to yours, each in its own colour: the calendars you follow in Google Calendar, or anyone you add by email address. A calendar shared as free/busy only shows **Busy** blocks.",
+              "When the Google Calendar API is off, the page and the account check give Google's link to turn it on, and the page opens the setup guide from the error."
+            ],
+            "fr": [
+              "**Agendas**, dans la barre, affiche l'agenda d'autres personnes à côté du vôtre, chacun dans sa couleur : les agendas que vous suivez dans Google Agenda, ou toute personne ajoutée par son adresse e-mail. Un agenda partagé en disponibilités seules affiche des créneaux **Occupé**.",
+              "Quand l'API Google Calendar est désactivée, la page et le test du compte donnent le lien de Google pour l'activer, et la page ouvre le guide de configuration depuis l'erreur."
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-01",
@@ -1799,6 +1952,71 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.3.0",
+          "commit": "6ed7feb6b6aed20dc352869df43e296ab35a8969",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.3.0/google-calendar-0.3.0.tar.gz",
+          "sha256": "20c58c30d495339be687d00441c3c61a4edb48509d0b5875340ba5b6965e8edc",
+          "squadron": ">=0.72.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "www.googleapis.com",
+              "people.googleapis.com"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.3.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "**Calendars** finds a colleague by name in your company directory as you type. It needs the People API and the `directory.readonly` scope on your Google client, then a new sign-in.",
+                  "People you add to **Calendars** are no longer kept: they go when you leave the page, and × removes them sooner."
+                ],
+                "fr": [
+                  "**Agendas** trouve un collègue par son nom dans l'annuaire de l'entreprise, dès la saisie. Il faut l'API People et la permission `directory.readonly` sur votre client Google, puis une nouvelle connexion.",
+                  "Les personnes ajoutées dans **Agendas** ne sont plus gardées : elles partent quand vous quittez la page, et × les retire avant."
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "**Calendars** in the toolbar shows other people's calendars next to yours, each in its own colour: the calendars you follow in Google Calendar, or anyone you add by email address. A calendar shared as free/busy only shows **Busy** blocks.",
+                  "When the Google Calendar API is off, the page and the account check give Google's link to turn it on, and the page opens the setup guide from the error."
+                ],
+                "fr": [
+                  "**Agendas**, dans la barre, affiche l'agenda d'autres personnes à côté du vôtre, chacun dans sa couleur : les agendas que vous suivez dans Google Agenda, ou toute personne ajoutée par son adresse e-mail. Un agenda partagé en disponibilités seules affiche des créneaux **Occupé**.",
+                  "Quand l'API Google Calendar est désactivée, la page et le test du compte donnent le lien de Google pour l'activer, et la page ouvre le guide de configuration depuis l'erreur."
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "First version: the Google Calendar page in the Extensions menu, your week from Monday to Friday or one day, for one Google account or all of them.",
+                  "The Next strip shows the next meeting with a Google Meet, Zoom or Microsoft Teams link, its countdown and Join, which opens it in your browser.",
+                  "Click a meeting to see its time, its link, who comes and their answer, and its description.",
+                  "A meeting that starts within 5 minutes or is in progress shows in the Overview, and the Extensions button shows the time of the next one.",
+                  "An optional notification 5 minutes before a meeting opens the page on it. Needs Squadron 0.72."
+                ],
+                "fr": [
+                  "Première version : la page Google Agenda dans le menu Extensions, votre semaine du lundi au vendredi ou un jour, pour un compte Google ou tous.",
+                  "Le bandeau Prochaine montre la prochaine réunion avec un lien Google Meet, Zoom ou Microsoft Teams, son compte à rebours et Rejoindre, qui l'ouvre dans votre navigateur.",
+                  "Cliquez une réunion pour voir son heure, son lien, qui vient et sa réponse, et sa description.",
+                  "Une réunion qui commence dans 5 minutes ou qui est en cours s'affiche dans l'Overview, et le bouton Extensions montre l'heure de la suivante.",
+                  "Une notification facultative 5 minutes avant une réunion ouvre la page dessus. Nécessite Squadron 0.72."
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "commit": "4ae8a098639997eed0306f6022fa18a53a43a9b4",
