@@ -332,6 +332,8 @@ Without `exec` nor `agents: ["read"]` in `permissions`, the `Agent` that events,
 | `account.authorized` | none | `{ "account": "<id>", "field": "<id>" }` once the browser came back from `host::authorize` with the code, or the same with `"error": "…"` when the service refused, after 5 minutes without answer, or when another `host::authorize` of the extension replaced it. Since 1.18.0. |
 | `notification.clicked` | none | `{ "page": "<id>", "data": … }`. The user clicked a notification of `host::notify_page`, once its page is open. The page may still be loading: keep what to show and post it once the page says it is ready. Since 1.22.0. |
 | `file.saved` | none | `{ "id": "<id>", "path": "…" }` once the user saved the file of `host::save_as` where they chose, `{ "id": "<id>", "cancelled": true }` when they cancelled the dialog, or `{ "id": "<id>", "error": "…" }` when the write failed. `id` is the one `host::save_as` returned. Since 1.25.0. |
+| `banner.action` | none | `{ "action": "<id>", "data": … }`. The user clicked an action of the extension's banner, once its `url` opened. See [Banners](#banners). Since 1.27.0. |
+| `banner.closed` | none | `{ "data": … }`. The user closed the extension's banner, or turned its banners off. See [Banners](#banners). Since 1.27.0. |
 | `agent.status` | none | The `AgentActivity` of an agent that changed, as `host::all_agents` gives it, with `unread` since 1.8.0. Needs `agents: ["activity"]`. Since 1.7.0. |
 | `agent.started` | none | The `AgentActivity` of an agent that started; `by` is the agent that started it, none when the user did. Needs `agents: ["activity"]`. Since 1.7.0. |
 | `agent.archived` | none | The `AgentActivity` of an agent that was archived. Needs `agents: ["activity"]`. Since 1.7.0. |
@@ -395,6 +397,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::open_in_editor(agent, path, line) -> Result<(), String>` | Opens a file in Squadron's editor of the project of `agent`, at `line` when given, counted from 1. `path` is relative to the agent's folder, its worktree when it has one, made of plain names: no `..`, no absolute path. Only for the agent on screen, like `host::insert_prompt`; otherwise nothing opens and a warning goes to the console. Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
 | `host::set_vignette(item, html, width) -> Result<(), String>` | Draws `html` in place of the badge of one of the extension's `agent.tools` buttons, 18 px high and `width` px wide, 1 to 120; an empty `html` removes it. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
 | `host::set_waiting(item, count, detail, project) -> Result<(), String>` | Says that `count` things wait for the user behind one of the extension's items, 0 clearing it: a row in the Overview and the count on the Overview tab, and on a project's tab with `project`. `detail` is one line of 60 characters at most. See [What waits and vignettes](#what-waits-and-vignettes). Since 1.20.0, so declare `"squadron": ">=0.70.0"`. |
+| `host::set_banner(banner) -> Result<(), String>` | Shows the extension's banner at the top of Squadron's main window, under the header, whatever the view, or removes it with `None`. `banner` is JSON. Fails with `banners are off` when the user turned the extension's banners off. See [Banners](#banners). Since 1.27.0, so declare `"squadron": ">=0.77.0"`. |
 | `host::usage_stats() -> Result<String, String>` | Claude Code's statistics over the last 92 days, as on Squadron's Usage page, in JSON: `hours`, a list of `[hour, totals]` with the hour in seconds since 1970 and its tokens by kind (`input`, `cache_write`, `cache_read`, `output`, `advisor`), `turns`, and its tokens by `sources`, `projects` (folders), `models`, `contexts` (5 context sizes) and `calls`; `sessions`, each with `id`, `project` (folder), `title`, `tokens`, `turns`, `peak`, `start` and `end`; `bigs`, the large outputs Claude read again, with `label`, `source`, `tokens`, `rereads`, `project` and `at`; `plugins`, the installed plugins with `id`, `name`, `enabled` and `hooks`, their number of hooks, none when disabled; `compact_window`, the auto-compact threshold set in Squadron, 0 by default. The first call can take up to a minute while Squadron reads the transcripts. Read only: disabling a plugin or setting the auto-compact stays in Squadron. Needs `usage: ["stats"]`. Since 1.21.0, so declare `"squadron": ">=0.72.0"`. |
 
 `host::projects`, `host::groups` and `host::all_agents` give a project's `id`, a group's `id` and `parent`, and an agent's `project` as opaque ids: the same across restarts, different for each extension, never the folder. An `Agent` that an event, an action or a tool receives with `exec` or `agents: ["read"]` carries the folder as `project` instead. Agent ids are the same everywhere.
@@ -425,6 +428,89 @@ fn on_event(name: String, _agent: Option<Agent>, _data: String) {
 - `detail` is one line of 60 characters at most, or `set_waiting` returns an error.
 - `project` is a project's folder, as the `project` of an `Agent` gives it with `exec` or `agents: ["read"]`, not the opaque id of `host::projects`. The count then also adds to that project's tab, which rings like a project with a waiting agent, and Open runs the item in that project. A folder Squadron does not know only reaches the Overview.
 - `set_vignette`: on an `agent.tools` button, in place of its badge, which it wins over. HTML and CSS only, 16 KB at most, `width` from 1 to 120, or it returns an error. No script runs, nothing is fetched and clicks go to the button: images and fonts go as `data:` URLs. The page gets the variables of extension pages (see [Theme](#theme)), but not Squadron's fonts: `var(--sans)` falls back to the system's.
+
+### Banners
+
+`host::set_banner` shows a banner at the top of Squadron's main window, under the header, whatever the view: an agent, the Overview, a page of `header.pages`. It is for what needs the user now, such as a meeting about to start or a failed deploy, where a notification goes unseen and `set_waiting` waits for them to look. Since API 1.27.0, Squadron 0.77.0, so declare `"squadron": ">=0.77.0"`.
+
+```rust
+use serde_json::json;
+
+fn on_event(name: String, _agent: Option<Agent>, data: String) {
+    match name.as_str() {
+        "started" | "timer" => remind(),
+        "banner.closed" => {
+            let data: serde_json::Value = serde_json::from_str(&data).unwrap_or_default();
+            if let Some(id) = data["data"]["event"].as_str() {
+                host::state_set(&format!("ignored:{id}"), Some("1"));
+            }
+        }
+        _ => {}
+    }
+}
+
+fn remind() {
+    let Some(meeting) = next_meeting() else {
+        host::set_timer(300);
+        return;
+    };
+    let to_start = meeting.start.saturating_sub(now());
+    if to_start <= 300 && host::state_get(&format!("ignored:{}", meeting.id)).is_none() {
+        let banner = json!({
+            "text": "Sprint review",
+            "detail": "Google Meet · 6 guests",
+            "tone": if to_start == 0 { "urgent" } else { "info" },
+            "at": meeting.start,
+            "expires": meeting.end,
+            "actions": [{ "id": "join", "label": { "en": "Join", "fr": "Rejoindre" }, "url": meeting.meet }],
+            "close": { "en": "Ignore", "fr": "Ignorer" },
+            "data": { "event": meeting.id },
+        });
+        if let Err(error) = host::set_banner(Some(&banner.to_string())) {
+            let notified = format!("notified:{}", meeting.id);
+            if error == "banners are off" && host::state_get(&notified).is_none() {
+                host::notify("Sprint review", "Starts in 5 minutes.");
+                host::state_set(&notified, Some("1"));
+            }
+        }
+    }
+    let wait = match to_start {
+        301.. => to_start - 300,
+        1..=300 => to_start,
+        _ => 300,
+    };
+    host::set_timer(wait.max(10) as u32);
+}
+```
+
+Five minutes before, the banner says "Sprint review · in 5 min" with a Join button; at the start time the same call with `tone` `urgent` replaces it. Squadron counts the minutes down itself and removes the banner at `expires`, so the extension wakes up only twice. Ignore sends `banner.closed`, and the extension stops showing that meeting.
+
+| Function | What it does |
+| --- | --- |
+| `host::set_banner(banner: Option<&str>) -> Result<(), String>` | One banner per extension: the last call wins and replaces the one shown, `None` removes it. Fails with `banners are off` when the user turned the extension's banners off: tell them with `host::notify` instead. Bad JSON, an unknown `icon` or a field over its limit fails and changes nothing. |
+
+| Field | Rule |
+| --- | --- |
+| `text` | Required, a string or `{ "en": …, "fr": … }`, 80 characters at most. |
+| `detail` | Optional, a second line, same form, 120 characters at most. |
+| `tone` | `info` (default) or `urgent`. An urgent banner is drawn in the colors of what waits for the user, shown first, and the strip never rolls away from it. |
+| `at`, `expires` | Optional, seconds since 1970. Squadron shows the time to `at` ("in 5 min", "now", "3 min ago") and keeps it up to date without waking the extension, and removes the banner once `expires` passes, even if the extension stopped. |
+| `icon` | Optional, one of the icons of items (see [contributes.items](#contributesitems)), the extension's `logo` by default. |
+| `actions` | 0 to 3 `{ "id", "label", "url", "keep" }`: `label` 24 characters at most, a string or `{ "en", "fr" }`, `url` `https://` only, opened in the browser. The first is the main button. A click removes the banner, unless `keep` is `true`. |
+| `close` | Optional label of the close button, in place of ×. |
+| `data` | Optional JSON, 4 KB at most, given back with the events. |
+
+| Event | `data` |
+| --- | --- |
+| `banner.action` | `{ "action": "<id>", "data": … }`, after its `url` opened. |
+| `banner.closed` | `{ "data": … }`, when the user closed the banner or turned the extension's banners off. |
+
+Neither comes when the extension removes its banner, nor when `expires` passes.
+
+- No permission to declare. The user turns an extension's banners off in Settings › Extensions › its name › Options, or from the banner's ⋯ menu.
+- The user picks how banners show, a strip under the header or cards on the right, for every extension; the extension does not.
+- With several banners, urgent ones come first, then the most recent; the strip rolls to the next every 6 s.
+- Text only, no HTML: for a picture, use `host::set_vignette`.
 
 ## Sharing an artifact
 
