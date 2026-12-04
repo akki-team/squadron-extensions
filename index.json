@@ -1764,10 +1764,10 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDQyIDg4IDY2Ij48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNTggMTA4aDE0Vjc0TDUyIDU5djQzYzAgMy4zMiAyLjY5IDYgNiA2Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEyMCAxMDhoMTRjMy4zMiAwIDYtMi42OSA2LTZWNTlsLTIwIDE1Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTEyMCA0OHYyNmwyMC0xNXYtOGMwLTcuNDItOC40Ny0xMS42NS0xNC40LTcuMiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik03MiA3NFY0OGwyNCAxOCAyNC0xOHYyNkw5NiA5MiIvPjxwYXRoIGZpbGw9IiNjNTIyMWYiIGQ9Ik01MiA1MXY4bDIwIDE1VjQ4bC01LjYtNC4yYy01Ljk0LTQuNDUtMTQuNC0uMjItMTQuNCA3LjIiLz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-gmail",
-      "version": "0.1.1",
-      "commit": "d27e389b0de679a1b938ad06c63fbd5ed5edd9f8",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.1.1/gmail-0.1.1.tar.gz",
-      "sha256": "a3ae5e3b4dd7b48aa07cec7d9278eb324c48a0c8e0e1cc96ad2fba65f22bfa4b",
+      "version": "0.3.0",
+      "commit": "e9b24723883a935082ffd8d9b10bc39dda844856",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.3.0/gmail-0.3.0.tar.gz",
+      "sha256": "2d6347698ae048333d52ba446bf09fc32c5e06ca452ec4241475a8d88a2d8c9f",
       "squadron": ">=0.74.0",
       "permissions": {
         "network": [
@@ -1781,9 +1781,168 @@
           "read",
           "activity",
           "show"
+        ],
+        "projects": [
+          "read"
         ]
       },
       "changelog": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Fold the signature under the editor by default; one click shows it"
+            ],
+            "fr": [
+              "La signature est repliée par défaut sous l'éditeur ; un clic l'affiche"
+            ]
+          }
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Resize the reply editor by dragging the line above it; the height is kept"
+            ],
+            "fr": [
+              "Redimensionner l'éditeur de réponse en tirant la ligne au-dessus ; la hauteur est conservée"
+            ]
+          }
+        },
+        {
+          "version": "0.1.10",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Show the right account's mails when you switch account while a list is loading",
+              "Load a new mail before its notification, so it is in the list when you open Gmail"
+            ],
+            "fr": [
+              "Afficher les mails du bon compte quand on change de compte pendant un chargement",
+              "Charger un nouveau mail avant sa notification, pour qu'il soit dans la liste à l'ouverture"
+            ]
+          }
+        },
+        {
+          "version": "0.1.9",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Show sub-labels under their parent label, and fold them away with the arrow next to it"
+            ],
+            "fr": [
+              "Afficher les sous-libellés sous leur libellé parent, et les replier avec la flèche à côté"
+            ]
+          }
+        },
+        {
+          "version": "0.1.8",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Mark the threads with an unsent reply or forward with a red Draft",
+              "Suggest recipients as you type in To, Cc and Forward, with their photo: the people you write to most first, then your Google domain"
+            ],
+            "fr": [
+              "Marquer d'un Brouillon rouge les fils qui ont une réponse ou un transfert non envoyé",
+              "Proposer les destinataires pendant la saisie dans À, Cc et Transférer, avec leur photo : les personnes à qui vous écrivez le plus d'abord, puis votre domaine Google"
+            ]
+          }
+        },
+        {
+          "version": "0.1.7",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Forward a mail with its attachments, and add a message above it",
+              "Select several mails (checkbox, Ctrl+click, Shift+click) to mark them read, star, archive, move or delete them at once, from the bar or the right-click menu",
+              "Sort labels like Gmail: _Test first, accents and case ignored, sub-labels under their parent",
+              "Keep drafts, signatures, column widths and folded labels across restarts"
+            ],
+            "fr": [
+              "Transférer un mail avec ses pièces jointes, et ajouter un message au-dessus",
+              "Sélectionner plusieurs mails (case à cocher, Ctrl+clic, Maj+clic) pour les marquer lus, suivis, les archiver, déplacer ou supprimer d'un coup, depuis la barre ou le clic droit",
+              "Trier les libellés comme Gmail : _Test en premier, sans tenir compte des accents ni de la casse, sous-libellés sous leur parent",
+              "Garder les brouillons, signatures, largeurs de colonnes et libellés repliés d'un redémarrage à l'autre"
+            ]
+          }
+        },
+        {
+          "version": "0.1.6",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Write a new mail from the New mail button",
+              "Format replies and new mails: bold, italic, underline, lists, links",
+              "Add a signature to your mails, taken from Gmail at first and editable for each account",
+              "Fold the labels, the panel remembers it",
+              "Drag the edge of the nav or of the list to resize it",
+              "Loading lists, mails, labels and image thumbnails show placeholders instead of a spinner"
+            ],
+            "fr": [
+              "Écrire un nouveau mail depuis le bouton Nouveau message",
+              "Mettre en forme les réponses et les nouveaux mails : gras, italique, souligné, listes, liens",
+              "Ajouter une signature à ses mails, reprise de Gmail au départ et modifiable pour chaque compte",
+              "Replier les libellés, le panneau s'en souvient",
+              "Tirer le bord de la navigation ou de la liste pour changer sa largeur",
+              "Les listes, mails, libellés et miniatures d'images en cours de chargement s'affichent en squelette au lieu d'un indicateur rotatif"
+            ]
+          }
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "The account switcher no longer disappears when the account has many labels"
+            ],
+            "fr": [
+              "Le sélecteur de compte ne disparaît plus quand le compte a beaucoup de libellés"
+            ]
+          }
+        },
+        {
+          "version": "0.1.4",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "The reply box grows with its text",
+              "The reply draft and the open mail are kept when you leave the Gmail panel and come back"
+            ],
+            "fr": [
+              "Le champ de réponse s'agrandit avec son texte",
+              "Le brouillon de réponse et le mail ouvert sont gardés quand on quitte le panneau Gmail et qu'on y revient"
+            ]
+          }
+        },
+        {
+          "version": "0.1.3",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "Each account is its own mailbox: no more merged All accounts, the labels are those of the account, and the account switcher shows the unread mails of the others"
+            ],
+            "fr": [
+              "Chaque compte est une boîte à part : plus de Tous les comptes fusionné, les libellés sont ceux du compte, et le sélecteur de compte montre les non-lus des autres"
+            ]
+          }
+        },
+        {
+          "version": "0.1.2",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "`gmail_attachment` gives agents images and PDFs, attached to its result, and saves other files to a path they can read",
+              "Project colors in the Launch an agent menu"
+            ],
+            "fr": [
+              "`gmail_attachment` donne aux agents les images et les PDF, joints à son résultat, et enregistre les autres fichiers à un chemin qu'ils peuvent lire",
+              "Les couleurs des projets dans le menu Lancer un agent"
+            ]
+          }
+        },
         {
           "version": "0.1.1",
           "date": "2026-12-02",
@@ -1818,6 +1977,220 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.3.0",
+          "commit": "e9b24723883a935082ffd8d9b10bc39dda844856",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.3.0/gmail-0.3.0.tar.gz",
+          "sha256": "2d6347698ae048333d52ba446bf09fc32c5e06ca452ec4241475a8d88a2d8c9f",
+          "squadron": ">=0.74.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "gmail.googleapis.com",
+              "people.googleapis.com",
+              "lh3.googleusercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ],
+            "projects": [
+              "read"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.3.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Fold the signature under the editor by default; one click shows it"
+                ],
+                "fr": [
+                  "La signature est repliée par défaut sous l'éditeur ; un clic l'affiche"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Resize the reply editor by dragging the line above it; the height is kept"
+                ],
+                "fr": [
+                  "Redimensionner l'éditeur de réponse en tirant la ligne au-dessus ; la hauteur est conservée"
+                ]
+              }
+            },
+            {
+              "version": "0.1.10",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show the right account's mails when you switch account while a list is loading",
+                  "Load a new mail before its notification, so it is in the list when you open Gmail"
+                ],
+                "fr": [
+                  "Afficher les mails du bon compte quand on change de compte pendant un chargement",
+                  "Charger un nouveau mail avant sa notification, pour qu'il soit dans la liste à l'ouverture"
+                ]
+              }
+            },
+            {
+              "version": "0.1.9",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show sub-labels under their parent label, and fold them away with the arrow next to it"
+                ],
+                "fr": [
+                  "Afficher les sous-libellés sous leur libellé parent, et les replier avec la flèche à côté"
+                ]
+              }
+            },
+            {
+              "version": "0.1.8",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Mark the threads with an unsent reply or forward with a red Draft",
+                  "Suggest recipients as you type in To, Cc and Forward, with their photo: the people you write to most first, then your Google domain"
+                ],
+                "fr": [
+                  "Marquer d'un Brouillon rouge les fils qui ont une réponse ou un transfert non envoyé",
+                  "Proposer les destinataires pendant la saisie dans À, Cc et Transférer, avec leur photo : les personnes à qui vous écrivez le plus d'abord, puis votre domaine Google"
+                ]
+              }
+            },
+            {
+              "version": "0.1.7",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Forward a mail with its attachments, and add a message above it",
+                  "Select several mails (checkbox, Ctrl+click, Shift+click) to mark them read, star, archive, move or delete them at once, from the bar or the right-click menu",
+                  "Sort labels like Gmail: _Test first, accents and case ignored, sub-labels under their parent",
+                  "Keep drafts, signatures, column widths and folded labels across restarts"
+                ],
+                "fr": [
+                  "Transférer un mail avec ses pièces jointes, et ajouter un message au-dessus",
+                  "Sélectionner plusieurs mails (case à cocher, Ctrl+clic, Maj+clic) pour les marquer lus, suivis, les archiver, déplacer ou supprimer d'un coup, depuis la barre ou le clic droit",
+                  "Trier les libellés comme Gmail : _Test en premier, sans tenir compte des accents ni de la casse, sous-libellés sous leur parent",
+                  "Garder les brouillons, signatures, largeurs de colonnes et libellés repliés d'un redémarrage à l'autre"
+                ]
+              }
+            },
+            {
+              "version": "0.1.6",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Write a new mail from the New mail button",
+                  "Format replies and new mails: bold, italic, underline, lists, links",
+                  "Add a signature to your mails, taken from Gmail at first and editable for each account",
+                  "Fold the labels, the panel remembers it",
+                  "Drag the edge of the nav or of the list to resize it",
+                  "Loading lists, mails, labels and image thumbnails show placeholders instead of a spinner"
+                ],
+                "fr": [
+                  "Écrire un nouveau mail depuis le bouton Nouveau message",
+                  "Mettre en forme les réponses et les nouveaux mails : gras, italique, souligné, listes, liens",
+                  "Ajouter une signature à ses mails, reprise de Gmail au départ et modifiable pour chaque compte",
+                  "Replier les libellés, le panneau s'en souvient",
+                  "Tirer le bord de la navigation ou de la liste pour changer sa largeur",
+                  "Les listes, mails, libellés et miniatures d'images en cours de chargement s'affichent en squelette au lieu d'un indicateur rotatif"
+                ]
+              }
+            },
+            {
+              "version": "0.1.5",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The account switcher no longer disappears when the account has many labels"
+                ],
+                "fr": [
+                  "Le sélecteur de compte ne disparaît plus quand le compte a beaucoup de libellés"
+                ]
+              }
+            },
+            {
+              "version": "0.1.4",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The reply box grows with its text",
+                  "The reply draft and the open mail are kept when you leave the Gmail panel and come back"
+                ],
+                "fr": [
+                  "Le champ de réponse s'agrandit avec son texte",
+                  "Le brouillon de réponse et le mail ouvert sont gardés quand on quitte le panneau Gmail et qu'on y revient"
+                ]
+              }
+            },
+            {
+              "version": "0.1.3",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Each account is its own mailbox: no more merged All accounts, the labels are those of the account, and the account switcher shows the unread mails of the others"
+                ],
+                "fr": [
+                  "Chaque compte est une boîte à part : plus de Tous les comptes fusionné, les libellés sont ceux du compte, et le sélecteur de compte montre les non-lus des autres"
+                ]
+              }
+            },
+            {
+              "version": "0.1.2",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "`gmail_attachment` gives agents images and PDFs, attached to its result, and saves other files to a path they can read",
+                  "Project colors in the Launch an agent menu"
+                ],
+                "fr": [
+                  "`gmail_attachment` donne aux agents les images et les PDF, joints à son résultat, et enregistre les autres fichiers à un chemin qu'ils peuvent lire",
+                  "Les couleurs des projets dans le menu Lancer un agent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Deleting a thread no longer fails with “Gmail answered 411.”"
+                ],
+                "fr": [
+                  "Supprimer un fil n'échoue plus avec « Gmail answered 411. »"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "The Gmail page in the Extensions menu: labels, mails, search, threads drawn as a discussion, attachments, reply and reply all",
+                  "The unread count in the Overview and new-mail notifications, both optional",
+                  "Gmail threads handed to agents: launch, link, or put in my message",
+                  "The `gmail_linked`, `gmail_search`, `gmail_read` and `gmail_attachment` tools for agents",
+                  "Needs Squadron 0.71"
+                ],
+                "fr": [
+                  "La page Gmail dans le menu Extensions : libellés, mails, recherche, fils affichés comme une discussion, pièces jointes, répondre et répondre à tous",
+                  "Le compteur de non-lus dans l'Overview et les notifications de nouveaux mails, tous deux facultatifs",
+                  "Les fils Gmail confiés aux agents : lancer, lier ou mettre dans mon message",
+                  "Les outils `gmail_linked`, `gmail_search`, `gmail_read` et `gmail_attachment` pour les agents",
+                  "Nécessite Squadron 0.71"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "commit": "d27e389b0de679a1b938ad06c63fbd5ed5edd9f8",
@@ -1888,11 +2261,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmZmYiLz48cGF0aCBmaWxsPSIjMTk2N2QyIiBkPSJNNCAxM1Y4YTQgNCAwIDAgMSA0LTRoNXY5eiIvPjxwYXRoIGZpbGw9IiM0Mjg1ZjQiIGQ9Ik0xMyA0aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTM1IDRoNWE0IDQgMCAwIDEgNCA0djI3aC05eiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik0zNSA0NGw5LTloLTl6Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEzIDM1aDIydjlIMTN6Ii8+PHBhdGggZmlsbD0iIzE4ODAzOCIgZD0iTTQgMzVoOXY5SDhhNCA0IDAgMCAxLTQtNHoiLz48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNCAxM2g5djIySDR6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDI4NWY0IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYuNCAxOS42UTE3LjQgMTggMTkuOCAxOHEzLjIgMCAzLjIgM3QtMy42IDNxNCAwIDQgMy4ydC0zLjYgMy4zcS0yLjggMC0zLjYtMS45TTI3IDIwLjZsMy0yLjZ2MTIuNSIvPjwvc3ZnPgo=",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-google-calendar",
-      "version": "0.3.0",
-      "commit": "6ed7feb6b6aed20dc352869df43e296ab35a8969",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.3.0/google-calendar-0.3.0.tar.gz",
-      "sha256": "20c58c30d495339be687d00441c3c61a4edb48509d0b5875340ba5b6965e8edc",
-      "squadron": ">=0.72.0",
+      "version": "0.4.0",
+      "commit": "2d052d7419a4f629379ece175f9f9bfd0a7d8960",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.4.0/google-calendar-0.4.0.tar.gz",
+      "sha256": "09678eaf419cac7ce88aac703f1408488606dd678af9bf571a9c4c72d219bf07",
+      "squadron": ">=0.77.0",
       "permissions": {
         "network": [
           "accounts.google.com",
@@ -1902,6 +2275,34 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "5 minutes before a meeting with a video link, a banner under Squadron's header shows it with **Join** and **Google Calendar**, until 10 minutes after its start. The system notification stays for those who turn the banners off. Needs Squadron 0.77.",
+              "**Dismiss** on the banner works like **Ignore** in the Next strip, and **Join** like **Ignore completely**."
+            ],
+            "fr": [
+              "5 minutes avant une réunion qui a un lien visio, une bannière sous le header de Squadron l'affiche avec **Rejoindre** et **Google Agenda**, jusqu'à 10 minutes après son début. La notification système reste pour ceux qui coupent les bannières. Nécessite Squadron 0.77.",
+              "**Ignorer** sur la bannière fait comme **Ignorer** dans la bande Prochaine, et **Rejoindre** comme **Ignorer complètement**."
+            ]
+          }
+        },
+        {
+          "version": "0.3.1",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "The header button shows **1** instead of the time of your next meeting, which Squadron read as a count of 9: 5 minutes before a meeting, then when it starts, with a notification each time.",
+              "**Ignore** in the Next strip removes it until the start, **Ignore completely** for the whole meeting, from its ▾, and Join does too."
+            ],
+            "fr": [
+              "Le bouton du bandeau affiche **1** au lieu de l'heure de votre prochaine réunion, que Squadron lisait comme un compteur de 9 : 5 minutes avant une réunion, puis à son début, avec une notification à chaque fois.",
+              "**Ignorer** dans la bande Prochaine l'enlève jusqu'au début, **Ignorer complètement** pour toute la réunion depuis son ▾, et Rejoindre aussi."
+            ]
+          }
+        },
         {
           "version": "0.3.0",
           "date": "2026-12-02",
@@ -1952,6 +2353,99 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "2d052d7419a4f629379ece175f9f9bfd0a7d8960",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/google-calendar-0.4.0/google-calendar-0.4.0.tar.gz",
+          "sha256": "09678eaf419cac7ce88aac703f1408488606dd678af9bf571a9c4c72d219bf07",
+          "squadron": ">=0.77.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "www.googleapis.com",
+              "people.googleapis.com"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "5 minutes before a meeting with a video link, a banner under Squadron's header shows it with **Join** and **Google Calendar**, until 10 minutes after its start. The system notification stays for those who turn the banners off. Needs Squadron 0.77.",
+                  "**Dismiss** on the banner works like **Ignore** in the Next strip, and **Join** like **Ignore completely**."
+                ],
+                "fr": [
+                  "5 minutes avant une réunion qui a un lien visio, une bannière sous le header de Squadron l'affiche avec **Rejoindre** et **Google Agenda**, jusqu'à 10 minutes après son début. La notification système reste pour ceux qui coupent les bannières. Nécessite Squadron 0.77.",
+                  "**Ignorer** sur la bannière fait comme **Ignorer** dans la bande Prochaine, et **Rejoindre** comme **Ignorer complètement**."
+                ]
+              }
+            },
+            {
+              "version": "0.3.1",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The header button shows **1** instead of the time of your next meeting, which Squadron read as a count of 9: 5 minutes before a meeting, then when it starts, with a notification each time.",
+                  "**Ignore** in the Next strip removes it until the start, **Ignore completely** for the whole meeting, from its ▾, and Join does too."
+                ],
+                "fr": [
+                  "Le bouton du bandeau affiche **1** au lieu de l'heure de votre prochaine réunion, que Squadron lisait comme un compteur de 9 : 5 minutes avant une réunion, puis à son début, avec une notification à chaque fois.",
+                  "**Ignorer** dans la bande Prochaine l'enlève jusqu'au début, **Ignorer complètement** pour toute la réunion depuis son ▾, et Rejoindre aussi."
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "**Calendars** finds a colleague by name in your company directory as you type. It needs the People API and the `directory.readonly` scope on your Google client, then a new sign-in.",
+                  "People you add to **Calendars** are no longer kept: they go when you leave the page, and × removes them sooner."
+                ],
+                "fr": [
+                  "**Agendas** trouve un collègue par son nom dans l'annuaire de l'entreprise, dès la saisie. Il faut l'API People et la permission `directory.readonly` sur votre client Google, puis une nouvelle connexion.",
+                  "Les personnes ajoutées dans **Agendas** ne sont plus gardées : elles partent quand vous quittez la page, et × les retire avant."
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "**Calendars** in the toolbar shows other people's calendars next to yours, each in its own colour: the calendars you follow in Google Calendar, or anyone you add by email address. A calendar shared as free/busy only shows **Busy** blocks.",
+                  "When the Google Calendar API is off, the page and the account check give Google's link to turn it on, and the page opens the setup guide from the error."
+                ],
+                "fr": [
+                  "**Agendas**, dans la barre, affiche l'agenda d'autres personnes à côté du vôtre, chacun dans sa couleur : les agendas que vous suivez dans Google Agenda, ou toute personne ajoutée par son adresse e-mail. Un agenda partagé en disponibilités seules affiche des créneaux **Occupé**.",
+                  "Quand l'API Google Calendar est désactivée, la page et le test du compte donnent le lien de Google pour l'activer, et la page ouvre le guide de configuration depuis l'erreur."
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "First version: the Google Calendar page in the Extensions menu, your week from Monday to Friday or one day, for one Google account or all of them.",
+                  "The Next strip shows the next meeting with a Google Meet, Zoom or Microsoft Teams link, its countdown and Join, which opens it in your browser.",
+                  "Click a meeting to see its time, its link, who comes and their answer, and its description.",
+                  "A meeting that starts within 5 minutes or is in progress shows in the Overview, and the Extensions button shows the time of the next one.",
+                  "An optional notification 5 minutes before a meeting opens the page on it. Needs Squadron 0.72."
+                ],
+                "fr": [
+                  "Première version : la page Google Agenda dans le menu Extensions, votre semaine du lundi au vendredi ou un jour, pour un compte Google ou tous.",
+                  "Le bandeau Prochaine montre la prochaine réunion avec un lien Google Meet, Zoom ou Microsoft Teams, son compte à rebours et Rejoindre, qui l'ouvre dans votre navigateur.",
+                  "Cliquez une réunion pour voir son heure, son lien, qui vient et sa réponse, et sa description.",
+                  "Une réunion qui commence dans 5 minutes ou qui est en cours s'affiche dans l'Overview, et le bouton Extensions montre l'heure de la suivante.",
+                  "Une notification facultative 5 minutes avant une réunion ouvre la page dessus. Nécessite Squadron 0.72."
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "commit": "6ed7feb6b6aed20dc352869df43e296ab35a8969",
@@ -2392,10 +2886,10 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4NjhEQiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+Cg==",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-jira",
-      "version": "0.12.0",
-      "commit": "aa2ad69fc5518ee9d5aae9f1f3894dce2ebda513",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.12.0/jira-0.12.0.tar.gz",
-      "sha256": "8bc713e1e4602a059c8158dd107b9b44dfe20094673b666626da807ee94ce322",
+      "version": "0.13.0",
+      "commit": "e0f862598dcba21f3c24157f9da79c4f39a03c69",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.13.0/jira-0.13.0.tar.gz",
+      "sha256": "46f7f99341cca3ac7efda9206ff13dac5593104c8718de3c25311a0fecd392f6",
       "squadron": ">=0.75.0",
       "permissions": {
         "exec": [
@@ -2412,6 +2906,24 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.13.0",
+          "date": "2026-12-03",
+          "notes": {
+            "en": [
+              "On the board, drag a ticket to another column to move it in Jira",
+              "The board shows every column of the Jira board, empty ones included",
+              "Columns keep Jira's order when a project follows several Jira boards whose column names differ only by case or accents",
+              "While the sprint loads, the board, the list and the filters show the shape of their tickets instead of a spinner"
+            ],
+            "fr": [
+              "Sur le tableau, glissez un ticket vers une autre colonne pour le déplacer dans Jira",
+              "Le tableau affiche toutes les colonnes du tableau Jira, vides comprises",
+              "Les colonnes gardent l’ordre de Jira quand un projet suit plusieurs tableaux Jira dont les noms de colonnes ne diffèrent que par la casse ou les accents",
+              "Pendant le chargement du sprint, le tableau, la liste et les filtres montrent la forme de leurs tickets au lieu d’un indicateur de chargement"
+            ]
+          }
+        },
         {
           "version": "0.12.0",
           "date": "2026-12-02",
@@ -2664,6 +3176,297 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.13.0",
+          "commit": "e0f862598dcba21f3c24157f9da79c4f39a03c69",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.13.0/jira-0.13.0.tar.gz",
+          "sha256": "46f7f99341cca3ac7efda9206ff13dac5593104c8718de3c25311a0fecd392f6",
+          "squadron": ">=0.75.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.media.atlassian.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.13.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "On the board, drag a ticket to another column to move it in Jira",
+                  "The board shows every column of the Jira board, empty ones included",
+                  "Columns keep Jira's order when a project follows several Jira boards whose column names differ only by case or accents",
+                  "While the sprint loads, the board, the list and the filters show the shape of their tickets instead of a spinner"
+                ],
+                "fr": [
+                  "Sur le tableau, glissez un ticket vers une autre colonne pour le déplacer dans Jira",
+                  "Le tableau affiche toutes les colonnes du tableau Jira, vides comprises",
+                  "Les colonnes gardent l’ordre de Jira quand un projet suit plusieurs tableaux Jira dont les noms de colonnes ne diffèrent que par la casse ou les accents",
+                  "Pendant le chargement du sprint, le tableau, la liste et les filtres montrent la forme de leurs tickets au lieu d’un indicateur de chargement"
+                ]
+              }
+            },
+            {
+              "version": "0.12.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Hide Jira for this project, at the bottom of the panel's Jira projects page (⚙) and on the welcome screen of a project not linked to Jira, removes the Jira button from that project only",
+                  "Settings › Extensions › Jira lists the projects where Jira is hidden, each with Show",
+                  "Needs Squadron 0.75"
+                ],
+                "fr": [
+                  "Masquer Jira pour ce projet, en bas de la page des projets Jira du panneau (⚙) et sur l’écran d’accueil d’un projet non lié à Jira, retire le bouton Jira de ce seul projet",
+                  "Réglages › Extensions › Jira liste les projets où Jira est masqué, chacun avec Afficher",
+                  "Nécessite Squadron 0.75"
+                ]
+              }
+            },
+            {
+              "version": "0.11.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "A Squadron project not linked to Jira opens the Jira panel on a welcome screen that leads to its Jira projects",
+                  "The Jira page has a Projects tab: every Squadron project with its Jira projects, linked or changed in place",
+                  "Settings › Extensions › Jira lists every Squadron project too, with Link and Edit",
+                  "Jira projects are picked with switches",
+                  "A spinner and what is loading replace “Loading…”",
+                  "Needs Squadron 0.74"
+                ],
+                "fr": [
+                  "Un projet Squadron qui n’est pas lié à Jira ouvre le panneau Jira sur un écran d’accueil qui mène à ses projets Jira",
+                  "La page Jira a un onglet Projets : chaque projet Squadron avec ses projets Jira, à lier ou modifier sur place",
+                  "Réglages › Extensions › Jira liste aussi chaque projet Squadron, avec Lier et Modifier",
+                  "Les projets Jira se choisissent avec des interrupteurs",
+                  "Un indicateur de chargement et ce qui charge remplacent « Chargement… »",
+                  "Nécessite Squadron 0.74"
+                ]
+              }
+            },
+            {
+              "version": "0.10.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "From the Jira page of the Extensions menu, a ticket starts a new agent in its Squadron project, or goes to one of its open agents with ▾",
+                  "With nothing to show, For you and the Jira page say so in the middle of the page, with a link from Unread to the last 14 days"
+                ],
+                "fr": [
+                  "Depuis la page Jira du menu Extensions, un ticket lance un nouvel agent dans son projet Squadron, ou part vers l’un de ses agents ouverts avec ▾",
+                  "Quand il n’y a rien à afficher, Pour vous et la page Jira le disent au milieu de la page, avec un lien de Non lus vers les 14 derniers jours"
+                ]
+              }
+            },
+            {
+              "version": "0.9.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "What happens to you in Jira: assignments, mentions, comments and status changes on your tickets, checked every 2 minutes. Needs Squadron 0.73",
+                  "A Jira page in the header's Extensions menu lists the unread events of every project, grouped by Squadron project",
+                  "The panel's For you tab lists those of the agent's project",
+                  "An opened event stays in the list until you leave the page or close the panel",
+                  "The unread count shows in the Overview and on the project's tab, or only in the Extensions menu if you turn off Show in the Overview",
+                  "A system notification for mentions and assignments",
+                  "Settings choose what to follow, how often, the Overview and the notification; each project can override any option, and each site can be left out",
+                  "Send to this agent puts the ticket in your message; its ▾ sends it to another open agent of the project or opens a new one"
+                ],
+                "fr": [
+                  "Ce qui vous arrive dans Jira : assignations, mentions, commentaires et changements de statut sur vos tickets, consultés toutes les 2 minutes. Nécessite Squadron 0.73",
+                  "Une page Jira dans le menu Extensions du header liste les événements non lus de tous les projets, groupés par projet Squadron",
+                  "L’onglet Pour vous du panneau liste ceux du projet de l’agent",
+                  "Un événement ouvert reste dans la liste jusqu’à ce que vous quittiez la page ou fermiez le panneau",
+                  "Le nombre de non-lus s’affiche dans la vue d’ensemble et sur l’onglet du projet, ou seulement dans le menu Extensions si vous coupez Afficher dans la vue d’ensemble",
+                  "Une notification système pour les mentions et les assignations",
+                  "Les réglages choisissent quoi suivre, à quelle fréquence, la vue d’ensemble et la notification ; chaque projet peut surcharger une option, et chaque site peut être exclu",
+                  "Envoyer à cet agent met le ticket dans votre message ; sa flèche l’envoie à un autre agent ouvert du projet ou en ouvre un nouveau"
+                ]
+              }
+            },
+            {
+              "version": "0.8.0",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "`jira_attachment` hands screenshots and PDFs straight to the agent: no more permission to read a file outside the project. Needs Squadron 0.66"
+                ],
+                "fr": [
+                  "`jira_attachment` donne directement les captures d’écran et les PDF à l’agent : plus de permission à accorder pour lire un fichier hors du projet. Nécessite Squadron 0.66"
+                ]
+              }
+            },
+            {
+              "version": "0.7.0",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "Agents can open a ticket's attachments: `jira_ticket` lists each one with its id, and the new `jira_attachment` tool downloads it so the agent reads screenshots and PDFs"
+                ],
+                "fr": [
+                  "Les agents peuvent ouvrir les pièces jointes d’un ticket : `jira_ticket` donne l’id de chacune, et le nouvel outil `jira_attachment` la télécharge pour que l’agent lise les captures d’écran et les PDF"
+                ]
+              }
+            },
+            {
+              "version": "0.6.1",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "When Launch agent fails from a sprint board card, its error now shows above the board instead of nothing"
+                ],
+                "fr": [
+                  "Quand « Lancer un agent » échoue depuis une carte du tableau du sprint, l’erreur s’affiche au-dessus du tableau au lieu de rien"
+                ]
+              }
+            },
+            {
+              "version": "0.6.0",
+              "date": "2026-11-25",
+              "notes": {
+                "en": [
+                  "The open sprint shows all its tickets, no longer only the first 500",
+                  "A linked project your Jira account cannot see shows a \"no access\" badge and a notice, with a way to choose other projects",
+                  "Agents searching Jira get up to 200 tickets per site, and are told when more match",
+                  "The empty board no longer shows \"false\" under its message"
+                ],
+                "fr": [
+                  "Le sprint en cours affiche tous ses tickets, plus seulement les 500 premiers",
+                  "Un projet lié que votre compte Jira ne voit pas affiche un badge « pas d’accès » et un avertissement, avec un moyen de choisir d’autres projets",
+                  "Les agents qui cherchent dans Jira obtiennent jusqu’à 200 tickets par site, et sont prévenus quand il y en a d’autres",
+                  "Le tableau vide n’affiche plus « false » sous son message"
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-11-24",
+              "notes": {
+                "en": [
+                  "Once a ticket has agents, Launch agent becomes Agent ▾: launch a new agent or bring back one of the ticket's agents, and hover one to see its state, its branch and when it was launched",
+                  "Needs Squadron 0.52.0 and asks to see your agents and show them"
+                ],
+                "fr": [
+                  "Dès qu’un ticket a des agents, Lancer un agent devient Agent ▾ : lancez un nouvel agent ou reprenez un agent du ticket, et survolez-le pour voir son état, sa branche et quand il a été lancé",
+                  "Demande Squadron 0.52.0 et l’accès à vos agents pour les afficher"
+                ]
+              }
+            },
+            {
+              "version": "0.4.2",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "The current sprint shows the tickets of projects whose key is a JQL reserved word, such as MAX"
+                ],
+                "fr": [
+                  "Le sprint en cours affiche les tickets des projets dont la clé est un mot réservé du JQL, comme MAX"
+                ]
+              }
+            },
+            {
+              "version": "0.4.1",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "The filters of the panel stay as you set them when you switch conversation or reopen the panel"
+                ],
+                "fr": [
+                  "Les filtres du panneau restent tels que vous les avez réglés quand vous changez de conversation ou rouvrez le panneau"
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "Test the connection before saving a Jira site, and see in the list whether each one works: connected as whom and how many projects, or why it fails",
+                  "Scrollbars in the panel take their own space instead of covering the filter counts"
+                ],
+                "fr": [
+                  "Testez la connexion avant d’enregistrer un site Jira, et voyez dans la liste si chacun marche : connecté en tant que qui et combien de projets, ou pourquoi il échoue",
+                  "Les barres de défilement du panneau prennent leur propre place au lieu de couvrir les compteurs des filtres"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The board and the list follow the columns of your Jira board, in its order, with the statuses each column holds",
+                  "Drag a column header to move it; Jira order puts them back",
+                  "The filters on the left of the board fold away and come back with the button next to the search",
+                  "Launch agent on a card is an outlined button with a sparkle, no longer an arrow"
+                ],
+                "fr": [
+                  "Le tableau et la liste suivent les colonnes de votre board Jira, dans son ordre, avec les statuts que chaque colonne regroupe",
+                  "Glissez l’en-tête d’une colonne pour la déplacer ; Ordre de Jira les remet en place",
+                  "Les filtres à gauche du tableau se replient et reviennent avec le bouton à côté de la recherche",
+                  "Lancer un agent, sur une carte, est un bouton à contour avec une étincelle, plus une flèche"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The Jira logo on the extension and on the Jira button of each agent",
+                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
+                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
+                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
+                ],
+                "fr": [
+                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
+                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
+                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
+                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-11-16",
+              "notes": {
+                "en": [
+                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
+                ],
+                "fr": [
+                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-13",
+              "notes": {
+                "en": [
+                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
+                  "A ticket goes into your message, or Haiku turns it into an instruction",
+                  "Attachments open in their app",
+                  "Agents get jira_ticket, jira_sprint and jira_search"
+                ],
+                "fr": [
+                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
+                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
+                  "Les pièces jointes s’ouvrent dans leur application",
+                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.12.0",
           "commit": "aa2ad69fc5518ee9d5aae9f1f3894dce2ebda513",
@@ -4100,90 +4903,6 @@
                 ]
               }
             },
-            {
-              "version": "0.3.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The board and the list follow the columns of your Jira board, in its order, with the statuses each column holds",
-                  "Drag a column header to move it; Jira order puts them back",
-                  "The filters on the left of the board fold away and come back with the button next to the search",
-                  "Launch agent on a card is an outlined button with a sparkle, no longer an arrow"
-                ],
-                "fr": [
-                  "Le tableau et la liste suivent les colonnes de votre board Jira, dans son ordre, avec les statuts que chaque colonne regroupe",
-                  "Glissez l’en-tête d’une colonne pour la déplacer ; Ordre de Jira les remet en place",
-                  "Les filtres à gauche du tableau se replient et reviennent avec le bouton à côté de la recherche",
-                  "Lancer un agent, sur une carte, est un bouton à contour avec une étincelle, plus une flèche"
-                ]
-              }
-            },
-            {
-              "version": "0.2.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The Jira logo on the extension and on the Jira button of each agent",
-                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
-                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
-                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
-                ],
-                "fr": [
-                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
-                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
-                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
-                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
-                ]
-              }
-            },
-            {
-              "version": "0.1.1",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
-                ],
-                "fr": [
-                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
-                ]
-              }
-            },
-            {
-              "version": "0.1.0",
-              "date": "2026-11-13",
-              "notes": {
-                "en": [
-                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
-                  "A ticket goes into your message, or Haiku turns it into an instruction",
-                  "Attachments open in their app",
-                  "Agents get jira_ticket, jira_sprint and jira_search"
-                ],
-                "fr": [
-                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
-                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
-                  "Les pièces jointes s’ouvrent dans leur application",
-                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "version": "0.3.0",
-          "commit": "247687b03f94fb35eaccd06a26c304b3cc6c2320",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.3.0/jira-0.3.0.tar.gz",
-          "sha256": "bf98dd53c0e83e37babe7fe27d0f15b1944fb2a20cd3cdad6f7a94d4cc31ca0b",
-          "squadron": ">=0.47.0",
-          "permissions": {
-            "exec": [
-              "claude",
-              "git"
-            ],
-            "network": [
-              "api.media.atlassian.com"
-            ]
-          },
-          "changelog": [
             {
               "version": "0.3.0",
               "date": "2026-11-16",
