@@ -364,6 +364,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::panel_open(panel)` | Opens one of the extension's panels, or brings it to the front when it is already open: a panel with `window` in its own window, another beside the agent on screen. Errors on an unknown panel id, and on a panel without `window` while no agent is on screen. Works from the `started` event at launch: Squadron queues it until its window is ready. Since 1.9.0, so declare `"squadron": ">=0.54.0"`. |
 | `host::agents()` | The agents open in Squadron, with their status, since when, and whether they are pinned, remote, shown or archivable. Needs `agents: ["read"]`. Since 1.1.0. |
 | `host::project_tabs() -> Result<Vec<ProjectTab>, String>` | The projects whose folder exists, in the order of their tabs, pinned ones first, those without an open agent included: `dir` (the folder, as an `Agent`'s `project` gives it and `host::open_new_agent_in` takes it), `name`, `color` (`#rrggbb`, when the user gave one), `pinned` (the project's tab, not an agent) and `agents` (its open agents, archived ones aside). Unlike `host::projects`, it gives the folder, which `agents: ["read"]` already reveals. Needs `agents: ["read"]`. Since 1.24.0, so declare `"squadron": ">=0.74.0"`. |
+| `host::project_dirs() -> Result<Vec<(String, String)>, String>` | The folder of each project of `host::projects`, as `(id, folder)`: the opaque `id` of `host::projects` and the folder as an `Agent`'s `project` and `host::project_tabs` give it. For a page shared by all projects that keeps its data by folder and shows which project each item belongs to. A project that `project.added` brings shows up at the next call. Needs `projects: ["read"]`, and `agents: ["read"]` or a program in `exec`, which already reveal folders: `projects: ["read"]` alone still never gives one. The `Project` of `host::projects` keeps its shape. Since 1.29.0, so declare `"squadron": ">=0.81.0"`. |
 | `host::set_project_item_hidden(item, project, hidden) -> Result<(), String>` | Hides `item`, one of the extension's `agent.tools` items, for the project whose folder is `project` (as `host::project_tabs` gives it) only, or shows it there again with `hidden` false. The user's choice, kept by Squadron across restarts: in that project the item leaves the `agent.tools` bar and the `agent.menu` of its agents and the bar of its project view, and the item's panel closes if it is open there. Refused for an item that is not one of the extension's `agent.tools`, or a folder that is no project. Settings › Layout still hides an item everywhere, and Customize still shows every item. It is the user's choice: call it only from their gesture, a Hide or Show button of a panel, page or settings. Needs `agents: ["read"]`. Since 1.26.0, so declare `"squadron": ">=0.75.0"`. |
 | `host::item_hidden_projects(item) -> Result<Vec<String>, String>` | The folders of the projects where `item` is hidden, by `host::set_project_item_hidden` or by the user, to list them with a Show button. Needs `agents: ["read"]`. Since 1.26.0, so declare `"squadron": ">=0.75.0"`. |
 | `host::archive_agent(agent)` | Archives an agent as the user would; refused while it works, waits, is pinned, remote or shown. Needs `agents: ["archive"]`. Since 1.1.0. |
@@ -389,6 +390,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::unread_agents()` | The ids of the live agents the user has not read since their last turn, as the dot of the agent list shows them. Needs `agents: ["activity"]`. Since 1.8.0. |
 | `host::usage()` | Claude's 5-hour and weekly limits, each a `utilization` from 0 to 1 and `resets_at`, none until Squadron has read them, and the state of its API: `ok`, `overloaded` (with the `retries` Claude Code made so far), `outage`, `offline` or `signed_out`, and `since`, when `api` last changed. Fails while Squadron does not know them yet. Needs `usage: ["read"]`. Since 1.7.0. |
 | `host::show_agent(agent)` | Brings an agent to the front in Squadron; an archived one opens read only in the archive of its project. Works only within 2 s of a `squadron.send` from one of the extension's panels, while that panel is on screen, holds the focus and has the pointer over it; since 1.22.0, also from its page of `header.pages`, which needs `"squadron": ">=0.72.0"`. From a panel window, it brings Squadron's window to the front. Once a second at most, otherwise it fails with "show-agent waits a second between two calls.". It never acts on the agent. Needs `agents: ["show"]`. Since 1.7.0. |
+| `host::page_open(page) -> Result<(), String>` | Opens `page`, the id of one of the extension's `header.pages` items, as the Extensions menu does: in its own window when the user moved it there, otherwise in the main window. Same gesture as `host::show_agent`: right after a click in one of the extension's panels, pages or panel windows, while the pointer is still over it, and once a second at most, a limit shared with `host::show_agent` and `host::open_new_agent_in`. Fails when `page` is not one of its `header.pages` items. No permission to declare. See [Opening a page from a panel](#opening-a-page-from-a-panel). Since 1.29.0, so declare `"squadron": ">=0.81.0"`. |
 | `host::set_agent_chips(&agent_id, json)` | Puts the extension's chips on the row of an agent in the agent list, in place of those it put before; `[]` removes them. `json` is a list of 8 at most, each `{ "key", "title" }` with optional `url` (`https://` only, opened on click), `tone` (`ok`, `err` or `info`, a coloured dot before the key) and `logo` (`false` leaves the extension's logo out, decided chip by chip). The key is trimmed and cut at 40 characters, the title at 200. No permission needed; an extension only touches its own chips, and they stay with the agent across restarts. A call with bad JSON, more than 8 chips, a chip without `key` or `title`, or an unknown agent is dropped, with a warning in the main window's console. The row shows one chip at a time, then `+N` listing them all; the chips of every extension take turns, the draft `link` first, and a chip with `tone` `err` stops the turn on itself. The user sets the transition, the interval and whether every row turns in Settings › Preferences › Agent list. Since 1.15.0. |
 | `host::fetch_capture(request, account, fields)` | Like `host::fetch`, and on a 2xx answer whose body is a JSON object, saves the string at each top-level key of `fields` in the system keyring as a `captured` field of `account`, and gives the WebAssembly `[secret]` in its place. `fields` pairs a JSON key with a field id: `[("refresh_token", "refresh-token")]`. See [Tokens from a service](#tokens-from-a-service). Since 1.16.0. |
 | `host::open_account(account, values)` | Opens Settings on the extension's page with its account form unfolded: `None` to add an account, `Some(id)` to edit one. `values` is a JSON object of `text` and `host` fields to prefill, `{}` for none. Returns the form's id at once; the event `account.form` tells how it ended. See [Opening the account form](#opening-the-account-form). Since 1.16.0. |
@@ -402,7 +404,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::set_banner(banner) -> Result<(), String>` | Shows the extension's banner at the top of Squadron's main window, under the header, whatever the view, or removes it with `None`. `banner` is JSON. Fails with `banners are off` when the user turned the extension's banners off. See [Banners](#banners). Since 1.27.0, so declare `"squadron": ">=0.77.0"`. |
 | `host::usage_stats() -> Result<String, String>` | Claude Code's statistics over the last 92 days, as on Squadron's Usage page, in JSON: `hours`, a list of `[hour, totals]` with the hour in seconds since 1970 and its tokens by kind (`input`, `cache_write`, `cache_read`, `output`, `advisor`), `turns`, and its tokens by `sources`, `projects` (folders), `models`, `contexts` (5 context sizes) and `calls`; `sessions`, each with `id`, `project` (folder), `title`, `tokens`, `turns`, `peak`, `start` and `end`; `bigs`, the large outputs Claude read again, with `label`, `source`, `tokens`, `rereads`, `project` and `at`; `plugins`, the installed plugins with `id`, `name`, `enabled` and `hooks`, their number of hooks, none when disabled; `compact_window`, the auto-compact threshold set in Squadron, 0 by default. The first call can take up to a minute while Squadron reads the transcripts. Read only: disabling a plugin or setting the auto-compact stays in Squadron. Needs `usage: ["stats"]`. Since 1.21.0, so declare `"squadron": ">=0.72.0"`. |
 
-`host::projects`, `host::groups` and `host::all_agents` give a project's `id`, a group's `id` and `parent`, and an agent's `project` as opaque ids: the same across restarts, different for each extension, never the folder. An `Agent` that an event, an action or a tool receives with `exec` or `agents: ["read"]` carries the folder as `project` instead. Agent ids are the same everywhere.
+`host::projects`, `host::groups` and `host::all_agents` give a project's `id`, a group's `id` and `parent`, and an agent's `project` as opaque ids: the same across restarts, different for each extension, never the folder. An `Agent` that an event, an action or a tool receives with `exec` or `agents: ["read"]` carries the folder as `project` instead. With those, `host::project_dirs` maps each project `id` to its folder. Agent ids are the same everywhere.
 
 The WebAssembly has no access to files, the network or environment variables other than through these functions.
 
@@ -584,6 +586,39 @@ A message sent before the page has loaded is lost. Let the page speak first: sen
 fn on_event(name: String, _agent: Option<Agent>, data: String) {
     if name == "panel.message" && data.contains(r#""type":"ready""#) {
         host::panel_post("main", r#"{"count":3}"#);
+    }
+}
+```
+
+### Opening a page from a panel
+
+`host::page_open` opens one of the extension's `header.pages` items from a click in its panel, for example a "New connection" button in a project's panel that opens the page where the connections of every project are kept. Since API 1.29.0, Squadron 0.81.0, so declare `"squadron": ">=0.81.0"`.
+
+The call carries no data. The WebAssembly keeps what the page should show, the page sends `ready` once loaded, and the WebAssembly answers with `host::panel_post`. A page already on screen does not reload, so post to it right after the call too.
+
+Here the item `connections` of `header.pages` opens the panel `connections`: `host::page_open` takes the item's id, `host::panel_post` and `panel.message` the panel's.
+
+```rust
+fn on_event(name: String, _agent: Option<Agent>, data: String) {
+    if name != "panel.message" {
+        return;
+    }
+    let data: serde_json::Value = serde_json::from_str(&data).unwrap_or_default();
+    match data["message"]["type"].as_str() {
+        Some("new-connection") => {
+            host::state_set("draft", Some(&data["message"]["project"].to_string()));
+            if host::page_open("connections").is_ok() {
+                post_draft();
+            }
+        }
+        Some("ready") if data["panel"] == "connections" => post_draft(),
+        _ => {}
+    }
+}
+
+fn post_draft() {
+    if let Some(project) = host::state_get("draft") {
+        host::panel_post("connections", &format!(r#"{{"draft":{project}}}"#));
     }
 }
 ```
@@ -1102,7 +1137,7 @@ The registry builds `bin/<bin>-<platform>` on GitHub's runners, at the tagged co
 - `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it. Since Squadron 0.70.0, a path starting with `./` and made of plain names, `"./bin/review.sh"` or `{ "program": "./tool", "secrets": true }`, names a program shipped in the extension folder; Squadron resolves it there, symlinks included, and refuses it outside. It runs without a shell, so the file must be executable, with its shebang for a script. An older Squadron puts such an extension in error: declare `">=0.70.0"`.
 - `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
 - `agents`: `read` for `host::agents`, since 1.24.0 `host::project_tabs` and, since 1.26.0, `host::set_project_item_hidden` and `host::item_hidden_projects`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
-- `projects`: `read` for `host::projects`, `host::groups` and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
+- `projects`: `read` for `host::projects`, `host::groups`, since 1.29.0 `host::project_dirs` (with `agents: ["read"]` or `exec`), and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
 - `usage`: `read` for `host::usage` and the `usage` event. Since 1.7.0. `stats` for `host::usage_stats`; the user approves it as "Sees your Claude Code statistics: tokens per hour, project folders, session titles, the large outputs and the plugins you installed". Since 1.21.0, so declare `"squadron": ">=0.72.0"`.
 
 When an extension arrives or changes, Squadron shows the user what it asks for: the programs of `exec`, and for those with `"secrets": true` that they receive secrets on their standard input, the hosts of `network`, the access to agents, every `terminal.run` command, every tool `command` and the skills of `contributes.skills`. Until the user allows them, its buttons ask first, its tools stay hidden from agents, `host::exec` and `host::fetch` fail. Any new or changed command or host asks again.
