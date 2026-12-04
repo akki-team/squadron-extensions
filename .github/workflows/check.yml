@@ -2,7 +2,7 @@ name: Check
 
 on:
   pull_request:
-    paths: ['api/**', 'scripts/**', 'examples/**', '.github/workflows/**', 'categories.json']
+    paths: ['api/**', 'scripts/**', 'examples/**', '.github/**', 'categories.json']
 
 permissions:
   contents: read
@@ -47,3 +47,55 @@ jobs:
           pack '' '["git"]'
           if pack '"category":"nope",' '["git"]'; then exit 1; fi
           pack '"category":"forge",' '["git"]'
+          if pack '"squadron":">=0.79.0","native":{"crate":"engine","bin":"x"},' '["git"]'; then exit 1; fi
+          printf '\177ELF' > tool
+          if pack '"squadron":">=0.70.0",' '["./tool"]'; then exit 1; fi
+          printf '#!/bin/sh\n' > tool
+          pack '"squadron":">=0.70.0",' '["./tool"]'
+
+  native:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: registry
+          persist-credentials: false
+      - uses: ./registry/.github/actions/native
+        with:
+          source: registry
+          subdir: examples/native
+          artifact: native_${{ matrix.os }}
+
+  pack-native:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: native_*
+          path: native
+          merge-multiple: true
+      - name: Pack native
+        run: |
+          pack() { ID=native VERSION=$(jq -r .version examples/native/extension.json) SOURCE=. SUBDIR=examples/native node scripts/pack.mjs > /dev/null; }
+          pack
+          tar -tvzf out/native-*.tar.gz
+          [ "$(tar -tvzf out/native-*.tar.gz | grep -c '^-rwxr-xr-x .* bin/probe-')" = 6 ]
+          if tar -tzf out/native-*.tar.gz | grep -q '^engine/'; then exit 1; fi
+          tar -xzf out/native-*.tar.gz -C "$RUNNER_TEMP" bin/probe-linux-x64
+          [ "$("$RUNNER_TEMP/bin/probe-linux-x64")" = linux-x86_64 ]
+          git add -f examples/native/bin/probe-linux-x64
+          if pack; then exit 1; fi
+          git rm -q --cached examples/native/bin/probe-linux-x64
+          mv native/probe-macos-x64 "$RUNNER_TEMP/"
+          if pack; then exit 1; fi

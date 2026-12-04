@@ -13,14 +13,63 @@ on:
 permissions:
   contents: write
 
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      native: ${{ steps.native.outputs.native }}
+    steps:
+      - name: Check the tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::the tag must look like v1.2.3, not $TAG"; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+          sparse-checkout: extension.json
+          sparse-checkout-cone-mode: false
+      - id: native
+        run: echo "native=$(jq 'has("native")' extension.json)" >> "$GITHUB_OUTPUT"
+
+  native:
+    needs: prepare
+    if: needs.prepare.outputs.native == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ inputs.scripts-repository }}
+          ref: ${{ inputs.scripts-ref }}
+          path: registry
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: source
+          persist-credentials: false
+      - uses: ./registry/.github/actions/native
+        with:
+          source: source
+          artifact: native_${{ matrix.os }}
+
   release:
+    needs: [prepare, native]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.native.result != 'failure' }}
     runs-on: ubuntu-latest
     concurrency:
       group: squadron-release-${{ github.repository }}
       cancel-in-progress: false
     env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
@@ -36,7 +85,6 @@ jobs:
           persist-credentials: false
       - name: Resolve the id and the commit
         run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::the tag must look like v1.2.3, not $TAG"; exit 1; }
           ID=$(jq -r --arg r "https://github.com/$GITHUB_REPOSITORY" 'to_entries[] | select((.value.repository | ascii_downcase) == ($r | ascii_downcase) and .value.path == null) | .key' registry/registry.json | head -n 1)
           if [ -z "$ID" ]; then
             ID=$(jq -r .id source/extension.json)
@@ -50,6 +98,12 @@ jobs:
             echo "SUBDIR=."
           } >> "$GITHUB_ENV"
       - run: rustup target add wasm32-wasip2
+      - uses: actions/download-artifact@v5
+        if: needs.prepare.outputs.native == 'true'
+        with:
+          pattern: native_*
+          path: native
+          merge-multiple: true
       - name: Build and pack
         run: node registry/scripts/pack.mjs
       - name: Release

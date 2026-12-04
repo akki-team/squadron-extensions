@@ -50,3 +50,13 @@ export const buildRelease = ({ version, commit, archive, sha256, manifest, chang
   })
 
 export const entryOf = ({ id, name, description, logo, category, repository, versions }) => ({ id, name, description, logo, category, repository, ...versions[0], versions })
+
+export const PLATFORMS = ['linux-x64', 'linux-arm64', 'macos-x64', 'macos-arm64', 'windows-x64', 'windows-arm64']
+
+export const nativeOf = (manifest) => {
+  const n = manifest.native
+  if (n === undefined) return undefined
+  if (typeof n?.crate !== 'string' || n.crate.startsWith('/') || n.crate.split(/[\\/]/).some((p) => !p || p === '.' || p === '..')) throw new Error(`native.crate must be a folder inside the extension, like "engine", not ${JSON.stringify(n?.crate)}`)
+  if (!/^[a-z0-9][a-z0-9_-]*$/.test(n.bin ?? '')) throw new Error(`native.bin takes lowercase letters, digits, dashes and underscores, not ${JSON.stringify(n.bin)}`)
+  return { crate: n.crate, bin: n.bin, files: PLATFORMS.map((p) => `bin/${n.bin}-${p}${p.startsWith('windows') ? '.exe' : ''}`) }
+}

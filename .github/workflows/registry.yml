@@ -32,9 +32,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/plan.mjs >> "$GITHUB_OUTPUT"
 
-  build:
+  native:
     needs: plan
     if: needs.plan.outputs.todo != '[]'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(needs.plan.outputs.todo) }}
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: registry
+          persist-credentials: false
+      - name: Fetch the extension at its commit
+        env:
+          REPOSITORY: ${{ matrix.entry.repository }}
+          COMMIT: ${{ matrix.entry.commit }}
+        run: |
+          git init -q source
+          git -C source fetch -q --depth 1 "$REPOSITORY" "$COMMIT"
+          git -C source checkout -q FETCH_HEAD
+      - uses: ./registry/.github/actions/native
+        with:
+          source: source
+          subdir: ${{ matrix.entry.path }}
+          artifact: native_${{ matrix.entry.id }}_${{ matrix.os }}
+
+  build:
+    needs: [plan, native]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.todo != '[]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -61,11 +92,17 @@ jobs:
           git -C source fetch -q --depth 1 "$REPOSITORY" "$COMMIT"
           git -C source checkout -q FETCH_HEAD
       - run: rustup target add wasm32-wasip2
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          pattern: native_${{ matrix.entry.id }}_*
+          path: native
+          merge-multiple: true
       - name: Build and pack
         run: node registry/scripts/pack.mjs
       - uses: actions/upload-artifact@v5
         with:
-          name: ${{ matrix.entry.id }}
+          name: pack_${{ matrix.entry.id }}
           path: |
             out/*.tar.gz
             out/*.meta.json
@@ -84,6 +121,7 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v5
         with:
+          pattern: pack_*
           path: out
           merge-multiple: true
       - run: mkdir -p out

@@ -77,6 +77,7 @@ Every problem in the manifest shows under the extension in Settings › Extensio
 | `category` | no | The section of Settings › Extensions that lists the extension: an id from [`categories.json`](../categories.json) (`theme`, `forge`, `tools`…). Without it, the registry files an extension with `contributes.theme` or `contributes.overlay` under `theme`, one with `contributes.forge` under `forge`, and any other under `tools`. The registry refuses an id that `categories.json` does not list; Squadron derives the category the same way when it does not know the id. See [Categories](#categories). |
 | `logo` | no | The path of an `.svg` file inside the extension folder, not hidden, 64 KB at most. Squadron shows it as an image, so its scripts never run, on the extension's page, in Settings, Manage, updates and About, and on items with `"icon": "logo"`. The registry copies it into `index.json`, so the catalog shows it before install. Without it, the first letter of the name on a color. A logo that is missing, too large or not SVG puts the extension in error. Since Squadron 0.47.0. |
 | `wasm` | no | The path of the compiled component, inside the extension folder. Needed for `run` actions, tools without `command`, and anything in [Logic in Rust](#logic-in-rust). |
+| `native` | no | `{ "crate": "engine", "bin": "sq-db" }`: a program the registry compiles for every system from the Rust crate in that folder. See [Native programs](#native-programs). |
 | `permissions` | no | See [Permissions and approval](#permissions-and-approval). |
 
 ### contributes.items
@@ -368,6 +369,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::archive_agent(agent)` | Archives an agent as the user would; refused while it works, waits, is pinned, remote or shown. Needs `agents: ["archive"]`. Since 1.1.0. |
 | `host::set_timer(seconds)` | Sends the event `timer` in `seconds`, 10 at least, replacing the one pending. Since 1.1.0. |
 | `host::data_dir()` | A folder of the extension's own, made on the first call and kept across restarts and updates, for the files `host::exec` works on. Since 1.2.0. |
+| `host::platform() -> String` | The system Squadron runs on, `<os>-<arch>`: `linux-x64`, `linux-arm64`, `macos-x64`, `macos-arm64`, `windows-x64` or `windows-arm64`, to run the [native program](#native-programs) built for it. Since 1.28.0, so declare `"squadron": ">=0.80.0"`. |
 | `host::accounts()` | The extension's accounts: their `id` and their `text` and `host` fields, never the secrets. Since 1.3.0. |
 | `host::fetch_bytes(request)` | Like `host::fetch`, with the body as bytes, for images and files. Since 1.3.0. |
 | `host::download(request, name)` | Like `host::fetch`, writing the body to `name` in the data folder. `name` is a relative path of plain names, with no `..` and no hidden name. Returns `status`, `headers`, `path` and `size`. Since 1.3.0. |
@@ -1045,6 +1047,52 @@ fn call_tool(name: String, input: String, _agent: Option<Agent>) -> Result<Strin
 
 Since 1.17.0, a tool with a `command` receives no secret: Squadron no longer sets the `SQUADRON_<ID>` environment variables it got before. A tool that needs a secret has no `command`: Squadron calls `call_tool` in the WebAssembly, which uses `host::fetch` or `host::exec_input` with `{{…}}`. `host::exec` and `terminal.run` never receive secrets; `host::exec_input` receives them on the standard input only, see [Secrets for a program](#secrets-for-a-program).
 
+## Native programs
+
+A program the WebAssembly cannot be, such as a database client, ships as a native program that the registry compiles itself from the extension's Rust sources, for every system. Published archives never hold a binary the registry did not build.
+
+1. Put a Rust crate in a folder of the extension, with a `[[bin]]` or a `src/main.rs`, and its `Cargo.lock` (CI builds with `--locked`). Keep it out of the root crate's workspace: the root is built for `wasm32-wasip2`.
+2. Name it in `extension.json`:
+
+   ```json
+   "native": { "crate": "engine", "bin": "sq-db" },
+   "squadron": ">=0.80.0"
+   ```
+
+3. List each build in `permissions.exec`, with `"secrets": true` when it reads secrets on its standard input:
+
+   ```json
+   "permissions": { "exec": [
+     "./bin/sq-db-linux-x64", "./bin/sq-db-linux-arm64",
+     "./bin/sq-db-macos-x64", "./bin/sq-db-macos-arm64",
+     "./bin/sq-db-windows-x64.exe", "./bin/sq-db-windows-arm64.exe"
+   ] }
+   ```
+
+4. Run the one of `host::platform()`:
+
+   ```rust
+   let platform = host::platform();
+   let exe = if platform.starts_with("windows") { ".exe" } else { "" };
+   let out = host::exec_input(&format!("./bin/sq-db-{platform}{exe}"), &[], Some(&host::data_dir()), &input)?;
+   ```
+
+The registry builds `bin/<bin>-<platform>` on GitHub's runners, at the tagged commit:
+
+| Platform | Rust target |
+| --- | --- |
+| `linux-x64`, `linux-arm64` | `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`: static, they run on any distribution. |
+| `macos-x64`, `macos-arm64` | `x86_64-apple-darwin`, `aarch64-apple-darwin`, signed ad hoc. |
+| `windows-x64`, `windows-arm64` | `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`, with the C runtime linked in (`+crt-static`). |
+
+- Every target must build, or nothing is published. Prefer pure Rust crates: `rustls` with the `ring` provider rather than OpenSSL or `native-tls`; `aws-lc-rs` needs CMake and NASM on Windows.
+- The registry refuses a tag that commits a file under `bin/<bin>-`, and the crate's `src/`, `Cargo.toml`, `Cargo.lock` and `build.rs` stay out of the archive.
+- Since Squadron 0.80.0, which keeps the programs executable: the registry refuses `native` without `"squadron": ">=0.80.0"` or later.
+- A `./` program of `permissions.exec` that is not built from `native` must be a script, starting with `#!`: the registry refuses any other committed file there.
+- To try it from **A folder on this computer**, build your own system into a git-ignored `bin/`: `cargo build --release --manifest-path engine/Cargo.toml && cp engine/target/release/sq-db bin/sq-db-linux-x64`. Squadron looks for the program only when it runs it.
+
+[`examples/native`](../examples/native) holds the layout.
+
 ## Permissions and approval
 
 ```json
@@ -1109,6 +1157,8 @@ An extension built against a newer API than the installed Squadron fails to load
 | 1.24.0 | `>=0.74.0` |
 | 1.25.0 | `>=0.75.0` |
 | 1.26.0 | `>=0.75.0` |
+| 1.27.0 | `>=0.77.0` |
+| 1.28.0 | `>=0.80.0` |
 
 Squadron reads `squadron` since 0.46.0; older versions ignore it.
 
@@ -1140,9 +1190,9 @@ To publish a version, raise `version` in `extension.json`, add its section to `C
 
 Before that workflow, and for Squadron versions that predate it, CI of this repository takes the newest tag of each listed repository every hour, builds it the same way, publishes the archive as a release of this repository and adds it to `index.json`. It keeps running; a tag your repository already released is built there too.
 
-The workflow checks that `extension.json` has the registry's id and the tag's version, a `category` listed in `categories.json`, a valid `squadron` range, a range starting at 0.64.0 or later when `permissions.exec` has an object entry (an older Squadron would offer the extension, then refuse it at install), and a changelog section for the version, builds the Rust code, then fails the run with the reason when a check does not pass. Nothing is released then; fix the commit and move the tag, or push the next one.
+The workflow checks that `extension.json` has the registry's id and the tag's version, a `category` listed in `categories.json`, a valid `squadron` range, a range starting at 0.64.0 or later when `permissions.exec` has an object entry (an older Squadron would offer the extension, then refuse it at install), the rules of [Native programs](#native-programs), and a changelog section for the version, builds the Rust code and the native program, checks the archive against Squadron's limits (50 MB, 2,000 files, 200 MB unpacked), then fails the run with the reason when a check does not pass. Nothing is released then; fix the commit and move the tag, or push the next one.
 
-The archive holds `extension.json`, the `.wasm` file and every file of the folder that is not Rust source (`src/`, `Cargo.toml`, `Cargo.lock`, `build.rs`). Squadron installs exactly what CI built from the tagged commit. Users get a notification and update in one click; a new command or host asks for their approval again.
+The archive holds `extension.json`, the `.wasm` file, the `bin/<bin>-<platform>` builds of `native` and every file of the folder that is not Rust source (`src/`, `Cargo.toml`, `Cargo.lock`, `build.rs`, the same in the `native` crate). Squadron installs exactly what CI built from the tagged commit. Users get a notification and update in one click; a new command or host asks for their approval again.
 
 `catalog.json` keeps the 10 newest versions of the extension under `versions`, newest first, so that a Squadron too old for the newest one still gets the newest it can run. The first release of a repository starts from the versions `index.json` already lists for its id.
 
