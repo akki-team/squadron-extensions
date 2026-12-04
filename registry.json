@@ -32,5 +32,8 @@
   },
   "google-calendar": {
     "repository": "https://github.com/akki-team/squadron-google-calendar"
+  },
+  "db": {
+    "repository": "https://github.com/akki-team/squadron-database-viewer"
   }
 }
