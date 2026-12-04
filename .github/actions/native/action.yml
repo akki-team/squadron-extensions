@@ -1,0 +1,31 @@
+name: Native
+description: Builds an extension's native program for the systems of this runner, into native/
+inputs:
+  scripts:
+    description: The folder of the registry checkout
+    default: registry
+  source:
+    description: The folder of the extension's repository
+    required: true
+  subdir:
+    description: The extension's folder inside its repository
+    default: .
+  artifact:
+    description: The name of the uploaded artifact
+    required: true
+runs:
+  using: composite
+  steps:
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+    - shell: bash
+      env:
+        SOURCE: ${{ inputs.source }}
+        SUBDIR: ${{ inputs.subdir }}
+      run: node "${{ inputs.scripts }}/scripts/native.mjs"
+    - uses: actions/upload-artifact@v5
+      with:
+        name: ${{ inputs.artifact }}
+        path: native/
+        if-no-files-found: ignore

@@ -1,0 +1,19 @@
+{
+  "id": "native",
+  "version": "1.0.0",
+  "squadron": ">=0.80.0",
+  "api": 1,
+  "name": { "en": "Native program", "fr": "Programme natif" },
+  "description": { "en": "Example of a native program the registry builds for every system", "fr": "Exemple de programme natif que le registre compile pour chaque système" },
+  "native": { "crate": "engine", "bin": "probe" },
+  "permissions": {
+    "exec": [
+      "./bin/probe-linux-x64",
+      "./bin/probe-linux-arm64",
+      "./bin/probe-macos-x64",
+      "./bin/probe-macos-arm64",
+      "./bin/probe-windows-x64.exe",
+      "./bin/probe-windows-arm64.exe"
+    ]
+  }
+}
