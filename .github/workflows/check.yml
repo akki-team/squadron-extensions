@@ -99,3 +99,7 @@ jobs:
           git rm -q --cached examples/native/bin/probe-linux-x64
           mv native/probe-macos-x64 "$RUNNER_TEMP/"
           if pack; then exit 1; fi
+          if LATE=windows-x64,windows-arm64 pack; then exit 1; fi
+          LATE=macos-x64,macos-arm64 pack
+          [ "$(tar -tzf out/native-*.tar.gz | grep -c '^bin/probe-')" = 5 ]
+          jq -e '.missing == ["macos-x64"]' out/native-*.meta.json
