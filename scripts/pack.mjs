@@ -1,10 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
-import { categories, nativeOf, newer } from './catalog.mjs'
+import { PLATFORMS, categories, nativeOf, newer } from './catalog.mjs'
 import { read } from './changelog.mjs'
 
-const { ID: id, VERSION: version, COMMIT: commit, SOURCE: source, SUBDIR: subdir, KEEP_GOING: keepGoing } = process.env
+const { ID: id, VERSION: version, COMMIT: commit, SOURCE: source, SUBDIR: subdir, KEEP_GOING: keepGoing, LATE: late = '' } = process.env
 const RANGE = /^>=\d+\.\d+\.\d+( <\d+\.\d+\.\d+)?$/
 mkdirSync('out', { recursive: true })
 
@@ -44,12 +44,17 @@ function pack() {
     if (!existsSync(join(dir, manifest.wasm))) throw new Error(`${manifest.wasm} was not built`)
     files.push(manifest.wasm)
   }
+  const missing = []
   if (native) {
     const committed = files.filter((f) => f.startsWith(`bin/${native.bin}-`))
     if (committed.length) throw new Error(`${committed.join(', ')}: the registry builds the native program itself, remove it from the repository`)
     mkdirSync(join(dir, 'bin'), { recursive: true })
-    for (const f of native.files) {
+    for (const [i, f] of native.files.entries()) {
       const built = resolve('native', basename(f))
+      if (!existsSync(built) && late.split(',').includes(PLATFORMS[i])) {
+        missing.push(PLATFORMS[i])
+        continue
+      }
       if (!existsSync(built)) throw new Error(`${f} was not built, see the native jobs of the run`)
       copyFileSync(built, join(dir, f))
       chmodSync(join(dir, f), 0o755)
@@ -64,7 +69,7 @@ function pack() {
   const unpacked = files.reduce((total, f) => total + statSync(join(dir, f)).size, 0)
   if (unpacked > 200 << 20) throw new Error(`the archive would unpack to ${Math.ceil(unpacked / (1 << 20))} MB, 200 MB at most`)
 
-  writeFileSync(`out/${id}-${version}.meta.json`, JSON.stringify({ commit, changelog }))
+  writeFileSync(`out/${id}-${version}.meta.json`, JSON.stringify({ commit, changelog, ...(missing.length && { missing }) }))
   writeFileSync('out/files', files.join('\n'))
   const archive = resolve('out', `${id}-${version}.tar.gz`)
   execFileSync('tar', ['--create', '--gzip', '--file', archive, '--owner=0', '--group=0', '--numeric-owner', '--no-recursion', '--directory', dir, '--files-from', resolve('out/files')], { stdio: 'inherit' })

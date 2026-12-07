@@ -41,18 +41,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+        include:
+          - { os: ubuntu-latest, group: fast }
+          - { os: ubuntu-24.04-arm, group: fast }
+          - { os: windows-latest, group: fast }
     defaults:
       run:
         shell: bash
-    steps:
-      - uses: actions/checkout@v5
+    steps: &native
+      - &registry
+        uses: actions/checkout@v5
         with:
           repository: ${{ inputs.scripts-repository }}
           ref: ${{ inputs.scripts-ref }}
           path: registry
           persist-credentials: false
-      - uses: actions/checkout@v5
+      - &source
+        uses: actions/checkout@v5
         with:
           ref: refs/tags/${{ env.TAG }}
           path: source
@@ -60,11 +65,24 @@ jobs:
       - uses: ./registry/.github/actions/native
         with:
           source: source
-          artifact: native_${{ matrix.os }}
+          artifact: native_${{ matrix.group }}_${{ matrix.os }}
+
+  native-late:
+    needs: prepare
+    if: needs.prepare.outputs.native == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, group: late }
+    defaults:
+      run:
+        shell: bash
+    steps: *native
 
   release:
     needs: [prepare, native]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.native.result != 'failure' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && (needs.prepare.outputs.native != 'true' || needs.native.result == 'success') }}
     runs-on: ubuntu-latest
     concurrency:
       group: squadron-release-${{ github.repository }}
@@ -72,39 +90,25 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v5
+      - *registry
+      - *source
+      - uses: ./registry/.github/actions/publish
         with:
-          repository: ${{ inputs.scripts-repository }}
-          ref: ${{ inputs.scripts-ref }}
-          path: registry
-          persist-credentials: false
-      - uses: actions/checkout@v5
+          native: ${{ needs.prepare.outputs.native == 'true' && 'native_fast_*' || '' }}
+          late: ${{ needs.prepare.outputs.native == 'true' && 'macos-x64,macos-arm64' || '' }}
+
+  complete:
+    needs: [prepare, release, native-late]
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.native-late.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: squadron-release-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - *registry
+      - *source
+      - uses: ./registry/.github/actions/publish
         with:
-          ref: refs/tags/${{ env.TAG }}
-          path: source
-          persist-credentials: false
-      - name: Resolve the id and the commit
-        run: |
-          ID=$(jq -r --arg r "https://github.com/$GITHUB_REPOSITORY" 'to_entries[] | select((.value.repository | ascii_downcase) == ($r | ascii_downcase) and .value.path == null) | .key' registry/registry.json | head -n 1)
-          if [ -z "$ID" ]; then
-            ID=$(jq -r .id source/extension.json)
-            echo "::warning::$GITHUB_REPOSITORY is not in registry.json, the id $ID is not checked against it"
-          fi
-          {
-            echo "ID=$ID"
-            echo "VERSION=${TAG#v}"
-            echo "COMMIT=$(git -C source rev-parse HEAD)"
-            echo "SOURCE=source"
-            echo "SUBDIR=."
-          } >> "$GITHUB_ENV"
-      - run: rustup target add wasm32-wasip2
-      - uses: actions/download-artifact@v5
-        if: needs.prepare.outputs.native == 'true'
-        with:
-          pattern: native_*
-          path: native
-          merge-multiple: true
-      - name: Build and pack
-        run: node registry/scripts/pack.mjs
-      - name: Release
-        run: node registry/scripts/release.mjs
+          native: native_*

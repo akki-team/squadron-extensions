@@ -1,18 +1,19 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
-import { KEPT, buildRelease, categoryOf, entryOf, logoOf, releaseOf } from './catalog.mjs'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { KEPT, buildRelease, categoryOf, entryOf, logoOf, newer, releaseOf } from './catalog.mjs'
 
 const { ID: id, TAG: tag, GITHUB_REPOSITORY: repo } = process.env
 const version = /^v(\d+\.\d+\.\d+)$/.exec(tag ?? '')?.[1]
 if (!version) throw new Error(`the tag must look like v1.2.3, not ${JSON.stringify(tag)}`)
 
-const file = `${id}-${version}.tar.gz`
+const meta = JSON.parse(readFileSync(`out/${id}-${version}.meta.json`, 'utf8'))
+const file = `${id}-${version}${meta.missing ? '-partial' : ''}.tar.gz`
 const path = `out/${file}`
+if (meta.missing) renameSync(`out/${id}-${version}.tar.gz`, path)
 const repository = `https://github.com/${repo}`
 const sha256 = createHash('sha256').update(readFileSync(path)).digest('hex')
 const manifest = JSON.parse(execFileSync('tar', ['--extract', '--gzip', '--to-stdout', '--file', path, 'extension.json'], { encoding: 'utf8' }))
-const meta = JSON.parse(readFileSync(`out/${id}-${version}.meta.json`, 'utf8'))
 
 async function previousVersions() {
   const url = `${repository}/releases/latest/download/catalog.json`
@@ -48,8 +49,21 @@ const exists = (() => {
   }
 })()
 const notes = (meta.changelog?.find((c) => c.version === version)?.notes?.en ?? []).map((n) => `- ${n}`).join('\n') || `${repository}/tree/${meta.commit}`
-if (exists) gh('release', 'upload', tag, path, 'out/catalog.json', '--clobber')
-else gh('release', 'create', tag, path, 'out/catalog.json', '--draft', '--verify-tag', '--title', `${manifest.name?.en ?? id} ${version}`, '--notes', notes)
+const latest = (() => {
+  try {
+    return execFileSync('gh', ['api', `repos/${repo}/releases/latest`, '--jq', '.tag_name'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return ''
+  }
+})()
+if (exists && /^v\d+\.\d+\.\d+$/.test(latest) && newer(latest.slice(1), version)) {
+  console.log(`::warning::${latest} was released since, ${tag} stays as it is so that ${latest} remains the latest`)
+  process.exit(0)
+}
+if (exists) {
+  gh('release', 'upload', tag, path, '--clobber')
+  gh('release', 'upload', tag, 'out/catalog.json', '--clobber')
+} else gh('release', 'create', tag, path, 'out/catalog.json', '--draft', '--verify-tag', '--title', `${manifest.name?.en ?? id} ${version}`, '--notes', notes)
 gh('release', 'edit', tag, '--draft=false', '--latest')
 
 for (let attempt = 1; ; attempt++) {
@@ -63,4 +77,4 @@ for (let attempt = 1; ; attempt++) {
     await new Promise((r) => setTimeout(r, 10_000))
   }
 }
-console.log(`${tag} is live: ${repository}/releases/latest/download/catalog.json`)
+console.log(`${tag} is live${meta.missing ? ` without ${meta.missing.join(', ')}, which follow` : ''}: ${repository}/releases/latest/download/catalog.json`)
