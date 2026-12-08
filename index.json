@@ -200,11 +200,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI0YwNkE2QSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTAuNiIgcj0iNC42Ii8+PGNpcmNsZSBjeD0iOS42IiBjeT0iMjAuNCIgcj0iNC42Ii8+PGNpcmNsZSBjeD0iMjIuNCIgY3k9IjIwLjQiIHI9IjQuNiIvPjwvZz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-asana",
-      "version": "0.1.0",
-      "commit": "91989edc2de9d3bd50a12917dd5e3ad6526e08a0",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/asana-0.1.0/asana-0.1.0.tar.gz",
-      "sha256": "772970098da60886905e426d3d357510f61c92734ca081c096975a7e6dfd19c9",
-      "squadron": ">=0.81.0",
+      "version": "0.4.0",
+      "commit": "b65c83de52c3bfbceab1a6d04aa634d996efe34d",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/asana-0.4.0/asana-0.4.0.tar.gz",
+      "sha256": "a3839473322e89c98bbea30d7ccd212aec894775c1da43c3df959d7c8b97efde",
+      "squadron": ">=0.84.0",
       "permissions": {
         "exec": [
           "claude",
@@ -222,6 +222,54 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The projects part of the settings page works like Jira's: Projects with Asana, Without Asana folded, Asana projects added and removed in place, and a search that also finds Asana projects to show one in several Squadron projects or a whole folder",
+              "The settings page tells in how many projects the Asana button shows"
+            ],
+            "fr": [
+              "La partie projets de la page de réglages fonctionne comme celle de Jira : Projets avec Asana, Sans Asana replié, projets Asana ajoutés et retirés sur place, et une recherche qui trouve aussi les projets Asana pour en afficher un dans plusieurs projets Squadron ou tout un dossier",
+              "La page de réglages indique dans combien de projets le bouton Asana s’affiche"
+            ]
+          }
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The Asana button shows only in the projects linked to an Asana project, new projects included, with nothing to hide by hand",
+              "The Hide Asana buttons left the panel: remove a project's last Asana project to take its button away"
+            ],
+            "fr": [
+              "Le bouton Asana n’apparaît que dans les projets liés à un projet Asana, nouveaux projets compris, sans rien masquer à la main",
+              "Les boutons Masquer Asana quittent le panneau : retirez le dernier projet Asana d’un projet pour enlever son bouton"
+            ]
+          }
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The Overview and system notifications are now switched for the whole extension in Settings › Extensions › Asana › Where it shows",
+              "The extension's own \"Show in the Overview\" and \"System notification\" options are gone: if you had turned one off, turn it off again in Where it shows",
+              "\"Show in the Overview\" and \"System notification\" stay as overrides of each linked project, to leave one project out; the overrides you already set are kept",
+              "The Asana button of a project counts the unread notifications of that project's tasks",
+              "Needs Squadron 0.84.0 or later"
+            ],
+            "fr": [
+              "La vue d’ensemble et les notifications système se règlent désormais pour toute l’extension dans Paramètres › Extensions › Asana › « Où elle s’affiche »",
+              "Les options « Afficher dans la vue d’ensemble » et « Notification système » de l’extension disparaissent : si vous en aviez désactivé une, désactivez-la à nouveau dans « Où elle s’affiche »",
+              "« Afficher dans la vue d’ensemble » et « Notification système » restent des surcharges de chaque projet lié, pour écarter un seul projet ; vos surcharges existantes sont gardées",
+              "Le bouton Asana d’un projet compte les notifications non lues des tâches de ce projet",
+              "Nécessite Squadron 0.84.0 ou plus récent"
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-07",
@@ -242,6 +290,97 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "b65c83de52c3bfbceab1a6d04aa634d996efe34d",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/asana-0.4.0/asana-0.4.0.tar.gz",
+          "sha256": "a3839473322e89c98bbea30d7ccd212aec894775c1da43c3df959d7c8b97efde",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "app.asana.com",
+              "asana-user-private-us-east-1.s3.amazonaws.com",
+              "asanausercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The projects part of the settings page works like Jira's: Projects with Asana, Without Asana folded, Asana projects added and removed in place, and a search that also finds Asana projects to show one in several Squadron projects or a whole folder",
+                  "The settings page tells in how many projects the Asana button shows"
+                ],
+                "fr": [
+                  "La partie projets de la page de réglages fonctionne comme celle de Jira : Projets avec Asana, Sans Asana replié, projets Asana ajoutés et retirés sur place, et une recherche qui trouve aussi les projets Asana pour en afficher un dans plusieurs projets Squadron ou tout un dossier",
+                  "La page de réglages indique dans combien de projets le bouton Asana s’affiche"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Asana button shows only in the projects linked to an Asana project, new projects included, with nothing to hide by hand",
+                  "The Hide Asana buttons left the panel: remove a project's last Asana project to take its button away"
+                ],
+                "fr": [
+                  "Le bouton Asana n’apparaît que dans les projets liés à un projet Asana, nouveaux projets compris, sans rien masquer à la main",
+                  "Les boutons Masquer Asana quittent le panneau : retirez le dernier projet Asana d’un projet pour enlever son bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Overview and system notifications are now switched for the whole extension in Settings › Extensions › Asana › Where it shows",
+                  "The extension's own \"Show in the Overview\" and \"System notification\" options are gone: if you had turned one off, turn it off again in Where it shows",
+                  "\"Show in the Overview\" and \"System notification\" stay as overrides of each linked project, to leave one project out; the overrides you already set are kept",
+                  "The Asana button of a project counts the unread notifications of that project's tasks",
+                  "Needs Squadron 0.84.0 or later"
+                ],
+                "fr": [
+                  "La vue d’ensemble et les notifications système se règlent désormais pour toute l’extension dans Paramètres › Extensions › Asana › « Où elle s’affiche »",
+                  "Les options « Afficher dans la vue d’ensemble » et « Notification système » de l’extension disparaissent : si vous en aviez désactivé une, désactivez-la à nouveau dans « Où elle s’affiche »",
+                  "« Afficher dans la vue d’ensemble » et « Notification système » restent des surcharges de chaque projet lié, pour écarter un seul projet ; vos surcharges existantes sont gardées",
+                  "Le bouton Asana d’un projet compte les notifications non lues des tâches de ce projet",
+                  "Nécessite Squadron 0.84.0 ou plus récent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "First version: the tasks of your Asana projects next to your agents, by section, as a list or a board, read only",
+                  "Your Asana inbox in Squadron, for every account and workspace, with read and unread kept in Squadron",
+                  "Send a task to an agent, start a new agent from it, or turn it into an instruction with Haiku",
+                  "Agent tools: `asana_task`, `asana_attachment`, `asana_tasks` and `asana_search`"
+                ],
+                "fr": [
+                  "Première version : les tâches de vos projets Asana à côté de vos agents, par section, en liste ou en tableau, en lecture seule",
+                  "Votre boîte de réception Asana dans Squadron, pour chaque compte et espace de travail, avec le lu et le non-lu gardés dans Squadron",
+                  "Envoyer une tâche à un agent, lancer un nouvel agent à partir d’elle, ou en faire une consigne avec Haiku",
+                  "Outils pour les agents : `asana_task`, `asana_attachment`, `asana_tasks` et `asana_search`"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "commit": "91989edc2de9d3bd50a12917dd5e3ad6526e08a0",
@@ -2565,11 +2704,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDQyIDg4IDY2Ij48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNTggMTA4aDE0Vjc0TDUyIDU5djQzYzAgMy4zMiAyLjY5IDYgNiA2Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEyMCAxMDhoMTRjMy4zMiAwIDYtMi42OSA2LTZWNTlsLTIwIDE1Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTEyMCA0OHYyNmwyMC0xNXYtOGMwLTcuNDItOC40Ny0xMS42NS0xNC40LTcuMiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik03MiA3NFY0OGwyNCAxOCAyNC0xOHYyNkw5NiA5MiIvPjxwYXRoIGZpbGw9IiNjNTIyMWYiIGQ9Ik01MiA1MXY4bDIwIDE1VjQ4bC01LjYtNC4yYy01Ljk0LTQuNDUtMTQuNC0uMjItMTQuNCA3LjIiLz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-gmail",
-      "version": "0.5.1",
-      "commit": "ba9640c46dfe5cc21eb7d0b7c07a444d84e1c141",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.5.1/gmail-0.5.1.tar.gz",
-      "sha256": "591f94b68262253f5238ed9be264469daefda23fc852beabaf52fba9241cb82e",
-      "squadron": ">=0.74.0",
+      "version": "0.6.0",
+      "commit": "0c721c81bde29eab1278f489211d1e5325b9c581",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.6.0/gmail-0.6.0.tar.gz",
+      "sha256": "91354d7132f5ec69dec148a6cdec3857a4e391428f9be9a7615f47f4f421b29b",
+      "squadron": ">=0.84.0",
       "permissions": {
         "network": [
           "accounts.google.com",
@@ -2588,6 +2727,20 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.6.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Choose whether unread mail shows in the Overview in Squadron's Where it shows section, which replaces Count in the Overview: a previous off is not carried over",
+              "Needs Squadron 0.84.0 or later"
+            ],
+            "fr": [
+              "Choisir si les non-lus s’affichent dans l’Overview dans la section « Où elle s’affiche » de Squadron, qui remplace « Compter dans l’Overview » : un ancien choix désactivé n’est pas repris",
+              "Nécessite Squadron 0.84.0 ou plus récent"
+            ]
+          }
+        },
         {
           "version": "0.5.1",
           "date": "2026-12-07",
@@ -2814,6 +2967,270 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.6.0",
+          "commit": "0c721c81bde29eab1278f489211d1e5325b9c581",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.6.0/gmail-0.6.0.tar.gz",
+          "sha256": "91354d7132f5ec69dec148a6cdec3857a4e391428f9be9a7615f47f4f421b29b",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "gmail.googleapis.com",
+              "people.googleapis.com",
+              "lh3.googleusercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ],
+            "projects": [
+              "read"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.6.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Choose whether unread mail shows in the Overview in Squadron's Where it shows section, which replaces Count in the Overview: a previous off is not carried over",
+                  "Needs Squadron 0.84.0 or later"
+                ],
+                "fr": [
+                  "Choisir si les non-lus s’affichent dans l’Overview dans la section « Où elle s’affiche » de Squadron, qui remplace « Compter dans l’Overview » : un ancien choix désactivé n’est pas repris",
+                  "Nécessite Squadron 0.84.0 ou plus récent"
+                ]
+              }
+            },
+            {
+              "version": "0.5.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Open a mail at its top instead of the bottom of the thread"
+                ],
+                "fr": [
+                  "Ouvrir un mail à son début au lieu du bas du fil"
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "See the mail you are forwarding in a folded row under the editor, one click shows its sender, recipients, text and attachments"
+                ],
+                "fr": [
+                  "Voir le mail que vous transférez dans une ligne repliée sous l'éditeur, un clic affiche son expéditeur, ses destinataires, son texte et ses pièces jointes"
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Forward any mail of a thread with the Forward button on that mail"
+                ],
+                "fr": [
+                  "Transférer n'importe quel mail d'un fil avec le bouton Transférer de ce mail"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Fold the signature under the editor by default; one click shows it"
+                ],
+                "fr": [
+                  "La signature est repliée par défaut sous l'éditeur ; un clic l'affiche"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Resize the reply editor by dragging the line above it; the height is kept"
+                ],
+                "fr": [
+                  "Redimensionner l'éditeur de réponse en tirant la ligne au-dessus ; la hauteur est conservée"
+                ]
+              }
+            },
+            {
+              "version": "0.1.10",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show the right account's mails when you switch account while a list is loading",
+                  "Load a new mail before its notification, so it is in the list when you open Gmail"
+                ],
+                "fr": [
+                  "Afficher les mails du bon compte quand on change de compte pendant un chargement",
+                  "Charger un nouveau mail avant sa notification, pour qu'il soit dans la liste à l'ouverture"
+                ]
+              }
+            },
+            {
+              "version": "0.1.9",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show sub-labels under their parent label, and fold them away with the arrow next to it"
+                ],
+                "fr": [
+                  "Afficher les sous-libellés sous leur libellé parent, et les replier avec la flèche à côté"
+                ]
+              }
+            },
+            {
+              "version": "0.1.8",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Mark the threads with an unsent reply or forward with a red Draft",
+                  "Suggest recipients as you type in To, Cc and Forward, with their photo: the people you write to most first, then your Google domain"
+                ],
+                "fr": [
+                  "Marquer d'un Brouillon rouge les fils qui ont une réponse ou un transfert non envoyé",
+                  "Proposer les destinataires pendant la saisie dans À, Cc et Transférer, avec leur photo : les personnes à qui vous écrivez le plus d'abord, puis votre domaine Google"
+                ]
+              }
+            },
+            {
+              "version": "0.1.7",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Forward a mail with its attachments, and add a message above it",
+                  "Select several mails (checkbox, Ctrl+click, Shift+click) to mark them read, star, archive, move or delete them at once, from the bar or the right-click menu",
+                  "Sort labels like Gmail: _Test first, accents and case ignored, sub-labels under their parent",
+                  "Keep drafts, signatures, column widths and folded labels across restarts"
+                ],
+                "fr": [
+                  "Transférer un mail avec ses pièces jointes, et ajouter un message au-dessus",
+                  "Sélectionner plusieurs mails (case à cocher, Ctrl+clic, Maj+clic) pour les marquer lus, suivis, les archiver, déplacer ou supprimer d'un coup, depuis la barre ou le clic droit",
+                  "Trier les libellés comme Gmail : _Test en premier, sans tenir compte des accents ni de la casse, sous-libellés sous leur parent",
+                  "Garder les brouillons, signatures, largeurs de colonnes et libellés repliés d'un redémarrage à l'autre"
+                ]
+              }
+            },
+            {
+              "version": "0.1.6",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Write a new mail from the New mail button",
+                  "Format replies and new mails: bold, italic, underline, lists, links",
+                  "Add a signature to your mails, taken from Gmail at first and editable for each account",
+                  "Fold the labels, the panel remembers it",
+                  "Drag the edge of the nav or of the list to resize it",
+                  "Loading lists, mails, labels and image thumbnails show placeholders instead of a spinner"
+                ],
+                "fr": [
+                  "Écrire un nouveau mail depuis le bouton Nouveau message",
+                  "Mettre en forme les réponses et les nouveaux mails : gras, italique, souligné, listes, liens",
+                  "Ajouter une signature à ses mails, reprise de Gmail au départ et modifiable pour chaque compte",
+                  "Replier les libellés, le panneau s'en souvient",
+                  "Tirer le bord de la navigation ou de la liste pour changer sa largeur",
+                  "Les listes, mails, libellés et miniatures d'images en cours de chargement s'affichent en squelette au lieu d'un indicateur rotatif"
+                ]
+              }
+            },
+            {
+              "version": "0.1.5",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The account switcher no longer disappears when the account has many labels"
+                ],
+                "fr": [
+                  "Le sélecteur de compte ne disparaît plus quand le compte a beaucoup de libellés"
+                ]
+              }
+            },
+            {
+              "version": "0.1.4",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The reply box grows with its text",
+                  "The reply draft and the open mail are kept when you leave the Gmail panel and come back"
+                ],
+                "fr": [
+                  "Le champ de réponse s'agrandit avec son texte",
+                  "Le brouillon de réponse et le mail ouvert sont gardés quand on quitte le panneau Gmail et qu'on y revient"
+                ]
+              }
+            },
+            {
+              "version": "0.1.3",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Each account is its own mailbox: no more merged All accounts, the labels are those of the account, and the account switcher shows the unread mails of the others"
+                ],
+                "fr": [
+                  "Chaque compte est une boîte à part : plus de Tous les comptes fusionné, les libellés sont ceux du compte, et le sélecteur de compte montre les non-lus des autres"
+                ]
+              }
+            },
+            {
+              "version": "0.1.2",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "`gmail_attachment` gives agents images and PDFs, attached to its result, and saves other files to a path they can read",
+                  "Project colors in the Launch an agent menu"
+                ],
+                "fr": [
+                  "`gmail_attachment` donne aux agents les images et les PDF, joints à son résultat, et enregistre les autres fichiers à un chemin qu'ils peuvent lire",
+                  "Les couleurs des projets dans le menu Lancer un agent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Deleting a thread no longer fails with “Gmail answered 411.”"
+                ],
+                "fr": [
+                  "Supprimer un fil n'échoue plus avec « Gmail answered 411. »"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "The Gmail page in the Extensions menu: labels, mails, search, threads drawn as a discussion, attachments, reply and reply all",
+                  "The unread count in the Overview and new-mail notifications, both optional",
+                  "Gmail threads handed to agents: launch, link, or put in my message",
+                  "The `gmail_linked`, `gmail_search`, `gmail_read` and `gmail_attachment` tools for agents",
+                  "Needs Squadron 0.71"
+                ],
+                "fr": [
+                  "La page Gmail dans le menu Extensions : libellés, mails, recherche, fils affichés comme une discussion, pièces jointes, répondre et répondre à tous",
+                  "Le compteur de non-lus dans l'Overview et les notifications de nouveaux mails, tous deux facultatifs",
+                  "Les fils Gmail confiés aux agents : lancer, lier ou mettre dans mon message",
+                  "Les outils `gmail_linked`, `gmail_search`, `gmail_read` et `gmail_attachment` pour les agents",
+                  "Nécessite Squadron 0.71"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.5.1",
           "commit": "ba9640c46dfe5cc21eb7d0b7c07a444d84e1c141",
@@ -3860,11 +4277,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4NjhEQiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+Cg==",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-jira",
-      "version": "0.19.0",
-      "commit": "e7a5627f0d48070bcf490b34d46ea4b55ae09acb",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.19.0/jira-0.19.0.tar.gz",
-      "sha256": "6d28de20c732c87f3174077994bbc8f3677ecec695502c1db83b7667469bfcea",
-      "squadron": ">=0.75.0",
+      "version": "0.24.1",
+      "commit": "ac6df7f61d743934e079dbb0c3789b246a4c5842",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.24.1/jira-0.24.1.tar.gz",
+      "sha256": "9056b652263c8a59a9729f60d261ba2c5c904f78057cdb7e6f31ec9c254e62a0",
+      "squadron": ">=0.84.0",
       "permissions": {
         "exec": [
           "claude",
@@ -3882,6 +4299,100 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.24.1",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Save in the Jira projects list of a project works again with every project turned off, which removes its Jira button"
+            ],
+            "fr": [
+              "Enregistrer dans la liste des projets Jira d’un projet fonctionne de nouveau avec tous les projets désactivés, ce qui retire son bouton Jira"
+            ]
+          }
+        },
+        {
+          "version": "0.24.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The Jira button shows only in the projects linked to a Jira project, new projects included, with nothing to hide by hand",
+              "The Hide Jira buttons left the panel and the settings page: remove a project's last Jira project to take its button away"
+            ],
+            "fr": [
+              "Le bouton Jira n’apparaît que dans les projets liés à un projet Jira, nouveaux projets compris, sans rien masquer à la main",
+              "Les boutons Masquer Jira quittent le panneau et la page de réglages : retirez le dernier projet Jira d’un projet pour enlever son bouton"
+            ]
+          }
+        },
+        {
+          "version": "0.23.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Show in the Overview and System notification left the general options: Squadron now decides them in Settings › Extensions › Jira › Where it shows. A general \"off\" you had set is not carried over: turn the place off again there",
+              "Each project can still turn Show in the Overview or System notification off for itself alone",
+              "The Jira button of a project counts the unread events of its Jira projects",
+              "Fix: the Projects and sites part of the settings page stayed empty",
+              "Needs Squadron 0.84"
+            ],
+            "fr": [
+              "Afficher dans la vue d’ensemble et Notification système quittent les options générales : Squadron les règle désormais dans Réglages › Extensions › Jira › « Où elle s’affiche ». Un « désactivé » général que vous aviez choisi n’est pas repris : désactivez de nouveau cet endroit là-bas",
+              "Chaque projet peut toujours désactiver Afficher dans la vue d’ensemble ou Notification système pour lui seul",
+              "Le bouton Jira d’un projet compte les événements non lus de ses projets Jira",
+              "Correction : la partie Projets et sites de la page de réglages restait vide",
+              "Nécessite Squadron 0.84"
+            ]
+          }
+        },
+        {
+          "version": "0.22.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Ticket descriptions and comments show their lists, task lists, code blocks, quotes, tables, links and rules as in Jira",
+              "The comment reply field is a rich text editor: bold, italic, strikethrough, inline code, bulleted and numbered lists, quote and code block, with Ctrl+B and Ctrl+I",
+              "A link button (Ctrl+K) in the reply editor adds, changes or removes a link; links you type or paste become links in Jira",
+              "Markdown shortcuts while you type in a reply: `- ` or `* ` starts a bulleted list, `1. ` a numbered list, `> ` a quote, ` ``` ` a code block, and `**bold**`, `*italic*`, `~~strike~~` and `` `code` `` format as you close them"
+            ],
+            "fr": [
+              "Les descriptions et commentaires des tickets affichent leurs listes, cases à cocher, blocs de code, citations, tableaux, liens et séparateurs comme dans Jira",
+              "Le champ de réponse aux commentaires devient un éditeur de texte riche : gras, italique, barré, code, listes à puces et numérotées, citation et bloc de code, avec Ctrl+B et Ctrl+I",
+              "Un bouton lien (Ctrl+K) dans l’éditeur de réponse ajoute, modifie ou retire un lien ; les liens tapés ou collés deviennent des liens dans Jira",
+              "Raccourcis Markdown pendant la frappe d’une réponse : `- ` ou `* ` démarre une liste à puces, `1. ` une liste numérotée, `> ` une citation, ` ``` ` un bloc de code, et `**gras**`, `*italique*`, `~~barré~~` et `` `code` `` se mettent en forme à la fermeture"
+            ]
+          }
+        },
+        {
+          "version": "0.21.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The Jira button shows only in the Squadron projects linked to a Jira project: link or unlink one and it appears or goes away",
+              "Settings: each linked project lists its Jira projects, added with a searchable field and removed with ×",
+              "Settings: a search finds a Jira or Squadron project, and shows a Jira project in several projects at once, a whole folder with Add all",
+              "Settings: Hide the Jira button removes it from every project without Jira in one click"
+            ],
+            "fr": [
+              "Le bouton Jira n’apparaît que dans les projets Squadron liés à un projet Jira : liez-en un et il apparaît, déliez-le et il disparaît",
+              "Réglages : chaque projet lié liste ses projets Jira, ajoutés avec un champ de recherche et retirés avec ×",
+              "Réglages : une recherche trouve un projet Jira ou Squadron, et affiche un projet Jira dans plusieurs projets d’un coup, tout un dossier avec Tout ajouter",
+              "Réglages : Masquer le bouton Jira le retire d’un clic de tous les projets sans Jira"
+            ]
+          }
+        },
+        {
+          "version": "0.20.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The comment reply field grows with what you type, up to 60% of the panel height"
+            ],
+            "fr": [
+              "Le champ de réponse à un commentaire s’agrandit à mesure que vous écrivez, jusqu’à 60 % de la hauteur du panneau"
+            ]
+          }
+        },
         {
           "version": "0.19.0",
           "date": "2026-12-07",
@@ -4097,89 +4608,344 @@
               "`jira_attachment` donne directement les captures d’écran et les PDF à l’agent : plus de permission à accorder pour lire un fichier hors du projet. Nécessite Squadron 0.66"
             ]
           }
-        },
-        {
-          "version": "0.7.0",
-          "date": "2026-11-26",
-          "notes": {
-            "en": [
-              "Agents can open a ticket's attachments: `jira_ticket` lists each one with its id, and the new `jira_attachment` tool downloads it so the agent reads screenshots and PDFs"
-            ],
-            "fr": [
-              "Les agents peuvent ouvrir les pièces jointes d’un ticket : `jira_ticket` donne l’id de chacune, et le nouvel outil `jira_attachment` la télécharge pour que l’agent lise les captures d’écran et les PDF"
-            ]
-          }
-        },
-        {
-          "version": "0.6.1",
-          "date": "2026-11-26",
-          "notes": {
-            "en": [
-              "When Launch agent fails from a sprint board card, its error now shows above the board instead of nothing"
-            ],
-            "fr": [
-              "Quand « Lancer un agent » échoue depuis une carte du tableau du sprint, l’erreur s’affiche au-dessus du tableau au lieu de rien"
-            ]
-          }
-        },
-        {
-          "version": "0.6.0",
-          "date": "2026-11-25",
-          "notes": {
-            "en": [
-              "The open sprint shows all its tickets, no longer only the first 500",
-              "A linked project your Jira account cannot see shows a \"no access\" badge and a notice, with a way to choose other projects",
-              "Agents searching Jira get up to 200 tickets per site, and are told when more match",
-              "The empty board no longer shows \"false\" under its message"
-            ],
-            "fr": [
-              "Le sprint en cours affiche tous ses tickets, plus seulement les 500 premiers",
-              "Un projet lié que votre compte Jira ne voit pas affiche un badge « pas d’accès » et un avertissement, avec un moyen de choisir d’autres projets",
-              "Les agents qui cherchent dans Jira obtiennent jusqu’à 200 tickets par site, et sont prévenus quand il y en a d’autres",
-              "Le tableau vide n’affiche plus « false » sous son message"
-            ]
-          }
-        },
-        {
-          "version": "0.5.0",
-          "date": "2026-11-24",
-          "notes": {
-            "en": [
-              "Once a ticket has agents, Launch agent becomes Agent ▾: launch a new agent or bring back one of the ticket's agents, and hover one to see its state, its branch and when it was launched",
-              "Needs Squadron 0.52.0 and asks to see your agents and show them"
-            ],
-            "fr": [
-              "Dès qu’un ticket a des agents, Lancer un agent devient Agent ▾ : lancez un nouvel agent ou reprenez un agent du ticket, et survolez-le pour voir son état, sa branche et quand il a été lancé",
-              "Demande Squadron 0.52.0 et l’accès à vos agents pour les afficher"
-            ]
-          }
-        },
-        {
-          "version": "0.4.2",
-          "date": "2026-11-20",
-          "notes": {
-            "en": [
-              "The current sprint shows the tickets of projects whose key is a JQL reserved word, such as MAX"
-            ],
-            "fr": [
-              "Le sprint en cours affiche les tickets des projets dont la clé est un mot réservé du JQL, comme MAX"
-            ]
-          }
-        },
-        {
-          "version": "0.4.1",
-          "date": "2026-11-19",
-          "notes": {
-            "en": [
-              "The filters of the panel stay as you set them when you switch conversation or reopen the panel"
-            ],
-            "fr": [
-              "Les filtres du panneau restent tels que vous les avez réglés quand vous changez de conversation ou rouvrez le panneau"
-            ]
-          }
         }
       ],
       "versions": [
+        {
+          "version": "0.24.1",
+          "commit": "ac6df7f61d743934e079dbb0c3789b246a4c5842",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.24.1/jira-0.24.1.tar.gz",
+          "sha256": "9056b652263c8a59a9729f60d261ba2c5c904f78057cdb7e6f31ec9c254e62a0",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.media.atlassian.com",
+              "secure.gravatar.com",
+              "avatar-management--avatars.us-west-2.prod.public.atl-paas.net"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.24.1",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Save in the Jira projects list of a project works again with every project turned off, which removes its Jira button"
+                ],
+                "fr": [
+                  "Enregistrer dans la liste des projets Jira d’un projet fonctionne de nouveau avec tous les projets désactivés, ce qui retire son bouton Jira"
+                ]
+              }
+            },
+            {
+              "version": "0.24.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Jira button shows only in the projects linked to a Jira project, new projects included, with nothing to hide by hand",
+                  "The Hide Jira buttons left the panel and the settings page: remove a project's last Jira project to take its button away"
+                ],
+                "fr": [
+                  "Le bouton Jira n’apparaît que dans les projets liés à un projet Jira, nouveaux projets compris, sans rien masquer à la main",
+                  "Les boutons Masquer Jira quittent le panneau et la page de réglages : retirez le dernier projet Jira d’un projet pour enlever son bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.23.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Show in the Overview and System notification left the general options: Squadron now decides them in Settings › Extensions › Jira › Where it shows. A general \"off\" you had set is not carried over: turn the place off again there",
+                  "Each project can still turn Show in the Overview or System notification off for itself alone",
+                  "The Jira button of a project counts the unread events of its Jira projects",
+                  "Fix: the Projects and sites part of the settings page stayed empty",
+                  "Needs Squadron 0.84"
+                ],
+                "fr": [
+                  "Afficher dans la vue d’ensemble et Notification système quittent les options générales : Squadron les règle désormais dans Réglages › Extensions › Jira › « Où elle s’affiche ». Un « désactivé » général que vous aviez choisi n’est pas repris : désactivez de nouveau cet endroit là-bas",
+                  "Chaque projet peut toujours désactiver Afficher dans la vue d’ensemble ou Notification système pour lui seul",
+                  "Le bouton Jira d’un projet compte les événements non lus de ses projets Jira",
+                  "Correction : la partie Projets et sites de la page de réglages restait vide",
+                  "Nécessite Squadron 0.84"
+                ]
+              }
+            },
+            {
+              "version": "0.22.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Ticket descriptions and comments show their lists, task lists, code blocks, quotes, tables, links and rules as in Jira",
+                  "The comment reply field is a rich text editor: bold, italic, strikethrough, inline code, bulleted and numbered lists, quote and code block, with Ctrl+B and Ctrl+I",
+                  "A link button (Ctrl+K) in the reply editor adds, changes or removes a link; links you type or paste become links in Jira",
+                  "Markdown shortcuts while you type in a reply: `- ` or `* ` starts a bulleted list, `1. ` a numbered list, `> ` a quote, ` ``` ` a code block, and `**bold**`, `*italic*`, `~~strike~~` and `` `code` `` format as you close them"
+                ],
+                "fr": [
+                  "Les descriptions et commentaires des tickets affichent leurs listes, cases à cocher, blocs de code, citations, tableaux, liens et séparateurs comme dans Jira",
+                  "Le champ de réponse aux commentaires devient un éditeur de texte riche : gras, italique, barré, code, listes à puces et numérotées, citation et bloc de code, avec Ctrl+B et Ctrl+I",
+                  "Un bouton lien (Ctrl+K) dans l’éditeur de réponse ajoute, modifie ou retire un lien ; les liens tapés ou collés deviennent des liens dans Jira",
+                  "Raccourcis Markdown pendant la frappe d’une réponse : `- ` ou `* ` démarre une liste à puces, `1. ` une liste numérotée, `> ` une citation, ` ``` ` un bloc de code, et `**gras**`, `*italique*`, `~~barré~~` et `` `code` `` se mettent en forme à la fermeture"
+                ]
+              }
+            },
+            {
+              "version": "0.21.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Jira button shows only in the Squadron projects linked to a Jira project: link or unlink one and it appears or goes away",
+                  "Settings: each linked project lists its Jira projects, added with a searchable field and removed with ×",
+                  "Settings: a search finds a Jira or Squadron project, and shows a Jira project in several projects at once, a whole folder with Add all",
+                  "Settings: Hide the Jira button removes it from every project without Jira in one click"
+                ],
+                "fr": [
+                  "Le bouton Jira n’apparaît que dans les projets Squadron liés à un projet Jira : liez-en un et il apparaît, déliez-le et il disparaît",
+                  "Réglages : chaque projet lié liste ses projets Jira, ajoutés avec un champ de recherche et retirés avec ×",
+                  "Réglages : une recherche trouve un projet Jira ou Squadron, et affiche un projet Jira dans plusieurs projets d’un coup, tout un dossier avec Tout ajouter",
+                  "Réglages : Masquer le bouton Jira le retire d’un clic de tous les projets sans Jira"
+                ]
+              }
+            },
+            {
+              "version": "0.20.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The comment reply field grows with what you type, up to 60% of the panel height"
+                ],
+                "fr": [
+                  "Le champ de réponse à un commentaire s’agrandit à mesure que vous écrivez, jusqu’à 60 % de la hauteur du panneau"
+                ]
+              }
+            },
+            {
+              "version": "0.19.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Mention someone in a comment reply: type @ to pick a member of the ticket's Jira project, who gets notified by Jira"
+                ],
+                "fr": [
+                  "Mentionnez quelqu’un dans une réponse à un commentaire : tapez @ pour choisir un membre du projet Jira du ticket, que Jira prévient"
+                ]
+              }
+            },
+            {
+              "version": "0.18.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Replying to a reply no longer fails with \"Jira answered 400\": it goes into the comment's thread, and Jira's own message shows when Jira refuses"
+                ],
+                "fr": [
+                  "Répondre à une réponse n’échoue plus avec « Jira answered 400 » : elle va dans le fil du commentaire, et le message de Jira s’affiche quand Jira refuse"
+                ]
+              }
+            },
+            {
+              "version": "0.18.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Reply to a comment from the ticket: the ↩ button on a comment or a reply opens a box at the end of its thread",
+                  "A button on a read event in For you marks it as unread again"
+                ],
+                "fr": [
+                  "Répondre à un commentaire depuis le ticket : le bouton ↩ d’un commentaire ou d’une réponse ouvre une zone à la fin de son fil",
+                  "Un bouton sur un événement lu de Pour vous le remet en non lu"
+                ]
+              }
+            },
+            {
+              "version": "0.17.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "An option in the settings turns off the Done when that Haiku writes for a new agent and in Turn into an instruction"
+                ],
+                "fr": [
+                  "Une option des réglages désactive le critère de fin que Haiku écrit pour un nouvel agent et dans En faire une consigne"
+                ]
+              }
+            },
+            {
+              "version": "0.16.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "The For you list reads as a timeline by day: the person's photo, Assigned, Mentioned and Commented badges, the ticket key in Jira blue and the comment in a bubble, with the events of one person on one ticket a few minutes apart shown together"
+                ],
+                "fr": [
+                  "La liste Pour vous se lit comme un fil par jour : la photo de la personne, des badges Assigné, Mentionné et Commentaire, la clé du ticket en bleu Jira et le commentaire dans une bulle, et les événements d’une même personne sur un même ticket à quelques minutes d’écart sont réunis"
+                ]
+              }
+            },
+            {
+              "version": "0.15.1",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "The Jira page opened from Extensions also reopens on the ticket or tab you left"
+                ],
+                "fr": [
+                  "La page Jira ouverte depuis Extensions rouvre aussi sur le ticket ou l’onglet que vous aviez quitté"
+                ]
+              }
+            },
+            {
+              "version": "0.15.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "Images pasted in comments and in the description show inline; click one to open it",
+                  "Mentions of people show as tags, and Jira's *bold* and _italic_ are rendered",
+                  "The Jira panel reopens on the page you left: the ticket you were reading or the For you tab"
+                ],
+                "fr": [
+                  "Les images collées dans les commentaires et la description s’affichent ; un clic l’ouvre",
+                  "Les mentions de personnes s’affichent en étiquettes, et le *gras* et l’_italique_ de Jira sont interprétés",
+                  "Le panneau Jira rouvre sur la page que vous aviez quittée : le ticket que vous lisiez ou l’onglet Pour vous"
+                ]
+              }
+            },
+            {
+              "version": "0.14.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "Comments show as one card per thread with people's photos, long messages folded behind Show more",
+                  "Replies read in order, each reply to a reply quoting the message it answers; long threads fold their middle replies",
+                  "Searching the comments highlights every match, counts them and jumps between them with Enter and Shift+Enter",
+                  "The ticket's side column shows its fields in a two-column grid with photos, readable dates, and custom fields behind a button"
+                ],
+                "fr": [
+                  "Les commentaires s’affichent en une carte par fil avec la photo des personnes, les messages longs repliés derrière Afficher plus",
+                  "Les réponses se lisent dans l’ordre, chaque réponse à une réponse cite le message auquel elle répond ; les longs fils replient leurs réponses du milieu",
+                  "La recherche dans les commentaires surligne chaque résultat, les compte et passe de l’un à l’autre avec Entrée et Maj+Entrée",
+                  "La colonne d’informations du ticket présente ses champs sur deux colonnes, avec les photos, des dates lisibles et les champs personnalisés derrière un bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.13.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "On the board, drag a ticket to another column to move it in Jira",
+                  "The board shows every column of the Jira board, empty ones included",
+                  "Columns keep Jira's order when a project follows several Jira boards whose column names differ only by case or accents",
+                  "While the sprint loads, the board, the list and the filters show the shape of their tickets instead of a spinner"
+                ],
+                "fr": [
+                  "Sur le tableau, glissez un ticket vers une autre colonne pour le déplacer dans Jira",
+                  "Le tableau affiche toutes les colonnes du tableau Jira, vides comprises",
+                  "Les colonnes gardent l’ordre de Jira quand un projet suit plusieurs tableaux Jira dont les noms de colonnes ne diffèrent que par la casse ou les accents",
+                  "Pendant le chargement du sprint, le tableau, la liste et les filtres montrent la forme de leurs tickets au lieu d’un indicateur de chargement"
+                ]
+              }
+            },
+            {
+              "version": "0.12.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Hide Jira for this project, at the bottom of the panel's Jira projects page (⚙) and on the welcome screen of a project not linked to Jira, removes the Jira button from that project only",
+                  "Settings › Extensions › Jira lists the projects where Jira is hidden, each with Show",
+                  "Needs Squadron 0.75"
+                ],
+                "fr": [
+                  "Masquer Jira pour ce projet, en bas de la page des projets Jira du panneau (⚙) et sur l’écran d’accueil d’un projet non lié à Jira, retire le bouton Jira de ce seul projet",
+                  "Réglages › Extensions › Jira liste les projets où Jira est masqué, chacun avec Afficher",
+                  "Nécessite Squadron 0.75"
+                ]
+              }
+            },
+            {
+              "version": "0.11.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "A Squadron project not linked to Jira opens the Jira panel on a welcome screen that leads to its Jira projects",
+                  "The Jira page has a Projects tab: every Squadron project with its Jira projects, linked or changed in place",
+                  "Settings › Extensions › Jira lists every Squadron project too, with Link and Edit",
+                  "Jira projects are picked with switches",
+                  "A spinner and what is loading replace “Loading…”",
+                  "Needs Squadron 0.74"
+                ],
+                "fr": [
+                  "Un projet Squadron qui n’est pas lié à Jira ouvre le panneau Jira sur un écran d’accueil qui mène à ses projets Jira",
+                  "La page Jira a un onglet Projets : chaque projet Squadron avec ses projets Jira, à lier ou modifier sur place",
+                  "Réglages › Extensions › Jira liste aussi chaque projet Squadron, avec Lier et Modifier",
+                  "Les projets Jira se choisissent avec des interrupteurs",
+                  "Un indicateur de chargement et ce qui charge remplacent « Chargement… »",
+                  "Nécessite Squadron 0.74"
+                ]
+              }
+            },
+            {
+              "version": "0.10.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "From the Jira page of the Extensions menu, a ticket starts a new agent in its Squadron project, or goes to one of its open agents with ▾",
+                  "With nothing to show, For you and the Jira page say so in the middle of the page, with a link from Unread to the last 14 days"
+                ],
+                "fr": [
+                  "Depuis la page Jira du menu Extensions, un ticket lance un nouvel agent dans son projet Squadron, ou part vers l’un de ses agents ouverts avec ▾",
+                  "Quand il n’y a rien à afficher, Pour vous et la page Jira le disent au milieu de la page, avec un lien de Non lus vers les 14 derniers jours"
+                ]
+              }
+            },
+            {
+              "version": "0.9.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "What happens to you in Jira: assignments, mentions, comments and status changes on your tickets, checked every 2 minutes. Needs Squadron 0.73",
+                  "A Jira page in the header's Extensions menu lists the unread events of every project, grouped by Squadron project",
+                  "The panel's For you tab lists those of the agent's project",
+                  "An opened event stays in the list until you leave the page or close the panel",
+                  "The unread count shows in the Overview and on the project's tab, or only in the Extensions menu if you turn off Show in the Overview",
+                  "A system notification for mentions and assignments",
+                  "Settings choose what to follow, how often, the Overview and the notification; each project can override any option, and each site can be left out",
+                  "Send to this agent puts the ticket in your message; its ▾ sends it to another open agent of the project or opens a new one"
+                ],
+                "fr": [
+                  "Ce qui vous arrive dans Jira : assignations, mentions, commentaires et changements de statut sur vos tickets, consultés toutes les 2 minutes. Nécessite Squadron 0.73",
+                  "Une page Jira dans le menu Extensions du header liste les événements non lus de tous les projets, groupés par projet Squadron",
+                  "L’onglet Pour vous du panneau liste ceux du projet de l’agent",
+                  "Un événement ouvert reste dans la liste jusqu’à ce que vous quittiez la page ou fermiez le panneau",
+                  "Le nombre de non-lus s’affiche dans la vue d’ensemble et sur l’onglet du projet, ou seulement dans le menu Extensions si vous coupez Afficher dans la vue d’ensemble",
+                  "Une notification système pour les mentions et les assignations",
+                  "Les réglages choisissent quoi suivre, à quelle fréquence, la vue d’ensemble et la notification ; chaque projet peut surcharger une option, et chaque site peut être exclu",
+                  "Envoyer à cet agent met le ticket dans votre message ; sa flèche l’envoie à un autre agent ouvert du projet ou en ouvre un nouveau"
+                ]
+              }
+            },
+            {
+              "version": "0.8.0",
+              "date": "2026-11-26",
+              "notes": {
+                "en": [
+                  "`jira_attachment` hands screenshots and PDFs straight to the agent: no more permission to read a file outside the project. Needs Squadron 0.66"
+                ],
+                "fr": [
+                  "`jira_attachment` donne directement les captures d’écran et les PDF à l’agent : plus de permission à accorder pour lire un fichier hors du projet. Nécessite Squadron 0.66"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.19.0",
           "commit": "e7a5627f0d48070bcf490b34d46ea4b55ae09acb",
@@ -6298,128 +7064,6 @@
               }
             }
           ]
-        },
-        {
-          "version": "0.4.2",
-          "commit": "3cb68a18c6685ef805a0f35c40bcf1e92d3f4754",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.4.2/jira-0.4.2.tar.gz",
-          "sha256": "a295f68d763b3d043ac18b7ad3424716cf02da0c63e6d6e3c95d0f68bbbd9d1d",
-          "squadron": ">=0.49.0",
-          "permissions": {
-            "exec": [
-              "claude",
-              "git"
-            ],
-            "network": [
-              "api.media.atlassian.com"
-            ]
-          },
-          "changelog": [
-            {
-              "version": "0.4.2",
-              "date": "2026-11-20",
-              "notes": {
-                "en": [
-                  "The current sprint shows the tickets of projects whose key is a JQL reserved word, such as MAX"
-                ],
-                "fr": [
-                  "Le sprint en cours affiche les tickets des projets dont la clé est un mot réservé du JQL, comme MAX"
-                ]
-              }
-            },
-            {
-              "version": "0.4.1",
-              "date": "2026-11-19",
-              "notes": {
-                "en": [
-                  "The filters of the panel stay as you set them when you switch conversation or reopen the panel"
-                ],
-                "fr": [
-                  "Les filtres du panneau restent tels que vous les avez réglés quand vous changez de conversation ou rouvrez le panneau"
-                ]
-              }
-            },
-            {
-              "version": "0.4.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "Test the connection before saving a Jira site, and see in the list whether each one works: connected as whom and how many projects, or why it fails",
-                  "Scrollbars in the panel take their own space instead of covering the filter counts"
-                ],
-                "fr": [
-                  "Testez la connexion avant d’enregistrer un site Jira, et voyez dans la liste si chacun marche : connecté en tant que qui et combien de projets, ou pourquoi il échoue",
-                  "Les barres de défilement du panneau prennent leur propre place au lieu de couvrir les compteurs des filtres"
-                ]
-              }
-            },
-            {
-              "version": "0.3.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The board and the list follow the columns of your Jira board, in its order, with the statuses each column holds",
-                  "Drag a column header to move it; Jira order puts them back",
-                  "The filters on the left of the board fold away and come back with the button next to the search",
-                  "Launch agent on a card is an outlined button with a sparkle, no longer an arrow"
-                ],
-                "fr": [
-                  "Le tableau et la liste suivent les colonnes de votre board Jira, dans son ordre, avec les statuts que chaque colonne regroupe",
-                  "Glissez l’en-tête d’une colonne pour la déplacer ; Ordre de Jira les remet en place",
-                  "Les filtres à gauche du tableau se replient et reviennent avec le bouton à côté de la recherche",
-                  "Lancer un agent, sur une carte, est un bouton à contour avec une étincelle, plus une flèche"
-                ]
-              }
-            },
-            {
-              "version": "0.2.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The Jira logo on the extension and on the Jira button of each agent",
-                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
-                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
-                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
-                ],
-                "fr": [
-                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
-                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
-                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
-                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
-                ]
-              }
-            },
-            {
-              "version": "0.1.1",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
-                ],
-                "fr": [
-                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
-                ]
-              }
-            },
-            {
-              "version": "0.1.0",
-              "date": "2026-11-13",
-              "notes": {
-                "en": [
-                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
-                  "A ticket goes into your message, or Haiku turns it into an instruction",
-                  "Attachments open in their app",
-                  "Agents get jira_ticket, jira_sprint and jira_search"
-                ],
-                "fr": [
-                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
-                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
-                  "Les pièces jointes s’ouvrent dans leur application",
-                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -6436,11 +7080,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMuMiAxOC4yYTIuNCAyLjQgMCAwIDEtMi4xLTMuNmw0LjgtOC4zYTIuNCAyLjQgMCAxIDEgNC4yIDIuNGwtNC44IDguM2EyLjQgMi40IDAgMCAxLTIuMSAxLjJ6IiBmaWxsPSIjZmYzZDU3Ii8+PHBhdGggZD0iTTEwLjkgMTguMmEyLjQgMi40IDAgMCAxLTIuMS0zLjZsNC44LTguM2EyLjQgMi40IDAgMSAxIDQuMiAyLjRsLTQuOCA4LjNhMi40IDIuNCAwIDAgMS0yLjEgMS4yeiIgZmlsbD0iI2ZmY2IwMCIvPjxjaXJjbGUgY3g9IjIwLjQiIGN5PSIxNS44IiByPSIyLjUiIGZpbGw9IiMwMGQ2NDciLz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-monday",
-      "version": "0.1.1",
-      "commit": "014f7307c969313b2e1e05264f0a341c493739f1",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.1/monday-0.1.1.tar.gz",
-      "sha256": "287b2f4199620c45b1851df86b43cd0a699a9a92a76aa72353f2c7513e157043",
-      "squadron": ">=0.75.0",
+      "version": "0.4.0",
+      "commit": "472d8098062b4d11518516d92c809b116d71d0ff",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.4.0/monday-0.4.0.tar.gz",
+      "sha256": "9089e60f8f4e01362c9193a4a2ff1ff27f27c308ac2ef3e65e3e3d7ad18a42f2",
+      "squadron": ">=0.84.0",
       "permissions": {
         "exec": [
           "claude",
@@ -6458,6 +7102,64 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Settings link projects and boards the way Jira does: one search finds a board or a Squadron project, a board shows in several projects or a whole group at once, and a board leaves a project from its chip",
+              "The boards of the settings page load again"
+            ],
+            "fr": [
+              "Les réglages lient projets et tableaux comme Jira : une seule recherche trouve un tableau ou un projet Squadron, un tableau s’affiche dans plusieurs projets ou tout un groupe d’un coup, et vous retirez un tableau d’un projet depuis sa puce",
+              "Les tableaux de la page de réglages se chargent de nouveau"
+            ]
+          }
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The monday button shows only in the projects linked to monday boards, new projects included, with nothing to hide by hand",
+              "The Hide monday buttons left the panel: remove a project's last board to take its button away"
+            ],
+            "fr": [
+              "Le bouton monday n’apparaît que dans les projets liés à des tableaux monday, nouveaux projets compris, sans rien masquer à la main",
+              "Les boutons Masquer monday quittent le panneau : retirez le dernier tableau d’un projet pour enlever son bouton"
+            ]
+          }
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "Where monday shows (Overview, tabs, buttons, system notifications) is now chosen in Settings › Extensions › monday.com › Where it shows: the extension's own Show in the Overview and System notification options are gone, and an earlier \"off\" there is not carried over",
+              "A linked project can still keep its notifications out of the Overview or the system notifications",
+              "The monday button of a project counts the unread notifications of its boards",
+              "Needs Squadron 0.84.0"
+            ],
+            "fr": [
+              "Où monday s’affiche (vue d’ensemble, onglets, boutons, notifications système) se choisit dans Réglages › Extensions › monday.com › Où elle s’affiche : les options Afficher dans la vue d’ensemble et Notification système disparaissent, et un « désactivé » choisi avant n’est pas repris",
+              "Un projet lié peut toujours garder ses notifications hors de la vue d’ensemble ou des notifications système",
+              "Le bouton monday d’un projet compte les notifications non lues de ses tableaux",
+              "Nécessite Squadron 0.84.0"
+            ]
+          }
+        },
+        {
+          "version": "0.1.2",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The monday page and the For you tab receive your notifications: monday refused the date Squadron asked them from"
+            ],
+            "fr": [
+              "La page monday et l’onglet Pour vous reçoivent vos notifications : monday refusait la date à partir de laquelle Squadron les demandait"
+            ]
+          }
+        },
         {
           "version": "0.1.1",
           "date": "2026-12-08",
@@ -6494,6 +7196,123 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "472d8098062b4d11518516d92c809b116d71d0ff",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.4.0/monday-0.4.0.tar.gz",
+          "sha256": "9089e60f8f4e01362c9193a4a2ff1ff27f27c308ac2ef3e65e3e3d7ad18a42f2",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.monday.com",
+              "files-monday-com.s3.amazonaws.com",
+              "prod-euc1-files-monday-com.s3.eu-central-1.amazonaws.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Settings link projects and boards the way Jira does: one search finds a board or a Squadron project, a board shows in several projects or a whole group at once, and a board leaves a project from its chip",
+                  "The boards of the settings page load again"
+                ],
+                "fr": [
+                  "Les réglages lient projets et tableaux comme Jira : une seule recherche trouve un tableau ou un projet Squadron, un tableau s’affiche dans plusieurs projets ou tout un groupe d’un coup, et vous retirez un tableau d’un projet depuis sa puce",
+                  "Les tableaux de la page de réglages se chargent de nouveau"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The monday button shows only in the projects linked to monday boards, new projects included, with nothing to hide by hand",
+                  "The Hide monday buttons left the panel: remove a project's last board to take its button away"
+                ],
+                "fr": [
+                  "Le bouton monday n’apparaît que dans les projets liés à des tableaux monday, nouveaux projets compris, sans rien masquer à la main",
+                  "Les boutons Masquer monday quittent le panneau : retirez le dernier tableau d’un projet pour enlever son bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Where monday shows (Overview, tabs, buttons, system notifications) is now chosen in Settings › Extensions › monday.com › Where it shows: the extension's own Show in the Overview and System notification options are gone, and an earlier \"off\" there is not carried over",
+                  "A linked project can still keep its notifications out of the Overview or the system notifications",
+                  "The monday button of a project counts the unread notifications of its boards",
+                  "Needs Squadron 0.84.0"
+                ],
+                "fr": [
+                  "Où monday s’affiche (vue d’ensemble, onglets, boutons, notifications système) se choisit dans Réglages › Extensions › monday.com › Où elle s’affiche : les options Afficher dans la vue d’ensemble et Notification système disparaissent, et un « désactivé » choisi avant n’est pas repris",
+                  "Un projet lié peut toujours garder ses notifications hors de la vue d’ensemble ou des notifications système",
+                  "Le bouton monday d’un projet compte les notifications non lues de ses tableaux",
+                  "Nécessite Squadron 0.84.0"
+                ]
+              }
+            },
+            {
+              "version": "0.1.2",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The monday page and the For you tab receive your notifications: monday refused the date Squadron asked them from"
+                ],
+                "fr": [
+                  "La page monday et l’onglet Pour vous reçoivent vos notifications : monday refusait la date à partir de laquelle Squadron les demandait"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The boards load again: monday refused them on accounts with a 1,000,000-point minute budget",
+                  "A monday error now says what monday answered and how long to wait before trying again"
+                ],
+                "fr": [
+                  "Les tableaux se chargent de nouveau : monday les refusait sur les comptes au budget de 1 000 000 de points par minute",
+                  "Une erreur monday dit maintenant ce que monday a répondu et combien de temps attendre avant de réessayer"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group",
+                  "An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku",
+                  "A monday page in the header's Extensions menu lists your monday notifications, and the panel's For you tab those of the project",
+                  "Agents get `monday_item`, `monday_file`, `monday_boards` and `monday_search`",
+                  "Several monday accounts at once, each showing its organisation and user"
+                ],
+                "fr": [
+                  "Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe",
+                  "Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku",
+                  "Une page monday dans le menu Extensions de l’en-tête liste vos notifications monday, et l’onglet Pour vous du panneau celles du projet",
+                  "Les agents reçoivent `monday_item`, `monday_file`, `monday_boards` et `monday_search`",
+                  "Plusieurs comptes monday à la fois, chacun avec son organisation et son utilisateur"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.1.1",
           "commit": "014f7307c969313b2e1e05264f0a341c493739f1",

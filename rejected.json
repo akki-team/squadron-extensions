@@ -8,5 +8,10 @@
     "commit": "fb621c4f25a0916bf9cf4d81987649b1d2a9ca34",
     "error": "CHANGELOG.md:5: a line holds 300 characters at most\nCHANGELOG.fr.md:5: a line holds 300 characters at most\nCHANGELOG.fr.md:7: a line holds 300 characters at most",
     "at": "2026-12-04"
+  },
+  "db@0.11.0": {
+    "commit": "9475a277db4df44398a35ccc3847d55b596b5f26",
+    "error": "bin/sq-db-macos-x64 was not built, see the native jobs of the run",
+    "at": "2026-12-08"
   }
 }
