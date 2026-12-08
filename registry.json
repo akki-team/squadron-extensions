@@ -1,8 +1,4 @@
 {
-  "hello": {
-    "repository": "https://github.com/akki-team/squadron-extensions",
-    "path": "examples/hello"
-  },
   "google-workspace-share": {
     "repository": "https://github.com/akki-team/squadron-google-workspace-share"
   },
