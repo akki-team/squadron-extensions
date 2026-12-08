@@ -6537,6 +6537,110 @@
       ]
     },
     {
+      "id": "monday",
+      "name": {
+        "en": "monday.com",
+        "fr": "monday.com"
+      },
+      "description": {
+        "en": "The items of your monday.com boards next to your agents, and your monday notifications: read an item, send it to an agent or turn it into an instruction",
+        "fr": "Les éléments de vos tableaux monday.com à côté de vos agents, et vos notifications monday : lire un élément, l’envoyer à un agent ou en faire une consigne"
+      },
+      "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMuMiAxOC4yYTIuNCAyLjQgMCAwIDEtMi4xLTMuNmw0LjgtOC4zYTIuNCAyLjQgMCAxIDEgNC4yIDIuNGwtNC44IDguM2EyLjQgMi40IDAgMCAxLTIuMSAxLjJ6IiBmaWxsPSIjZmYzZDU3Ii8+PHBhdGggZD0iTTEwLjkgMTguMmEyLjQgMi40IDAgMCAxLTIuMS0zLjZsNC44LTguM2EyLjQgMi40IDAgMSAxIDQuMiAyLjRsLTQuOCA4LjNhMi40IDIuNCAwIDAgMS0yLjEgMS4yeiIgZmlsbD0iI2ZmY2IwMCIvPjxjaXJjbGUgY3g9IjIwLjQiIGN5PSIxNS44IiByPSIyLjUiIGZpbGw9IiMwMGQ2NDciLz48L3N2Zz4K",
+      "category": "tools",
+      "repository": "https://github.com/akki-team/squadron-monday",
+      "version": "0.1.0",
+      "commit": "623f718ca94920750d27bfde07cc9fa279543286",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.0/monday-0.1.0.tar.gz",
+      "sha256": "c77c63bf54e0dd4cca58445c27b88f9ef9c13c13cf47096f6c3ba2c09a2780ea",
+      "squadron": ">=0.75.0",
+      "permissions": {
+        "exec": [
+          "claude",
+          "git"
+        ],
+        "network": [
+          "api.monday.com",
+          "files-monday-com.s3.amazonaws.com",
+          "prod-euc1-files-monday-com.s3.eu-central-1.amazonaws.com"
+        ],
+        "agents": [
+          "read",
+          "activity",
+          "show"
+        ]
+      },
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group",
+              "An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku",
+              "A monday page in the header's Extensions menu lists your monday notifications, and the panel's For you tab those of the project",
+              "Agents get `monday_item`, `monday_file`, `monday_boards` and `monday_search`",
+              "Several monday accounts at once, each showing its organisation and user"
+            ],
+            "fr": [
+              "Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe",
+              "Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku",
+              "Une page monday dans le menu Extensions de l’en-tête liste vos notifications monday, et l’onglet Pour vous du panneau celles du projet",
+              "Les agents reçoivent `monday_item`, `monday_file`, `monday_boards` et `monday_search`",
+              "Plusieurs comptes monday à la fois, chacun avec son organisation et son utilisateur"
+            ]
+          }
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "commit": "623f718ca94920750d27bfde07cc9fa279543286",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.0/monday-0.1.0.tar.gz",
+          "sha256": "c77c63bf54e0dd4cca58445c27b88f9ef9c13c13cf47096f6c3ba2c09a2780ea",
+          "squadron": ">=0.75.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.monday.com",
+              "files-monday-com.s3.amazonaws.com",
+              "prod-euc1-files-monday-com.s3.eu-central-1.amazonaws.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.1.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group",
+                  "An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku",
+                  "A monday page in the header's Extensions menu lists your monday notifications, and the panel's For you tab those of the project",
+                  "Agents get `monday_item`, `monday_file`, `monday_boards` and `monday_search`",
+                  "Several monday accounts at once, each showing its organisation and user"
+                ],
+                "fr": [
+                  "Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe",
+                  "Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku",
+                  "Une page monday dans le menu Extensions de l’en-tête liste vos notifications monday, et l’onglet Pour vous du panneau celles du projet",
+                  "Les agents reçoivent `monday_item`, `monday_file`, `monday_boards` et `monday_search`",
+                  "Plusieurs comptes monday à la fois, chacun avec son organisation et son utilisateur"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "usage",
       "name": {
         "en": "Usage",
