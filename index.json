@@ -3848,119 +3848,6 @@
       ]
     },
     {
-      "id": "hello",
-      "name": {
-        "en": "Hello",
-        "fr": "Hello"
-      },
-      "description": {
-        "en": "Example extension written in Rust",
-        "fr": "Extension d’exemple écrite en Rust"
-      },
-      "category": "tools",
-      "repository": "https://github.com/akki-team/squadron-extensions",
-      "version": "1.1.0",
-      "commit": "50555f791ed6c4b4aae81e8d48429f1dc6286c7f",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/hello-1.1.0/hello-1.1.0.tar.gz",
-      "sha256": "4df93b6764a7ed225e12898a6d82079c4d0f08185b5eba634c9fcabcdc8e10c3",
-      "squadron": ">=0.47.0",
-      "permissions": {
-        "exec": [
-          "git"
-        ],
-        "network": [
-          "api.github.com"
-        ]
-      },
-      "changelog": [
-        {
-          "version": "1.1.0",
-          "date": "2026-11-16",
-          "notes": {
-            "en": [
-              "Greeting and Tone options, and a settings page that resets the counter.",
-              "New agent from Hello, in the agent menu: opens the New agent window filled by the extension."
-            ],
-            "fr": [
-              "Options Salutation et Ton, et une page de réglages qui remet le compteur à zéro.",
-              "Nouvel agent depuis Hello, dans le menu de l’agent : ouvre la fenêtre New agent remplie par l’extension."
-            ]
-          }
-        },
-        {
-          "version": "1.0.0",
-          "date": "2026-11-06",
-          "notes": {
-            "en": [
-              "First version: a Count button, a panel, a greeting in the agent menu and three tools for your agents."
-            ],
-            "fr": [
-              "Première version : un bouton Compter, un panneau, une salutation dans le menu de l’agent et trois outils pour vos agents."
-            ]
-          }
-        }
-      ],
-      "versions": [
-        {
-          "version": "1.1.0",
-          "commit": "50555f791ed6c4b4aae81e8d48429f1dc6286c7f",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/hello-1.1.0/hello-1.1.0.tar.gz",
-          "sha256": "4df93b6764a7ed225e12898a6d82079c4d0f08185b5eba634c9fcabcdc8e10c3",
-          "squadron": ">=0.47.0",
-          "permissions": {
-            "exec": [
-              "git"
-            ],
-            "network": [
-              "api.github.com"
-            ]
-          },
-          "changelog": [
-            {
-              "version": "1.1.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "Greeting and Tone options, and a settings page that resets the counter.",
-                  "New agent from Hello, in the agent menu: opens the New agent window filled by the extension."
-                ],
-                "fr": [
-                  "Options Salutation et Ton, et une page de réglages qui remet le compteur à zéro.",
-                  "Nouvel agent depuis Hello, dans le menu de l’agent : ouvre la fenêtre New agent remplie par l’extension."
-                ]
-              }
-            },
-            {
-              "version": "1.0.0",
-              "date": "2026-11-06",
-              "notes": {
-                "en": [
-                  "First version: a Count button, a panel, a greeting in the agent menu and three tools for your agents."
-                ],
-                "fr": [
-                  "Première version : un bouton Compter, un panneau, une salutation dans le menu de l’agent et trois outils pour vos agents."
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "version": "1.0.0",
-          "commit": "7d59195e068d50246e40bb60efe4d933ea08c9be",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/hello-1.0.0/hello-1.0.0.tar.gz",
-          "sha256": "753c63529a065be39045442aeb65fd05ec36dce4a3b4b102e067868726a8a507",
-          "permissions": {
-            "exec": [
-              "git"
-            ],
-            "network": [
-              "api.github.com"
-            ]
-          }
-        }
-      ]
-    },
-    {
       "id": "jira",
       "name": {
         "en": "Jira",
@@ -6549,10 +6436,10 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMuMiAxOC4yYTIuNCAyLjQgMCAwIDEtMi4xLTMuNmw0LjgtOC4zYTIuNCAyLjQgMCAxIDEgNC4yIDIuNGwtNC44IDguM2EyLjQgMi40IDAgMCAxLTIuMSAxLjJ6IiBmaWxsPSIjZmYzZDU3Ii8+PHBhdGggZD0iTTEwLjkgMTguMmEyLjQgMi40IDAgMCAxLTIuMS0zLjZsNC44LTguM2EyLjQgMi40IDAgMSAxIDQuMiAyLjRsLTQuOCA4LjNhMi40IDIuNCAwIDAgMS0yLjEgMS4yeiIgZmlsbD0iI2ZmY2IwMCIvPjxjaXJjbGUgY3g9IjIwLjQiIGN5PSIxNS44IiByPSIyLjUiIGZpbGw9IiMwMGQ2NDciLz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-monday",
-      "version": "0.1.0",
-      "commit": "623f718ca94920750d27bfde07cc9fa279543286",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.0/monday-0.1.0.tar.gz",
-      "sha256": "c77c63bf54e0dd4cca58445c27b88f9ef9c13c13cf47096f6c3ba2c09a2780ea",
+      "version": "0.1.1",
+      "commit": "014f7307c969313b2e1e05264f0a341c493739f1",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.1/monday-0.1.1.tar.gz",
+      "sha256": "287b2f4199620c45b1851df86b43cd0a699a9a92a76aa72353f2c7513e157043",
       "squadron": ">=0.75.0",
       "permissions": {
         "exec": [
@@ -6571,6 +6458,20 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The boards load again: monday refused them on accounts with a 1,000,000-point minute budget",
+              "A monday error now says what monday answered and how long to wait before trying again"
+            ],
+            "fr": [
+              "Les tableaux se chargent de nouveau : monday les refusait sur les comptes au budget de 1 000 000 de points par minute",
+              "Une erreur monday dit maintenant ce que monday a répondu et combien de temps attendre avant de réessayer"
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-08",
@@ -6593,6 +6494,65 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "commit": "014f7307c969313b2e1e05264f0a341c493739f1",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/monday-0.1.1/monday-0.1.1.tar.gz",
+          "sha256": "287b2f4199620c45b1851df86b43cd0a699a9a92a76aa72353f2c7513e157043",
+          "squadron": ">=0.75.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.monday.com",
+              "files-monday-com.s3.amazonaws.com",
+              "prod-euc1-files-monday-com.s3.eu-central-1.amazonaws.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.1.1",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The boards load again: monday refused them on accounts with a 1,000,000-point minute budget",
+                  "A monday error now says what monday answered and how long to wait before trying again"
+                ],
+                "fr": [
+                  "Les tableaux se chargent de nouveau : monday les refusait sur les comptes au budget de 1 000 000 de points par minute",
+                  "Une erreur monday dit maintenant ce que monday a répondu et combien de temps attendre avant de réessayer"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group",
+                  "An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku",
+                  "A monday page in the header's Extensions menu lists your monday notifications, and the panel's For you tab those of the project",
+                  "Agents get `monday_item`, `monday_file`, `monday_boards` and `monday_search`",
+                  "Several monday accounts at once, each showing its organisation and user"
+                ],
+                "fr": [
+                  "Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe",
+                  "Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku",
+                  "Une page monday dans le menu Extensions de l’en-tête liste vos notifications monday, et l’onglet Pour vous du panneau celles du projet",
+                  "Les agents reçoivent `monday_item`, `monday_file`, `monday_boards` et `monday_search`",
+                  "Plusieurs comptes monday à la fois, chacun avec son organisation et son utilisateur"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "commit": "623f718ca94920750d27bfde07cc9fa279543286",
