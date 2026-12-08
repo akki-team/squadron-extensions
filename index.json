@@ -188,6 +188,106 @@
       ]
     },
     {
+      "id": "asana",
+      "name": {
+        "en": "Asana",
+        "fr": "Asana"
+      },
+      "description": {
+        "en": "The tasks of your Asana projects next to your agents, and your Asana inbox: read a task, send it to an agent or turn it into an instruction",
+        "fr": "Les tâches de vos projets Asana à côté de vos agents, et votre boîte de réception Asana : lire une tâche, l’envoyer à un agent ou en faire une consigne"
+      },
+      "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI0YwNkE2QSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTAuNiIgcj0iNC42Ii8+PGNpcmNsZSBjeD0iOS42IiBjeT0iMjAuNCIgcj0iNC42Ii8+PGNpcmNsZSBjeD0iMjIuNCIgY3k9IjIwLjQiIHI9IjQuNiIvPjwvZz48L3N2Zz4K",
+      "category": "tools",
+      "repository": "https://github.com/akki-team/squadron-asana",
+      "version": "0.1.0",
+      "commit": "91989edc2de9d3bd50a12917dd5e3ad6526e08a0",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/asana-0.1.0/asana-0.1.0.tar.gz",
+      "sha256": "772970098da60886905e426d3d357510f61c92734ca081c096975a7e6dfd19c9",
+      "squadron": ">=0.81.0",
+      "permissions": {
+        "exec": [
+          "claude",
+          "git"
+        ],
+        "network": [
+          "app.asana.com",
+          "asana-user-private-us-east-1.s3.amazonaws.com",
+          "asanausercontent.com"
+        ],
+        "agents": [
+          "read",
+          "activity",
+          "show"
+        ]
+      },
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-07",
+          "notes": {
+            "en": [
+              "First version: the tasks of your Asana projects next to your agents, by section, as a list or a board, read only",
+              "Your Asana inbox in Squadron, for every account and workspace, with read and unread kept in Squadron",
+              "Send a task to an agent, start a new agent from it, or turn it into an instruction with Haiku",
+              "Agent tools: `asana_task`, `asana_attachment`, `asana_tasks` and `asana_search`"
+            ],
+            "fr": [
+              "Première version : les tâches de vos projets Asana à côté de vos agents, par section, en liste ou en tableau, en lecture seule",
+              "Votre boîte de réception Asana dans Squadron, pour chaque compte et espace de travail, avec le lu et le non-lu gardés dans Squadron",
+              "Envoyer une tâche à un agent, lancer un nouvel agent à partir d’elle, ou en faire une consigne avec Haiku",
+              "Outils pour les agents : `asana_task`, `asana_attachment`, `asana_tasks` et `asana_search`"
+            ]
+          }
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "commit": "91989edc2de9d3bd50a12917dd5e3ad6526e08a0",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/asana-0.1.0/asana-0.1.0.tar.gz",
+          "sha256": "772970098da60886905e426d3d357510f61c92734ca081c096975a7e6dfd19c9",
+          "squadron": ">=0.81.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "app.asana.com",
+              "asana-user-private-us-east-1.s3.amazonaws.com",
+              "asanausercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.1.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "First version: the tasks of your Asana projects next to your agents, by section, as a list or a board, read only",
+                  "Your Asana inbox in Squadron, for every account and workspace, with read and unread kept in Squadron",
+                  "Send a task to an agent, start a new agent from it, or turn it into an instruction with Haiku",
+                  "Agent tools: `asana_task`, `asana_attachment`, `asana_tasks` and `asana_search`"
+                ],
+                "fr": [
+                  "Première version : les tâches de vos projets Asana à côté de vos agents, par section, en liste ou en tableau, en lecture seule",
+                  "Votre boîte de réception Asana dans Squadron, pour chaque compte et espace de travail, avec le lu et le non-lu gardés dans Squadron",
+                  "Envoyer une tâche à un agent, lancer un nouvel agent à partir d’elle, ou en faire une consigne avec Haiku",
+                  "Outils pour les agents : `asana_task`, `asana_attachment`, `asana_tasks` et `asana_search`"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "azure",
       "name": {
         "en": "Azure DevOps",
