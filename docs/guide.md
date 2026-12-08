@@ -91,6 +91,7 @@ Buttons and menu entries. Squadron draws them in its own style: an extension cho
 | `label` | A text. |
 | `hint` | Optional text, shown under the label in menus and as a tooltip on buttons. |
 | `icon` | Optional, one of `editor`, `pull`, `terminal`, `diff`, `kanban`, `remote`, `subagents`, `artifact`, `branch`, `options`, `context`, `turns`, `tasks`, `persona`, `plus`, `copy`, `folder`, `archive`, `stop`, `pin`, `grid`, `jump`, `update`, `mcp`, or `logo` for the extension's `logo` in color (since Squadron 0.47.0). |
+| `projects` | Optional, `"opt-in"` on an `agent.tools` item of an extension with `wasm`: the item shows only in the projects the extension names with `host::set_item_projects`. Until it names any, it shows nowhere, projects added later included. Another slot, another value or no `wasm` puts the extension in error. See [Showing an item only in some projects](#showing-an-item-only-in-some-projects). Since Squadron 0.84.0. |
 | `keys` | Optional keyboard shortcut that runs the item as if clicked: `"Ctrl+Shift+G"`, `"F9"`. Written as Squadron shows its shortcuts: `Ctrl`, `Alt`, `Shift`, `Meta` in that order, then the key, a letter in upper case. It needs `Ctrl`, `Alt` or `Meta`, unless the key is `F1` to `F24`. Not on `artifact.actions`. It acts on the agent on screen, from anywhere but the terminal and the code editor, and never while a dialog is open. Squadron's shortcuts, including those the user rebound, come first; when two items share keys, the first in the spotlight order wins. Keys written otherwise put the extension in error. Since Squadron 0.70.0. |
 | `action` | Exactly one of the actions below. |
 
@@ -365,8 +366,10 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::agents()` | The agents open in Squadron, with their status, since when, and whether they are pinned, remote, shown or archivable. Needs `agents: ["read"]`. Since 1.1.0. |
 | `host::project_tabs() -> Result<Vec<ProjectTab>, String>` | The projects whose folder exists, in the order of their tabs, pinned ones first, those without an open agent included: `dir` (the folder, as an `Agent`'s `project` gives it and `host::open_new_agent_in` takes it), `name`, `color` (`#rrggbb`, when the user gave one), `pinned` (the project's tab, not an agent) and `agents` (its open agents, archived ones aside). Unlike `host::projects`, it gives the folder, which `agents: ["read"]` already reveals. Needs `agents: ["read"]`. Since 1.24.0, so declare `"squadron": ">=0.74.0"`. |
 | `host::project_dirs() -> Result<Vec<(String, String)>, String>` | The folder of each project of `host::projects`, as `(id, folder)`: the opaque `id` of `host::projects` and the folder as an `Agent`'s `project` and `host::project_tabs` give it. For a page shared by all projects that keeps its data by folder and shows which project each item belongs to. A project that `project.added` brings shows up at the next call. Needs `projects: ["read"]`, and `agents: ["read"]` or a program in `exec`, which already reveal folders: `projects: ["read"]` alone still never gives one. The `Project` of `host::projects` keeps its shape. Since 1.29.0, so declare `"squadron": ">=0.81.0"`. |
-| `host::set_project_item_hidden(item, project, hidden) -> Result<(), String>` | Hides `item`, one of the extension's `agent.tools` items, for the project whose folder is `project` (as `host::project_tabs` gives it) only, or shows it there again with `hidden` false. The user's choice, kept by Squadron across restarts: in that project the item leaves the `agent.tools` bar and the `agent.menu` of its agents and the bar of its project view, and the item's panel closes if it is open there. Refused for an item that is not one of the extension's `agent.tools`, or a folder that is no project. Settings › Layout still hides an item everywhere, and Customize still shows every item. It is the user's choice: call it only from their gesture, a Hide or Show button of a panel, page or settings. Needs `agents: ["read"]`. Since 1.26.0, so declare `"squadron": ">=0.75.0"`. |
+| `host::set_project_item_hidden(item, project, hidden) -> Result<(), String>` | Hides `item`, one of the extension's `agent.tools` items, for the project whose folder is `project` (as `host::project_tabs` gives it) only, or shows it there again with `hidden` false. The user's choice, kept by Squadron across restarts: in that project the item leaves the `agent.tools` bar and the `agent.menu` of its agents and the bar of its project view, and the item's panel closes if it is open there. Refused for an item that is not one of the extension's `agent.tools`, or a folder that is no project. Settings › Layout still hides an item everywhere, and Customize still shows every item. It is the user's choice: call it only from their gesture, a Hide or Show button of a panel, page or settings. To show an item only where the extension's own data says it applies, without a gesture, use `host::set_item_projects`, the extension's choice. Needs `agents: ["read"]`. Since 1.26.0, so declare `"squadron": ">=0.75.0"`. |
 | `host::item_hidden_projects(item) -> Result<Vec<String>, String>` | The folders of the projects where `item` is hidden, by `host::set_project_item_hidden` or by the user, to list them with a Show button. Needs `agents: ["read"]`. Since 1.26.0, so declare `"squadron": ">=0.75.0"`. |
+| `host::set_item_projects(item, projects) -> Result<(), String>` | Sets the folders of the projects, as `host::project_tabs` gives them, where `item` shows, replacing the previous list. `item` is one of the extension's `agent.tools` items with `"projects": "opt-in"`; any other is refused. The extension's choice, kept by Squadron across restarts apart from the user's: callable at any time, without a gesture, for example on `started` and whenever the extension's own data changes. A folder that is no project is kept and applies once a project has that folder. In a project left out, the item leaves the `agent.tools` bar, the `agent.menu` of its agents and the bar of its project view, and the item's panel closes if it is open there. See [Showing an item only in some projects](#showing-an-item-only-in-some-projects). Needs `agents: ["read"]`. Since 1.30.0, so declare `"squadron": ">=0.84.0"`. |
+| `host::item_projects(item) -> Result<Vec<String>, String>` | The folders `host::set_item_projects` gave for `item`. Needs `agents: ["read"]`. Since 1.30.0, so declare `"squadron": ">=0.84.0"`. |
 | `host::archive_agent(agent)` | Archives an agent as the user would; refused while it works, waits, is pinned, remote or shown. Needs `agents: ["archive"]`. Since 1.1.0. |
 | `host::set_timer(seconds)` | Sends the event `timer` in `seconds`, 10 at least, replacing the one pending. Since 1.1.0. |
 | `host::data_dir()` | A folder of the extension's own, made on the first call and kept across restarts and updates, for the files `host::exec` works on. Since 1.2.0. |
@@ -619,6 +622,27 @@ fn on_event(name: String, _agent: Option<Agent>, data: String) {
 fn post_draft() {
     if let Some(project) = host::state_get("draft") {
         host::panel_post("connections", &format!(r#"{{"draft":{project}}}"#));
+    }
+}
+```
+
+### Showing an item only in some projects
+
+An `agent.tools` item with `"projects": "opt-in"` shows only in the projects the extension names with `host::set_item_projects`, for example a panel that only makes sense in the projects that have a connection. Until the extension names any, the item shows nowhere, and a project added later stays without it until its folder is named. Since API 1.30.0, Squadron 0.84.0, so declare `"squadron": ">=0.84.0"`.
+
+The list is the extension's choice and the user's choices still apply on top: the item shows in a project of the list unless the user hid it there (`host::set_project_item_hidden`) or everywhere (Settings › Layout). Customize still shows every item.
+
+```json
+{ "slot": "agent.tools", "id": "connection", "label": { "en": "Connection" }, "icon": "grid", "projects": "opt-in", "action": { "panel.open": "connection" } }
+```
+
+```rust
+fn on_event(name: String, _agent: Option<Agent>, _data: String) {
+    if name == "started" {
+        let folders: Vec<String> = host::state_get("connected")
+            .and_then(|json| serde_json::from_str(&json).ok())
+            .unwrap_or_default();
+        let _ = host::set_item_projects("connection", &folders);
     }
 }
 ```
@@ -1136,7 +1160,7 @@ The registry builds `bin/<bin>-<platform>` on GitHub's runners, at the tagged co
 
 - `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it. Since Squadron 0.70.0, a path starting with `./` and made of plain names, `"./bin/review.sh"` or `{ "program": "./tool", "secrets": true }`, names a program shipped in the extension folder; Squadron resolves it there, symlinks included, and refuses it outside. It runs without a shell, so the file must be executable, with its shebang for a script. An older Squadron puts such an extension in error: declare `">=0.70.0"`.
 - `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
-- `agents`: `read` for `host::agents`, since 1.24.0 `host::project_tabs` and, since 1.26.0, `host::set_project_item_hidden` and `host::item_hidden_projects`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
+- `agents`: `read` for `host::agents`, since 1.24.0 `host::project_tabs` and, since 1.26.0, `host::set_project_item_hidden` and `host::item_hidden_projects`, since 1.30.0 `host::set_item_projects` and `host::item_projects`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
 - `projects`: `read` for `host::projects`, `host::groups`, since 1.29.0 `host::project_dirs` (with `agents: ["read"]` or `exec`), and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
 - `usage`: `read` for `host::usage` and the `usage` event. Since 1.7.0. `stats` for `host::usage_stats`; the user approves it as "Sees your Claude Code statistics: tokens per hour, project folders, session titles, the large outputs and the plugins you installed". Since 1.21.0, so declare `"squadron": ">=0.72.0"`.
 
