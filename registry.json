@@ -35,5 +35,8 @@
   },
   "db": {
     "repository": "https://github.com/akki-team/squadron-database-viewer"
+  },
+  "asana": {
+    "repository": "https://github.com/akki-team/squadron-asana"
   }
 }
