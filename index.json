@@ -1187,11 +1187,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzNFN0NCMSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIj48ZWxsaXBzZSBjeD0iMTYiIGN5PSI5IiByeD0iOCIgcnk9IjMiLz48cGF0aCBkPSJNOCA5djE0YzAgMS43IDMuNiAzIDggM3M4LTEuMyA4LTNWOSIvPjxwYXRoIGQ9Ik04IDE2YzAgMS43IDMuNiAzIDggM3M4LTEuMyA4LTMiLz48L2c+PC9zdmc+Cg==",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-database-viewer",
-      "version": "0.10.0",
-      "commit": "c6c9469eb7f5e46303cdf4c428902371acdbc981",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/db-0.10.0/db-0.10.0.tar.gz",
-      "sha256": "d2ffcd34873b51cc7eb95c6b7780f74684e2a45f0d5e67d9ba6c38e70a94a154",
-      "squadron": ">=0.81.0",
+      "version": "0.12.0",
+      "commit": "e277a2fe7369a2919864ffd0c292ba989ae891c3",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/db-0.12.0/db-0.12.0.tar.gz",
+      "sha256": "582c9eaacd10494541a35293a20840728c8e1d8e19b765721f50e2cfc0701bb1",
+      "squadron": ">=0.84.0",
       "permissions": {
         "exec": [
           "./bin/sq-db-linux-x64",
@@ -1203,9 +1203,38 @@
         ],
         "projects": [
           "read"
+        ],
+        "agents": [
+          "read"
         ]
       },
       "changelog": [
+        {
+          "version": "0.12.0",
+          "date": "2026-12-09",
+          "notes": {
+            "en": [
+              "Export… opens a card under its button: pick the format, then the folder in a tree of your home folder, without typing a path. The card then shows the file written, with a button to copy its path.",
+              "The export folder you pick comes back at every export in the project, until you go back to Downloads."
+            ],
+            "fr": [
+              "Exporter… ouvre une carte sous son bouton : choisissez le format, puis le dossier dans l’arborescence de votre dossier personnel, sans taper de chemin. La carte montre ensuite le fichier écrit, avec un bouton pour copier son chemin.",
+              "Le dossier d’export choisi revient à chaque export dans le projet, jusqu’au retour à Téléchargements."
+            ]
+          }
+        },
+        {
+          "version": "0.11.0",
+          "date": "2026-12-08",
+          "notes": {
+            "en": [
+              "The Databases button shows only in the projects that have a connection, new projects included, with nothing to hide by hand: tie a connection to a project in Extensions › Databases to bring the button there."
+            ],
+            "fr": [
+              "Le bouton Bases de données n’apparaît que dans les projets qui ont une connexion, nouveaux projets compris, sans rien masquer à la main : liez une connexion à un projet dans Extensions › Bases de données pour y faire apparaître le bouton."
+            ]
+          }
+        },
         {
           "version": "0.10.0",
           "date": "2026-12-07",
@@ -1455,6 +1484,304 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.12.0",
+          "commit": "e277a2fe7369a2919864ffd0c292ba989ae891c3",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/db-0.12.0/db-0.12.0.tar.gz",
+          "sha256": "582c9eaacd10494541a35293a20840728c8e1d8e19b765721f50e2cfc0701bb1",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "exec": [
+              "./bin/sq-db-linux-x64",
+              "./bin/sq-db-linux-arm64",
+              "./bin/sq-db-macos-x64",
+              "./bin/sq-db-macos-arm64",
+              "./bin/sq-db-windows-x64.exe",
+              "./bin/sq-db-windows-arm64.exe"
+            ],
+            "projects": [
+              "read"
+            ],
+            "agents": [
+              "read"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.12.0",
+              "date": "2026-12-09",
+              "notes": {
+                "en": [
+                  "Export… opens a card under its button: pick the format, then the folder in a tree of your home folder, without typing a path. The card then shows the file written, with a button to copy its path.",
+                  "The export folder you pick comes back at every export in the project, until you go back to Downloads."
+                ],
+                "fr": [
+                  "Exporter… ouvre une carte sous son bouton : choisissez le format, puis le dossier dans l’arborescence de votre dossier personnel, sans taper de chemin. La carte montre ensuite le fichier écrit, avec un bouton pour copier son chemin.",
+                  "Le dossier d’export choisi revient à chaque export dans le projet, jusqu’au retour à Téléchargements."
+                ]
+              }
+            },
+            {
+              "version": "0.11.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Databases button shows only in the projects that have a connection, new projects included, with nothing to hide by hand: tie a connection to a project in Extensions › Databases to bring the button there."
+                ],
+                "fr": [
+                  "Le bouton Bases de données n’apparaît que dans les projets qui ont une connexion, nouveaux projets compris, sans rien masquer à la main : liez une connexion à un projet dans Extensions › Bases de données pour y faire apparaître le bouton."
+                ]
+              }
+            },
+            {
+              "version": "0.10.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Tables and queries answer at once after the first one: on Linux and macOS each connection keeps its session and its SSH or Kubernetes tunnel open for 5 minutes, still read-only when it should be, and reconnects by itself when it was cut."
+                ],
+                "fr": [
+                  "Les tables et les requêtes répondent aussitôt après la première : sous Linux et macOS, chaque connexion garde sa session et son tunnel SSH ou Kubernetes ouverts 5 minutes, toujours en lecture seule quand elle doit l’être, et se reconnecte d’elle-même si elle a été coupée."
+                ]
+              }
+            },
+            {
+              "version": "0.9.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "In the connection form, Delete, Duplicate, Test the connection and Save stay at the bottom of the page while you scroll, with the test result next to them."
+                ],
+                "fr": [
+                  "Dans le formulaire de connexion, Supprimer, Dupliquer, Tester la connexion et Enregistrer restent en bas de la page pendant le défilement, avec le résultat du test à côté."
+                ]
+              }
+            },
+            {
+              "version": "0.9.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "While a table loads, its grid shows placeholder rows instead of the Loading… text, with the column names when they are already known."
+                ],
+                "fr": [
+                  "Pendant le chargement d’une table, sa grille affiche des lignes fantômes au lieu du texte Chargement…, avec les noms des colonnes quand ils sont déjà connus."
+                ]
+              }
+            },
+            {
+              "version": "0.8.2",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "In the connection form, the port, the SSH port and the timeout can be typed, not only changed with − and +."
+                ],
+                "fr": [
+                  "Dans le formulaire de connexion, le port, le port SSH et le délai se saisissent au clavier, en plus de − et +."
+                ]
+              }
+            },
+            {
+              "version": "0.8.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "A connection being typed in Extensions › Databases is kept: closing the page and coming back, or New connection from a project, brings back the form as you left it, without the password."
+                ],
+                "fr": [
+                  "Une connexion en cours de saisie dans Extensions › Bases de données est gardée : fermer la page et revenir, ou Nouvelle connexion depuis un projet, rend le formulaire tel que vous l’avez laissé, sans le mot de passe."
+                ]
+              }
+            },
+            {
+              "version": "0.8.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "In the connection form, Projects moves to the bottom: the chosen projects as tags, a field that finds a project as you type, the list grouped by folder with an Add all button per group.",
+                  "With no connection yet, Extensions › Databases shows the PostgreSQL, MySQL and MariaDB logos and a single New connection button, without the search and project filter."
+                ],
+                "fr": [
+                  "Dans le formulaire de connexion, Projets passe en bas : les projets choisis en étiquettes, un champ qui trouve un projet à la frappe, la liste groupée par dossier avec un bouton Tout ajouter par groupe.",
+                  "Sans aucune connexion, Extensions › Bases de données affiche les logos PostgreSQL, MySQL et MariaDB et un seul bouton Nouvelle connexion, sans la recherche ni le filtre par projet."
+                ]
+              }
+            },
+            {
+              "version": "0.7.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Connections now belong to Squadron, not to one project: Extensions › Databases, in the header, lists them all, with the projects each one is tied to, and holds the connection form.",
+                  "In a project, + ties an existing connection to it or opens that page on a new one, already tied to the project; ⋯ edits it there or removes it from the project.",
+                  "The connections saved in each project move to that page on their own, tied to the same projects.",
+                  "Needs Squadron 0.81.0."
+                ],
+                "fr": [
+                  "Les connexions appartiennent à Squadron et non plus à un projet : Extensions › Bases de données, dans l’en-tête, les liste toutes, avec les projets de chacune, et contient le formulaire de connexion.",
+                  "Dans un projet, + y associe une connexion existante ou ouvre cette page sur une nouvelle, déjà associée au projet ; ⋯ la modifie là-bas ou la retire du projet.",
+                  "Les connexions enregistrées dans chaque projet passent d’elles-mêmes sur cette page, associées aux mêmes projets.",
+                  "Demande Squadron 0.81.0."
+                ]
+              }
+            },
+            {
+              "version": "0.6.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "New look, in Squadron's style: a tree with the PostgreSQL and MySQL/MariaDB logos, a padlock for read-only connections and a PROD badge, a home page with one card per connection, tabs tinted by their connection.",
+                  "Connections can be reordered by dragging them in the tree or on the home page, or with Move up / Move down.",
+                  "The connection form is split into sections (engine, identity, server, network access, encryption and timeouts), with switches instead of checkboxes.",
+                  "Databases, schemas, SSH hosts and keys, and Kubernetes contexts, namespaces, resources and ports are picked from lists read from the server or this computer. Encryption and timeout are no longer typed as parameters.",
+                  "In a table, \"Filter\" adds a condition from a column and one of its values; the WHERE and ORDER BY lines stay as they were. The footer switches between grid, value and record views.",
+                  "Saved connections keep working as before: their parameters become the new fields (encryption, timeout, default schema), MySQL/MariaDB ones without encryption stay unencrypted and the timeout stays 15 s; a parameter without a field is shown in the form and can be removed.",
+                  "The dashboard no longer refreshes on its own until you choose an interval."
+                ],
+                "fr": [
+                  "Nouvelle apparence, dans le style de Squadron : un arbre avec les logos PostgreSQL et MySQL/MariaDB, un cadenas pour les connexions en lecture seule et une pastille PROD, un accueil avec une carte par connexion, des onglets teintés par leur connexion.",
+                  "Les connexions se réordonnent en les glissant dans l’arbre ou sur l’accueil, ou avec Monter / Descendre.",
+                  "Le formulaire de connexion est rangé en sections (moteur, identité, serveur, accès réseau, chiffrement et délais), avec des interrupteurs à la place des cases à cocher.",
+                  "Les bases, les schémas, les hôtes et clés SSH, et les contextes, namespaces, ressources et ports Kubernetes se choisissent dans des listes lues sur le serveur ou sur ce poste. Le chiffrement et le délai ne se tapent plus.",
+                  "Dans une table, « Filtre » ajoute une condition à partir d’une colonne et de l’une de ses valeurs ; les lignes WHERE et ORDER BY restent comme avant. Le pied de la table passe de la grille à la valeur ou à la vue fiche.",
+                  "Les connexions enregistrées marchent comme avant : leurs paramètres deviennent les nouveaux champs (chiffrement, délai, schéma).",
+                  "Celles en MySQL/MariaDB sans chiffrement restent sans chiffrement et le délai reste de 15 s ; un paramètre sans champ s’affiche dans le formulaire et peut être retiré.",
+                  "Le tableau de bord ne s’actualise plus tout seul tant que vous ne choisissez pas d’intervalle."
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "Java is no longer needed: a native engine, built by the registry for Linux, macOS and Windows, talks to the databases. Saved passwords keep working.",
+                  "SQLite, SQL Server and Oracle are no longer supported: a connection of these types says so and can only be deleted.",
+                  "Connection parameters: `sslmode`, `connectTimeout`, `currentSchema` and `ApplicationName` for PostgreSQL, `sslMode`, `useSsl`, `trustServerCertificate` and `connectTimeout` for MySQL/MariaDB; any other one is refused with the list.",
+                  "Needs Squadron 0.80.0."
+                ],
+                "fr": [
+                  "Java n’est plus nécessaire : un moteur natif, compilé par le registre pour Linux, macOS et Windows, parle aux bases. Les mots de passe enregistrés restent valables.",
+                  "SQLite, SQL Server et Oracle ne sont plus pris en charge : une connexion de ces types le signale et ne peut plus qu’être supprimée.",
+                  "Paramètres de connexion : `sslmode`, `connectTimeout`, `currentSchema` et `ApplicationName` pour PostgreSQL, `sslMode`, `useSsl`, `trustServerCertificate` et `connectTimeout` pour MySQL/MariaDB ; tout autre est refusé avec la liste.",
+                  "Demande Squadron 0.80.0."
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-11-24",
+              "notes": {
+                "en": [
+                  "SQL Server and Oracle, with their JDBC drivers downloaded on first use; their reads run in a transaction that is always rolled back.",
+                  "`:name` parameters in queries: their values are asked before the run and remembered per connection.",
+                  "A server dashboard per connection: sessions, running queries, locks, cache, size and per-second rates, refreshed every few seconds.",
+                  "Full dumps with pg_dump or mysqldump, the computer's own or the official Docker image of the server's version; SQLite is copied with VACUUM INTO.",
+                  "Schema comparison, with the script that makes the other schema the same (removals stay commented out).",
+                  "Transfer tables between two databases, even of different engines, creating the missing tables.",
+                  "A data generator: plausible rows from the columns' names and types, foreign keys taken from existing rows.",
+                  "A visual query builder: tables joined by their foreign keys, columns, aggregates, conditions and sorting.",
+                  "Images stored as binary show in the value pane, and a console result taken from one table can be edited in place.",
+                  "Sensitive columns are masked: passwords, tokens, secrets, keys, IBANs and card numbers by their name, and any column from its right-click menu, remembered per connection.",
+                  "Automatic refresh of a table or of a console result, every 5 to 60 seconds, always read-only; it waits while you type, select rows or have changes pending, and never reruns a query on production."
+                ],
+                "fr": [
+                  "SQL Server et Oracle, avec leur pilote JDBC téléchargé à la première utilisation ; leurs lectures tournent dans une transaction toujours annulée.",
+                  "Des paramètres `:nom` dans les requêtes : leurs valeurs sont demandées avant l’exécution et gardées par connexion.",
+                  "Un tableau de bord du serveur par connexion : sessions, requêtes en cours, verrous, cache, taille et débits par seconde, actualisés toutes les quelques secondes.",
+                  "Des dumps complets avec pg_dump ou mysqldump, celui du poste ou l’image Docker officielle de la version du serveur ; SQLite est copié avec VACUUM INTO.",
+                  "La comparaison de schémas, avec le script qui rend l’autre schéma identique (les suppressions restent en commentaire).",
+                  "Le transfert de tables entre deux bases, même de moteurs différents, en créant les tables absentes.",
+                  "Un générateur de données : des lignes vraisemblables selon le nom et le type des colonnes, les clés étrangères prises parmi les lignes existantes.",
+                  "Un éditeur visuel de requêtes : tables jointes par leurs clés étrangères, colonnes, agrégats, conditions et tri.",
+                  "Les images stockées en binaire s’affichent dans le panneau Valeur, et un résultat de console tiré d’une seule table se modifie sur place.",
+                  "Les colonnes sensibles sont masquées : mots de passe, jetons, secrets, clés, IBAN et numéros de carte d’après leur nom, et n’importe quelle colonne depuis son menu clic droit, retenu par connexion.",
+                  "L’actualisation automatique d’une table ou d’un résultat de console, de 5 à 60 secondes, toujours en lecture seule ; elle attend pendant une saisie, une sélection de lignes ou des modifications en attente, et ne relance jamais une requête sur la production."
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-24",
+              "notes": {
+                "en": [
+                  "Connect through Kubernetes: the extension runs `kubectl port-forward` to a service or pod for each query, with your own kubeconfig.",
+                  "A filter bar on tables: WHERE and ORDER BY with column completion, rows per page, first and last page, and Filter on a cell (=, <>, LIKE, IS NULL) added to the current filter.",
+                  "The database checks the console's queries without running them: syntax errors and unknown names are underlined, while typing or with Check.",
+                  "Materialized views can be refreshed from the tree, export works on views, and the DDL of partitioned tables, partitions and materialized views is complete.",
+                  "Settings in Squadron: connection colors, completion, query checking and rows per page.",
+                  "Errors from the engine and the database follow the system language, English or French."
+                ],
+                "fr": [
+                  "Connexion par Kubernetes : l’extension lance `kubectl port-forward` vers un service ou un pod à chaque requête, avec votre propre configuration.",
+                  "Une barre de filtres sur les tables : WHERE et ORDER BY avec complétion des colonnes, lignes par page, première et dernière page, et Filtrer sur une cellule (=, <>, LIKE, IS NULL) ajouté au filtre en cours.",
+                  "La base vérifie les requêtes de la console sans les exécuter : erreurs de syntaxe et noms inconnus soulignés, pendant la frappe ou avec Vérifier.",
+                  "Les vues matérialisées se rafraîchissent depuis l’arbre, l’export marche sur les vues, et le DDL des tables partitionnées, des partitions et des vues matérialisées est complet.",
+                  "Des réglages dans Squadron : couleurs des connexions, complétion, vérification des requêtes et lignes par page.",
+                  "Les erreurs du moteur et de la base suivent la langue du système, anglais ou français."
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-24",
+              "notes": {
+                "en": [
+                  "A real SQL editor: colors, completion of tables and columns, search, Shift+Alt+F to format, several consoles per connection.",
+                  "Run the query under the cursor (Ctrl+Enter) or the whole script (Ctrl+Shift+Enter), in a transaction if you want, with an Output tab and one tab per result.",
+                  "Explain a query, and open ready-made queries: active sessions, locks, table sizes, unused indexes, server settings.",
+                  "Tables: sort by clicking a column, filter with a WHERE, count the rows, follow a foreign key to the row it points to.",
+                  "Edit rows in place: change a cell, set NULL, add, duplicate or delete rows, then submit them in one transaction after seeing the SQL.",
+                  "Copy rows as TSV, CSV, JSON, Markdown or SQL INSERT; export a whole result or table to a file without the 1,000-row limit.",
+                  "Import a CSV into a table, all or nothing.",
+                  "A value pane (JSON laid out) and a record view of one row at a time.",
+                  "Structure with foreign keys both ways, and the DDL of tables, views, functions and procedures.",
+                  "A diagram of each schema, which copies as Mermaid.",
+                  "A color per connection, on its tabs, in the tree and behind its consoles; production takes red when you tick it.",
+                  "A read-only option per connection.",
+                  "Right-click a table to generate SELECT, INSERT, UPDATE, DELETE, ALTER or DROP in the console."
+                ],
+                "fr": [
+                  "Un véritable éditeur SQL : couleurs, complétion des tables et des colonnes, recherche, Maj+Alt+F pour formater, plusieurs consoles par connexion.",
+                  "Exécutez la requête sous le curseur (Ctrl+Entrée) ou tout le script (Ctrl+Maj+Entrée), dans une transaction si vous le souhaitez, avec un onglet Sortie et un onglet par résultat.",
+                  "Le plan d’une requête, et des requêtes toutes prêtes : sessions actives, verrous, tailles des tables, index inutilisés, paramètres du serveur.",
+                  "Tables : triez d’un clic sur une colonne, filtrez par un WHERE, comptez les lignes, suivez une clé étrangère jusqu’à la ligne visée.",
+                  "Modifiez les lignes sur place : une cellule, NULL, ajout, duplication ou suppression, puis validez le tout dans une transaction après avoir vu le SQL.",
+                  "Copiez des lignes en TSV, CSV, JSON, Markdown ou SQL INSERT ; exportez un résultat ou une table entière dans un fichier, sans la limite de 1 000 lignes.",
+                  "Importez un CSV dans une table, tout ou rien.",
+                  "Un volet Valeur (JSON mis en forme) et une vue fiche, une ligne à la fois.",
+                  "La structure avec les clés étrangères dans les deux sens, et le DDL des tables, vues, fonctions et procédures.",
+                  "Un diagramme de chaque schéma, qui se copie en Mermaid.",
+                  "Une couleur par connexion, sur ses onglets, dans l’arbre et derrière ses consoles ; la production prend le rouge quand vous la cochez.",
+                  "Une option Lecture seule par connexion.",
+                  "Clic droit sur une table pour générer SELECT, INSERT, UPDATE, DELETE, ALTER ou DROP dans la console."
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "First version: the databases of each project in a panel next to your agents, PostgreSQL, MySQL, MariaDB and SQLite.",
+                  "Connections through an SSH tunnel, with your own `ssh`, its config, keys and agent.",
+                  "Double-click a table to see its rows, page by page, and its structure: columns, keys, indexes and foreign keys.",
+                  "An SQL console per connection: the query under the cursor with Ctrl+Enter, and its history.",
+                  "A production connection asks before each query, runs reads read-only, and wants its name typed before a write.",
+                  "Passwords stay in a file only you can read, in the `.pgpass` format."
+                ],
+                "fr": [
+                  "Première version : les bases de données de chaque projet dans un panneau à côté de vos agents, PostgreSQL, MySQL, MariaDB et SQLite.",
+                  "Connexions par tunnel SSH, avec votre `ssh`, sa configuration, vos clés et votre agent.",
+                  "Un double-clic sur une table montre son contenu, page par page, et sa structure : colonnes, clés, index et clés étrangères.",
+                  "Une console SQL par connexion : la requête sous le curseur avec Ctrl+Entrée, et son historique.",
+                  "Une connexion de production demande avant chaque requête, lit en lecture seule, et veut son nom tapé avant une écriture.",
+                  "Les mots de passe restent dans un fichier lisible par vous seul, au format `.pgpass`."
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.10.0",
           "commit": "c6c9469eb7f5e46303cdf4c428902371acdbc981",
