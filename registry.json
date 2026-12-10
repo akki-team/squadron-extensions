@@ -37,5 +37,8 @@
   },
   "monday": {
     "repository": "https://github.com/akki-team/squadron-monday"
+  },
+  "chrome": {
+    "repository": "https://github.com/akki-team/squadron-chrome"
   }
 }
