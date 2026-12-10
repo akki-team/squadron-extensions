@@ -374,6 +374,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::set_timer(seconds)` | Sends the event `timer` in `seconds`, 10 at least, replacing the one pending. Since 1.1.0. |
 | `host::data_dir()` | A folder of the extension's own, made on the first call and kept across restarts and updates, for the files `host::exec` works on. Since 1.2.0. |
 | `host::platform() -> String` | The system Squadron runs on, `<os>-<arch>`: `linux-x64`, `linux-arm64`, `macos-x64`, `macos-arm64`, `windows-x64` or `windows-arm64`, to run the [native program](#native-programs) built for it. Since 1.28.0, so declare `"squadron": ">=0.80.0"`. |
+| `host::lang() -> String` | The language of Squadron's interface, `en` or `fr`: the user's choice in Settings, or the system's when they left it to the system. It changes as soon as the user changes it, so read it at each use rather than once on `started`. Since 1.31.0, so declare `"squadron": ">=0.86.0"`. |
 | `host::accounts()` | The extension's accounts: their `id` and their `text` and `host` fields, never the secrets. Since 1.3.0. |
 | `host::fetch_bytes(request)` | Like `host::fetch`, with the body as bytes, for images and files. Since 1.3.0. |
 | `host::download(request, name)` | Like `host::fetch`, writing the body to `name` in the data folder. `name` is a relative path of plain names, with no `..` and no hidden name. Returns `status`, `headers`, `path` and `size`. Since 1.3.0. |
@@ -805,6 +806,19 @@ let answer = host::fetch(&Request {
 
 `{{<account>.<field>}}` in a header value or a form body gives a field of one of the extension's accounts, secret or not, `<account>` being the `id` that `host::accounts` returns. The fields of an account that has a `host` field only go to that host: a request elsewhere fails.
 
+Since API 1.32.0, `permissions.account-hosts` also sends them to other hosts of the same service, for a service that signs in on one host and serves its APIs on others, so the token stays in the keyring instead of the WebAssembly's memory:
+
+```json
+"permissions": {
+  "network": ["oauth2.googleapis.com", "sheets.googleapis.com", "www.googleapis.com"],
+  "account-hosts": { "oauth2.googleapis.com": ["sheets.googleapis.com", "www.googleapis.com"] }
+}
+```
+
+- Only an account whose `host` field holds a key of `account-hosts` is concerned: an account on another host, such as a Jira site the user typed, stays bound to its own.
+- `host::fetch_capture` still captures only from the account's own host, and `host::exec_input` still never gives a program the fields of an account with a `host` field.
+- Declare `"squadron": ">=0.86.0"`. An older Squadron ignores the key: the fields stay bound to their host, and a request to another host fails with "only go to".
+
 `{{json:<name>}}` gives the value of a secret id or an account field escaped for a JSON string, without the surrounding quotes: `"password":"{{json:<account>.password}}"`. It works wherever `{{…}}` does: headers, form bodies and the standard input of `host::exec_input`, not a JSON request body, which goes as it is. Since 1.17.0, so declare `"squadron": ">=0.64.0"`.
 
 `{{base64:<a>:<b>}}` gives the base64 of the values of `a` and `b` joined by `:`, which HTTP Basic auth wants. Each part is a secret id or an account field:
@@ -867,7 +881,7 @@ The Hello example tests its GitHub accounts.
 
 A program that needs a password, such as a database client, gets it on its standard input, never in its arguments, its environment or a file. Since API 1.16.0, so declare `"squadron": ">=0.64.0"`.
 
-1. Keep each connection as an account, the password as a `secret` field. The server is a `text` field, not `host`: the fields of an account with a `host` field only go to HTTPS requests to that host, never to a program.
+1. Keep each connection as an account, the password as a `secret` field. The server is a `text` field, not `host`: the fields of an account with a `host` field only go to HTTPS requests to that host, or to the hosts `permissions.account-hosts` gives it, never to a program.
 
    ```json
    "accounts": {
@@ -930,7 +944,7 @@ A token that a service hands back, such as an OAuth refresh token, goes straight
 "permissions": { "network": ["accounts.google.com", "oauth2.googleapis.com", "www.googleapis.com"] }
 ```
 
-No `host` field here: an account with one captures only from that host, and its fields go only there.
+No `host` field here: an account with one captures only from that host, and its fields go only there, or to the hosts `permissions.account-hosts` gives it (see [Accounts](#accounts)).
 
 1. **The account first.** `host::fetch_capture` needs a saved account: open the form with `host::open_account` (see [Opening the account form](#opening-the-account-form)) and keep the id that `account.form` gives. An account id is not a secret, it can go in the state.
 2. **The sign-in**, with `host::authorize`, once the account is saved. Squadron opens the consent page in the browser, receives the redirect on `127.0.0.1` and keeps `code` in the `captured` field `code`: the WebAssembly never sees it. Since API 1.18.0.
@@ -1027,7 +1041,7 @@ No `host` field here: an account with one captures only from that host, and its 
    ```
 
    `invalid_grant` means the service revoked the refresh token. Since 1.17.0, `host::forget` drops it from the account and the keyring, so the form shows it as not received yet and the extension asks for a new sign-in.
-5. **The calls**: `("Authorization".into(), format!("Bearer {{{{{account}.access-token}}}}"))`. On a 401, call `refresh` and send again.
+5. **The calls**: `("Authorization".into(), format!("Bearer {{{{{account}.access-token}}}}"))`. On a 401, call `refresh` and send again. This account has no `host` field, so its fields go to every host of `permissions.network`. An account with one, such as `oauth2.googleapis.com`, sends them only there: when the API answers on other hosts than the token endpoint, map them in `permissions.account-hosts` (see [Accounts](#accounts)) rather than keeping the token in the WebAssembly.
 
 - `fields` pairs a top-level key of the JSON answer with a field id. Each field must be of kind `captured`, and the account must exist; otherwise the call fails before sending.
 - Only a 2xx answer whose body is a JSON object is captured, each listed key that holds a non-empty string. The answer the WebAssembly gets has `[secret]` there, and wherever else the value appears, headers included.
@@ -1160,11 +1174,12 @@ The registry builds `bin/<bin>-<platform>` on GitHub's runners, at the tagged co
 
 - `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it. Since Squadron 0.70.0, a path starting with `./` and made of plain names, `"./bin/review.sh"` or `{ "program": "./tool", "secrets": true }`, names a program shipped in the extension folder; Squadron resolves it there, symlinks included, and refuses it outside. It runs without a shell, so the file must be executable, with its shebang for a script. An older Squadron puts such an extension in error: declare `">=0.70.0"`.
 - `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
+- `account-hosts`: a host of `network` mapped to a non-empty list of other hosts of `network`, such as `{ "oauth2.googleapis.com": ["sheets.googleapis.com"] }`: the fields of an account whose `host` field holds that host also go to those hosts. A key or a host of a list missing from `network` puts the extension in error. See [Accounts](#accounts). Since 1.32.0, so declare `"squadron": ">=0.86.0"`; an older Squadron ignores the key.
 - `agents`: `read` for `host::agents`, since 1.24.0 `host::project_tabs` and, since 1.26.0, `host::set_project_item_hidden` and `host::item_hidden_projects`, since 1.30.0 `host::set_item_projects` and `host::item_projects`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
 - `projects`: `read` for `host::projects`, `host::groups`, since 1.29.0 `host::project_dirs` (with `agents: ["read"]` or `exec`), and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
 - `usage`: `read` for `host::usage` and the `usage` event. Since 1.7.0. `stats` for `host::usage_stats`; the user approves it as "Sees your Claude Code statistics: tokens per hour, project folders, session titles, the large outputs and the plugins you installed". Since 1.21.0, so declare `"squadron": ">=0.72.0"`.
 
-When an extension arrives or changes, Squadron shows the user what it asks for: the programs of `exec`, and for those with `"secrets": true` that they receive secrets on their standard input, the hosts of `network`, the access to agents, every `terminal.run` command, every tool `command` and the skills of `contributes.skills`. Until the user allows them, its buttons ask first, its tools stay hidden from agents, `host::exec` and `host::fetch` fail. Any new or changed command or host asks again.
+When an extension arrives or changes, Squadron shows the user what it asks for: the programs of `exec`, and for those with `"secrets": true` that they receive secrets on their standard input, the hosts of `network`, each pair of `account-hosts` ("Fields of an account on oauth2.googleapis.com also go to sheets.googleapis.com"), the access to agents, every `terminal.run` command, every tool `command` and the skills of `contributes.skills`. Until the user allows them, its buttons ask first, its tools stay hidden from agents, `host::exec` and `host::fetch` fail. Any new or changed command, host or `account-hosts` pair asks again.
 
 Allowed commands run with the user's rights. Ask only for what you need, and say why in your description.
 
