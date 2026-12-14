@@ -131,7 +131,7 @@ Claude Code asks the user before each call, as for any tool.
 | `title` | A text. |
 | `page` | The path of an `.html` file inside the extension folder. |
 | `window` | Optional, Squadron 0.52 and later. `"floating"`, `"maximized"` or `"fullscreen"` opens the panel in its own window instead of beside the conversation. A floating window is resizable and comes back with its last size and position. |
-| `tickets` | Optional, `true` on one panel of an extension with `wasm`: a click on one of the extension's ticket chips opens that panel in a dialog and sends `ticket.preview`. A second panel with it, another value or no `wasm` makes the manifest invalid. See [Previewing a ticket chip in a dialog](#previewing-a-ticket-chip-in-a-dialog). Since Squadron 0.91.0. |
+| `tickets` | Optional, `true` on one panel of an extension with `wasm`: a click on one of the extension's ticket chips opens that panel in a dialog and sends `ticket.preview`. A second panel with it, another value or no `wasm` puts the extension in error. See [Previewing a ticket chip in a dialog](#previewing-a-ticket-chip-in-a-dialog). Since Squadron 0.91.0. |
 
 See [Panels](#panels).
 
@@ -570,7 +570,7 @@ Squadron keeps one link per destination and artifact, with the time of the share
 
 ## Panels
 
-A panel is an HTML page of the extension, shown beside the conversation like the terminal or the diff. The user chooses where it goes (beside, below, full screen) and Squadron remembers it.
+A panel is an HTML page of the extension, shown beside the conversation like the terminal or the diff, or with `"tickets": true` in the [preview dialog](#previewing-a-ticket-chip-in-a-dialog) of its ticket chips. The user chooses where it goes (beside, below, full screen) and Squadron remembers it.
 
 With `"window"`, the panel opens in its own window: floating, maximized or full screen. `panel.open` opens it, or brings it to the front, from any agent. Without a click, the WebAssembly opens it with `host::panel_open`. The page, its bridge and its theme stay the same. The window does not reload when the user shows another agent, `panel.message` carries the agent shown in the main window, `panel.closed` comes when the user closes the window, and a minimized window sets `document.hidden`.
 
@@ -654,7 +654,7 @@ A click on one of the extension's ticket chips can open one of its panels in a d
 "panels": [{ "id": "thread", "title": { "en": "Thread" }, "page": "panel/thread.html", "tickets": true }]
 ```
 
-- `"tickets": true` goes on one `contributes.panels` item of an extension with `wasm`. A second panel with it, another value or no `wasm` makes the manifest invalid.
+- `"tickets": true` goes on one `contributes.panels` item of an extension with `wasm`. A second panel with it, another value or no `wasm` puts the extension in error.
 - The chips are the same as in [Opening a page from a ticket chip](#opening-a-page-from-a-ticket-chip), and the dialog comes before the page: a click opens a 640px dialog. Squadron draws its header (the extension's logo, the chip's key and title, ×) and its footer ("Shown by the … extension" and, only when the extension also has a `header.pages` item with `"tickets": true`, an "Open in …" button that opens that page and sends `ticket.clicked`). The panel's page sits between them, 560px high at most.
 - Once the page is loaded, the WebAssembly gets `ticket.preview` with `{ "panel", "key", "url" }`, with no agent. It reads what to show from `url` and sends it with `host::panel_post`; the page shows a skeleton until then. No need to wait for a `ready` from the page, unlike `ticket.clicked`.
 - Escape, × or a click outside the dialog closes it, and the WebAssembly gets `panel.closed`. One dialog at a time: a click on another chip replaces it.
