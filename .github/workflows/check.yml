@@ -34,7 +34,7 @@ jobs:
         run: for d in examples/effect-*; do ID=$(basename $d) VERSION=$(jq -r .version $d/extension.json) SOURCE=. SUBDIR=$d node scripts/pack.mjs; done
       - name: Pack rules
         run: |
-          mkdir -p "$RUNNER_TEMP/x" && cd "$RUNNER_TEMP/x" && git init -q
+          mkdir -p "$RUNNER_TEMP/x" && cd "$RUNNER_TEMP/x" && git init -q && echo out > .git/info/exclude
           printf '## 1.0.0 · 2026-01-01\n\n- First.\n' > CHANGELOG.md
           pack() {
             echo "{\"id\":\"x\",\"version\":\"1.0.0\",\"api\":1,\"name\":{\"en\":\"X\"},$1\"permissions\":{\"exec\":$2}}" > extension.json
