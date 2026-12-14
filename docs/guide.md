@@ -655,9 +655,9 @@ A click on one of the extension's ticket chips can open one of its panels in a d
 ```
 
 - `"tickets": true` goes on one `contributes.panels` item of an extension with `wasm`. A second panel with it, another value or no `wasm` puts the extension in error.
-- The chips are the same as in [Opening a page from a ticket chip](#opening-a-page-from-a-ticket-chip), and the dialog comes before the page: a click opens a 640px dialog. Squadron draws its header (the extension's logo, the chip's key and title, ×) and its footer ("Shown by the … extension" and, only when the extension also has a `header.pages` item with `"tickets": true`, an "Open in …" button that opens that page and sends `ticket.clicked`). The panel's page sits between them, 560px high at most.
+- The chips are the same as in [Opening a page from a ticket chip](#opening-a-page-from-a-ticket-chip), and the dialog comes before the page: a click opens a 640px dialog. Squadron draws its header (the extension's logo, the chip's key and title, ×) and its footer ("Shown by the … extension" and, only when the extension also has a `header.pages` item with `"tickets": true`, an "Open in …" button that opens that page and sends `ticket.clicked`). The panel's page sits between them, 560px high (less in a small window), and scrolls inside.
 - Once the page is loaded, the WebAssembly gets `ticket.preview` with `{ "panel", "key", "url" }`, with no agent. It reads what to show from `url` and sends it with `host::panel_post`; the page shows a skeleton until then. No need to wait for a `ready` from the page, unlike `ticket.clicked`.
-- Escape, × or a click outside the dialog closes it, and the WebAssembly gets `panel.closed`. One dialog at a time: a click on another chip replaces it.
+- Escape, × or a click outside the dialog closes it, Escape also from inside the page unless the page calls `preventDefault` on that `keydown`, and the WebAssembly gets `panel.closed`. One dialog at a time: a click on another chip replaces it.
 - The page is a panel like the others (`squadron.send`, `host::panel_post`, theme, language): give the preview its own panel rather than the one of the side panel, since both would get the same `host::panel_post`.
 - `key` and `url` are untrusted text, as for `ticket.clicked`: check them before use.
 
