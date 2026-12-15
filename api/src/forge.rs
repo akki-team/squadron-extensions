@@ -84,6 +84,21 @@ pub struct UpdateArgs {
 
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PeopleArgs {
+    pub number: u64,
+    pub query: String,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReviewersArgs {
+    pub number: u64,
+    pub add: Vec<String>,
+    pub remove: Vec<String>,
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Pull {
     pub number: u64,
     pub title: String,
@@ -118,6 +133,7 @@ pub struct Pull {
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Reviewer {
+    pub id: String,
     pub name: String,
     pub avatar: String,
     pub verdict: String,
@@ -177,6 +193,8 @@ pub struct Posted {
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Person {
+    pub id: String,
+    pub login: String,
     pub name: String,
     pub avatar: String,
 }
@@ -292,6 +310,28 @@ mod tests {
         );
         let bare: Input<CreateArgs> = input(r#"{"args":{"branch":"feat/x"}}"#).unwrap();
         assert!(bare.args.title.is_empty() && !bare.args.draft);
+    }
+
+    #[test]
+    fn reads_reviewers_and_people_with_or_without_ids() {
+        let old: Reviewer =
+            serde_json::from_str(r#"{"name":"Ada","avatar":"a.png","verdict":"waiting"}"#).unwrap();
+        assert_eq!((old.id.as_str(), old.verdict.as_str()), ("", "waiting"));
+        let old: Person = serde_json::from_str(r#"{"name":"Ada","avatar":"a.png"}"#).unwrap();
+        assert!(old.id.is_empty() && old.login.is_empty() && old.name == "Ada");
+        let new: Person =
+            serde_json::from_str(r#"{"id":"42","login":"ada","name":"Ada","avatar":""}"#).unwrap();
+        assert_eq!((new.id.as_str(), new.login.as_str()), ("42", "ada"));
+        let people: Input<PeopleArgs> = input(r#"{"args":{"number":7}}"#).unwrap();
+        assert_eq!((people.args.number, people.args.query.as_str()), (7, ""));
+        let asked: Input<ReviewersArgs> =
+            input(r#"{"args":{"number":7,"add":["ada"],"remove":["bob"]}}"#).unwrap();
+        assert_eq!(
+            (asked.args.add, asked.args.remove),
+            (vec!["ada".to_string()], vec!["bob".to_string()])
+        );
+        let bare: Input<ReviewersArgs> = input(r#"{"args":{"number":7}}"#).unwrap();
+        assert!(bare.args.add.is_empty() && bare.args.remove.is_empty());
     }
 
     #[test]
