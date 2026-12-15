@@ -381,6 +381,7 @@ The events of `agents: ["activity"]`, `projects: ["read"]` and `usage: ["read"]`
 | `host::lang() -> String` | The language of Squadron's interface, `en` or `fr`: the user's choice in Settings, or the system's when they left it to the system. It changes as soon as the user changes it, so read it at each use rather than once on `started`. Since 1.31.0, so declare `"squadron": ">=0.86.0"`. |
 | `host::accounts()` | The extension's accounts: their `id` and their `text` and `host` fields, never the secrets. Since 1.3.0. |
 | `host::fetch_bytes(request)` | Like `host::fetch`, with the body as bytes, for images and files. Since 1.3.0. |
+| `host::upload(request, body)` | Like `host::fetch`, sending `body: &[u8]` as it is, for an image, a PDF or a `multipart/form-data` form: `request.body` must be `None`, or the call fails; `{{…}}` is replaced in the headers, never in `body`. See [Files and images](#files-and-images). Since 1.36.0, so declare `"squadron": ">=0.94.0"`: an older Squadron does not load an extension that calls it. |
 | `host::download(request, name)` | Like `host::fetch`, writing the body to `name` in the data folder. `name` is a relative path of plain names, with no `..` and no hidden name. Returns `status`, `headers`, `path` and `size`. Since 1.3.0. |
 | `host::save_file(name, bytes) -> Result<String, String>` | Writes `bytes` to `name` in the data folder and returns its path, to pass to `host::open_file`. For bytes the WebAssembly decoded itself, such as a Gmail attachment the API returns in base64url inside JSON. `name` follows the rules of `host::download`, 200 MB at most, and an existing file is replaced. See [Files and images](#files-and-images). Since 1.23.0, so declare `"squadron": ">=0.74.0"`. |
 | `host::save_as(name, bytes) -> Result<String, String>` | Opens the system Save dialog in the user's Downloads folder, the last name of `name` suggested, and returns an id at once while the dialog stays open. `name` follows the rules of `host::save_file`, 200 MB at most. Once the user chose, Squadron writes `bytes` there, replacing the file the dialog confirmed, and sends the event `file.saved`. The WebAssembly never picks the path. Works only within 2 s of a `squadron.send` from one of the extension's panels or pages, while it is on screen and has the pointer over it, as `host::show_agent`, and refused while another Save dialog is open. Since 1.25.0, so declare `"squadron": ">=0.75.0"`. |
@@ -1128,6 +1129,32 @@ Once the account is saved, `sign_in` opens the consent page with `host::authoriz
 
 `host::fetch_bytes` keeps the body as bytes: send an image to a panel as a `data:` URL, which the panel's policy allows. `host::download` writes a larger file, 200 MB at most, to the data folder, and `host::open_file` opens it for the user.
 
+`host::upload(request, body)` sends bytes: an image, a PDF, or a `multipart/form-data` form the extension builds itself, giving the boundary in `Content-Type`. `{{…}}` is replaced in the headers, never in `body`, and `request.body` must be `None`, or the call fails. 200 MB sent at most, in 120 s. Since API 1.36.0, Squadron 0.94.0, so declare `"squadron": ">=0.94.0"`; an older Squadron does not load an extension that calls it. A file attached to a Jira issue:
+
+```rust
+let boundary = "squadron-7d9f1c2e";
+let mut body = format!(
+    "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\nContent-Type: image/png\r\n\r\n"
+)
+.into_bytes();
+body.extend_from_slice(&png);
+body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+
+let answer = host::upload(
+    &Request {
+        method: "POST".into(),
+        url: format!("https://{site}/rest/api/3/issue/{key}/attachments"),
+        headers: vec![
+            ("Authorization".into(), format!("Basic {{{{base64:{0}.email:{0}.token}}}}", account.id)),
+            ("Content-Type".into(), format!("multipart/form-data; boundary={boundary}")),
+            ("X-Atlassian-Token".into(), "no-check".into()),
+        ],
+        body: None,
+    },
+    &body,
+)?;
+```
+
 `host::save_file(name, bytes)` writes bytes the WebAssembly already has, such as an attachment it decoded from base64url, to `name` in the data folder and returns the path for `host::open_file`. `name` is a relative path of plain names, none starting with `.`, as for `host::download`; 200 MB at most; an existing file is replaced. Since API 1.23.0, Squadron 0.74.0, so declare `"squadron": ">=0.74.0"`.
 
 `host::save_as(name, bytes)` lets the user pick where the file goes: it opens the Save dialog in Downloads and the event `file.saved` gives the path they chose, or `cancelled`. Call it while handling the `panel.message` of a click: the dialog only opens within 2 s of a message from one of the extension's panels or pages. `host::reveal_file(path)` shows a file of the data folder in the file manager. Since API 1.25.0, Squadron 0.75.0, so declare `"squadron": ">=0.75.0"`.
@@ -1208,7 +1235,7 @@ The registry builds `bin/<bin>-<platform>` on GitHub's runners, at the tagged co
 ```
 
 - `exec`: program names that `host::exec` and `host::exec_input` may run, with any arguments. `claude` runs the Claude Code set up in Squadron, not the one on the `PATH`. Since 1.16.0, an entry can be `{ "program": "java", "secrets": true }`: the program may also receive secrets on its standard input through `host::exec_input`. Plain names and objects mix in the list; a Squadron older than 0.64.0 refuses the object form, so an extension that uses it must declare a `squadron` range starting at 0.64.0 or later (`">=0.64.0"`), or the registry refuses to publish it. Since Squadron 0.70.0, a path starting with `./` and made of plain names, `"./bin/review.sh"` or `{ "program": "./tool", "secrets": true }`, names a program shipped in the extension folder; Squadron resolves it there, symlinks included, and refuses it outside. It runs without a shell, so the file must be executable, with its shebang for a script. An older Squadron puts such an extension in error: declare `">=0.70.0"`.
-- `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes` and `host::download` may reach. The `host` field of an account needs no entry: the user typed it.
+- `network`: exact host names that `host::fetch`, `host::fetch_many`, `host::fetch_bytes`, `host::download` and `host::upload` may reach. The `host` field of an account needs no entry: the user typed it.
 - `account-hosts`: a host of `network` mapped to a non-empty list of other hosts of `network`, such as `{ "oauth2.googleapis.com": ["sheets.googleapis.com"] }`: the fields of an account whose `host` field holds that host also go to those hosts. A key or a host of a list missing from `network` puts the extension in error. See [Accounts](#accounts). Since 1.32.0, so declare `"squadron": ">=0.86.0"`; an older Squadron ignores the key.
 - `agents`: `read` for `host::agents`, since 1.24.0 `host::project_tabs` and, since 1.26.0, `host::set_project_item_hidden` and `host::item_hidden_projects`, since 1.30.0 `host::set_item_projects` and `host::item_projects`, `archive` for `host::archive_agent`. Since 1.1.0. `activity` for `host::all_agents`, `host::unread_agents` and the `agent.status`, `agent.started`, `agent.archived` and `agent.message` events; `show` for `host::show_agent`. Since 1.7.0. `read` also gives the `Agent` of events, actions and tools its folder as `dir` and `project`, as `exec` does.
 - `projects`: `read` for `host::projects`, `host::groups`, since 1.29.0 `host::project_dirs` (with `agents: ["read"]` or `exec`), and the `project.added`, `project.changed`, `project.archived` and `groups.changed` events. Since 1.7.0.
@@ -1229,6 +1256,7 @@ Allowed commands run with the user's rights. Ask only for what you need, and say
 | `host::fetch`, `host::fetch_bytes` | 30 s, 8 MB of response. |
 | `host::fetch_many` | 8 requests at a time, each 30 s and 8 MB. |
 | `host::download` | 120 s, 200 MB. |
+| `host::upload` | 120 s, 200 MB sent, 8 MB of response. |
 | Answer to a click, a tool or a forge call | 150 s. |
 | Forge calls at once | 4, each on its own instance with its own 64 MB. |
 | Manifest | 256 KB. |
