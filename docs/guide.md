@@ -608,6 +608,7 @@ The clipboard is never readable at will: Squadron answers only within 2 s of a C
 ```js
 addEventListener('paste', async (event) => {
   const data = event.clipboardData
+  if (typeof squadron.clipboard !== 'function') return
   if ([...data.items].some((i) => i.kind === 'file') || data.getData('text/plain')) return
   event.preventDefault()
   const image = await squadron.clipboard()
@@ -615,7 +616,7 @@ addEventListener('paste', async (event) => {
 })
 ```
 
-Since Squadron 0.94.0, with no API change: declare `"squadron": ">=0.94.0"`, since in an older Squadron the promise never settles.
+Since Squadron 0.94.0, with no API change: declare `"squadron": ">=0.94.0"`. An older Squadron has no `squadron.clipboard`: check `typeof squadron.clipboard === 'function'` before `event.preventDefault()`, so the default paste still works there.
 
 ### Opening a page from a panel
 
