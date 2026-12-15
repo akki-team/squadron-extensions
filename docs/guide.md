@@ -216,7 +216,7 @@ Makes the extension the provider of pull requests and pipelines for the projects
 "forge": {
   "remotes": ["^github\\.com/(?<owner>[A-Za-z0-9_.-]+)/(?<name>[A-Za-z0-9_.-]+)$"],
   "links": ["https?://(?:www\\.)?github\\.com/(?<owner>[A-Za-z0-9_.-]+)/(?<name>[A-Za-z0-9_.-]+)/pull/(?<number>[0-9]+)"],
-  "calls": ["pull", "numbered", "lists", "remarks", "me", "reply", "resolve", "post", "merge", "update", "create", "runs"],
+  "calls": ["pull", "numbered", "lists", "remarks", "me", "reply", "resolve", "post", "merge", "update", "create", "runs", "people", "reviewers"],
   "verdicts": ["approve", "request_changes", "comment"]
 }
 ```
@@ -765,7 +765,7 @@ impl Extension for GitHub {
         match call.as_str() {
             "me" => {
                 let _: Input<NoArgs> = forge::input(&input)?;
-                forge::answer(&Person { name: "ada".into(), avatar: String::new() })
+                forge::answer(&Person { name: "ada".into(), ..Default::default() })
             }
             "remarks" => {
                 let asked: Input<NumberArgs> = forge::input(&input)?;
@@ -794,6 +794,8 @@ impl Extension for GitHub {
 | `update` | `UpdateArgs` | `null` |
 | `create` | `CreateArgs` | The `Pull` created. `branch` is already pushed; `base`, `title`, `description` (Markdown) and `draft` describe the pull request to open. `draft` is best effort: the returned `Pull.draft` says what the forge created. Since 1.14.0. |
 | `runs` | `NoArgs` | `Vec<Run>`, newest first, 20 at most |
+| `people` | `PeopleArgs` | `Vec<Person>`: who can be asked to review pull request `number`, 50 at most. Since 1.37.0, see [Reviewers of a pull request](#reviewers-of-a-pull-request-api-137). |
+| `reviewers` | `ReviewersArgs` | `{}`, once the reviewers are asked or dropped. Since 1.37.0, see [Reviewers of a pull request](#reviewers-of-a-pull-request-api-137). |
 
 The types are in `squadron_extension_api::forge`, every field with a default, so an answer built with an older crate still reads. Texts take these values:
 
@@ -821,6 +823,15 @@ Calls run on up to 4 instances of the extension at once, so that the pull reques
 - These instances get no events, not even `started`, and their `host::set_timer` does nothing. Events, actions, tools and `check_account` stay on the main instance.
 - They share `host::state_get` and `host::state_set`, never memory: a cache kept in a `static` lives in one instance only. Reading then writing one key is not atomic across instances, so keep a key per thing rather than a counter that several calls bump.
 - A call identical to one in flight gets its answer instead of running again.
+
+### Reviewers of a pull request (API 1.37)
+
+An extension that answers these calls needs Squadron 0.95 and declares `"squadron": ">=0.95.0"`. An older Squadron never sends them and ignores the new fields.
+
+- **`Reviewer.id`** and **`Person.id`**: the identifier the forge takes to ask or drop a reviewer (GitHub login, GitLab user id, Bitbucket uuid, Azure DevOps id). **`Person.login`**: the handle shown under the name, left empty when it is the name.
+- **`people`** (`PeopleArgs { number, query }`) answers a `Vec<Person>`: who can be asked to review pull request `number`, filtered by `query` (empty: the forge's suggestions or the first members), 50 at most, without its author.
+- **`reviewers`** (`ReviewersArgs { number, add, remove }`) asks the people of `add` and drops the pending requests of `remove`, by their `id`, then answers `{}`. Squadron fetches the pull request again afterwards: `Reviewer.verdict` is `waiting` for a pending request.
+- Squadron shows the reviewers of the user's own pull requests as a button that manages them only when `calls` has both `people` and `reviewers`, and only drops a reviewer whose verdict is `waiting`.
 
 ## Secrets and network
 
