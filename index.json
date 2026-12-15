@@ -439,11 +439,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFmOGJmZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMCA4Ljg3N0wyLjI0NyA1LjkxbDguNDA1LTMuNDE2Vi4wMjJsNy4zNyA1LjM5M0wyLjk2NiA4LjMzOHY4LjIyNUwwIDE1LjcwN3ptMjQtNC40NXYxNC42NTFsLTUuNzUzIDQuOS05LjMwMy0zLjA1N3YzLjA1NmwtNS45NzgtNy40MTYgMTUuMDU3IDEuNzk4VjUuNDE1eiIvPjwvc3ZnPgo=",
       "category": "forge",
       "repository": "https://github.com/akki-team/squadron-azure",
-      "version": "0.3.0",
-      "commit": "e4ab816d77440f3b8f3ed8eab3e8417c3bae96a8",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/azure-0.3.0/azure-0.3.0.tar.gz",
-      "sha256": "feb83db0f2e2b2f063c1e75f983cde3bfc0ebcb5ceb306bf6d222ec149cc8b25",
-      "squadron": ">=0.56.0",
+      "version": "0.4.0",
+      "commit": "f2ef9b7fd10a19d2d4796eca1c35cc64aec3d0c1",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/azure-0.4.0/azure-0.4.0.tar.gz",
+      "sha256": "3a4767a97b796c40023adac6f5ef4863a09ab11387cbf8f138d98f3c5b5b4085",
+      "squadron": ">=0.91.0",
       "permissions": {
         "network": [
           "dev.azure.com"
@@ -457,6 +457,18 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "An agent waiting for a pull request with auto-complete set shows as a background task until Azure DevOps completes it, instead of waiting for you; needs Squadron 0.91"
+            ],
+            "fr": [
+              "Un agent qui attend une pull request en saisie semi-automatique (auto-complete) apparaît comme une tâche de fond jusqu’à ce qu’Azure DevOps la termine, au lieu de vous attendre ; demande Squadron 0.91"
+            ]
+          }
+        },
         {
           "version": "0.3.0",
           "date": "2026-11-20",
@@ -511,6 +523,91 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "f2ef9b7fd10a19d2d4796eca1c35cc64aec3d0c1",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/azure-0.4.0/azure-0.4.0.tar.gz",
+          "sha256": "3a4767a97b796c40023adac6f5ef4863a09ab11387cbf8f138d98f3c5b5b4085",
+          "squadron": ">=0.91.0",
+          "permissions": {
+            "network": [
+              "dev.azure.com"
+            ]
+          },
+          "forge": {
+            "remotes": [
+              "^dev\\.azure\\.com/(?<org>[A-Za-z0-9_.-]+)/(?<project>[^/?#]+)/_git/(?<name>[^/?#]+)$",
+              "^(?:ssh\\.dev\\.azure\\.com|vs-ssh\\.visualstudio\\.com)/v3/(?<org>[A-Za-z0-9_.-]+)/(?<project>[^/?#]+)/(?<name>[^/?#]+)$",
+              "^(?<org>[A-Za-z0-9_.-]+)\\.visualstudio\\.com/(?:[^?#]*/)?(?<project>[^/?#]+)/_git/(?<name>[^/?#]+)$"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "An agent waiting for a pull request with auto-complete set shows as a background task until Azure DevOps completes it, instead of waiting for you; needs Squadron 0.91"
+                ],
+                "fr": [
+                  "Un agent qui attend une pull request en saisie semi-automatique (auto-complete) apparaît comme une tâche de fond jusqu’à ce qu’Azure DevOps la termine, au lieu de vous attendre ; demande Squadron 0.91"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Open a pull request from an agent's pushed branch, as a draft if you like, with Squadron's Open a pull request button",
+                  "A description longer than the 4000 characters Azure DevOps takes is cut at 4000",
+                  "A branch that already has an active pull request into the same base gets a clear message"
+                ],
+                "fr": [
+                  "Ouvrez une pull request depuis la branche poussée d’un agent, en brouillon si vous le souhaitez, avec le bouton Ouvrir une pull request de Squadron",
+                  "Une description plus longue que les 4 000 caractères acceptés par Azure DevOps est coupée à 4 000",
+                  "Une branche qui a déjà une pull request active vers la même base reçoit un message clair"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merging a pull request offers the merge types its target branch allows: merge, squash, or rebase and fast-forward",
+                  "Merging can delete the source branch, as the pull request's completion options say, unless branch policies protect it"
+                ],
+                "fr": [
+                  "La fusion d’une pull request propose les types de fusion qu’autorise sa branche cible : merge, squash, ou rebase et fast-forward",
+                  "La fusion peut supprimer la branche source, comme le prévoient les options de complétion de la pull request, sauf si des stratégies de branche la protègent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Pull requests of your Azure DevOps projects in Squadron: the pull request of each agent's branch, the ones to review, yours and the others, with their checks and reviewers",
+                  "Reviews with line comments, a summary and a vote, replies to remarks, resolved threads shown and resolved from Squadron, merges, and title and description changes",
+                  "Pipeline builds of each project, with a notification when one ends",
+                  "Builds run on a pull request show its number and title and are filed under PR checks",
+                  "Chips for Azure DevOps pull request links in conversations",
+                  "Azure DevOps accounts with an organization and a personal access token checked before it is saved, one per organization"
+                ],
+                "fr": [
+                  "Les pull requests de vos projets Azure DevOps dans Squadron : celle de la branche de chaque agent, celles à relire, les vôtres et les autres, avec leurs checks et leurs relecteurs",
+                  "Des revues avec commentaires de ligne, résumé et vote, des réponses aux remarques, des fils résolus affichés et résolus depuis Squadron, des fusions, et le changement du titre et de la description",
+                  "Les builds de pipelines de chaque projet, avec une notification à la fin de chacun",
+                  "Les builds lancés sur une pull request affichent son numéro et son titre et sont rangés dans les checks de PR",
+                  "Des puces pour les liens de pull requests Azure DevOps dans les conversations",
+                  "Des comptes Azure DevOps avec une organisation et un jeton d’accès personnel vérifié avant d’être enregistré, un par organisation"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "commit": "e4ab816d77440f3b8f3ed8eab3e8417c3bae96a8",
@@ -699,11 +796,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI2ODRmZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNzggNS43NCkgc2NhbGUoLjA0KSIgZmlsbD0iI2ZmZiIgZD0iTTIyLjIgMzJBMTYgMTYgMCAwIDAgNiA0Ny44YTI2LjM1IDI2LjM1IDAgMCAwIC4yIDIuOGw2Ny45IDQxMi4xYTIxLjc3IDIxLjc3IDAgMCAwIDIxLjMgMTguMmgzMjUuN2ExNiAxNiAwIDAgMCAxNi0xMy40TDUwNSA1MC43YTE2IDE2IDAgMCAwLTEzLjItMTguMyAyNC41OCAyNC41OCAwIDAgMC0yLjgtLjJMMjIuMiAzMnptMjg1LjkgMjk3LjhoLTEwNGwtMjguMS0xNDdoMTU3LjNsLTI1LjIgMTQ3eiIvPjwvc3ZnPgo=",
       "category": "forge",
       "repository": "https://github.com/akki-team/squadron-bitbucket",
-      "version": "0.3.2",
-      "commit": "15ff13a6bfbf3bb6f463a3e0c95878f56525eb87",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.3.2/bitbucket-0.3.2.tar.gz",
-      "sha256": "5e2dfca9833dc7df343653a9e1664066eadafa430964444076ac66eb89821af7",
-      "squadron": ">=0.56.0",
+      "version": "0.4.0",
+      "commit": "8f25fdc29f2afcf416746e5b54f79ab1f8e054da",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.4.0/bitbucket-0.4.0.tar.gz",
+      "sha256": "13d5beee42ada25fae6720a68b768e25e5151a260d59b0ebbcffdf64ee81ad7b",
+      "squadron": ">=0.91.0",
       "permissions": {
         "network": [
           "api.bitbucket.org"
@@ -715,6 +812,18 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "A pull request waiting in a Bitbucket merge queue shows as merging itself: the agent waiting on it runs in the background instead of waiting for you"
+            ],
+            "fr": [
+              "Une pull request en attente dans une file de fusion Bitbucket apparaît comme se fusionnant d’elle-même : l’agent qui l’attend passe en tâche de fond au lieu de vous attendre"
+            ]
+          }
+        },
         {
           "version": "0.3.2",
           "date": "2026-12-01",
@@ -803,6 +912,123 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "8f25fdc29f2afcf416746e5b54f79ab1f8e054da",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/bitbucket-0.4.0/bitbucket-0.4.0.tar.gz",
+          "sha256": "13d5beee42ada25fae6720a68b768e25e5151a260d59b0ebbcffdf64ee81ad7b",
+          "squadron": ">=0.91.0",
+          "permissions": {
+            "network": [
+              "api.bitbucket.org"
+            ]
+          },
+          "forge": {
+            "remotes": [
+              "^(?:ssh\\.)?bitbucket\\.org/(?<owner>[A-Za-z0-9_.-]+)/(?<name>[A-Za-z0-9_.-]+)$"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "A pull request waiting in a Bitbucket merge queue shows as merging itself: the agent waiting on it runs in the background instead of waiting for you"
+                ],
+                "fr": [
+                  "Une pull request en attente dans une file de fusion Bitbucket apparaît comme se fusionnant d’elle-même : l’agent qui l’attend passe en tâche de fond au lieu de vous attendre"
+                ]
+              }
+            },
+            {
+              "version": "0.3.2",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "Pull request lists send far fewer requests to Bitbucket, so several projects stay under its hourly limit",
+                  "Commit dates and passing checks already read are not asked again until the pull request gets a new commit",
+                  "Following a pull request an agent waits on no longer reads its line counts"
+                ],
+                "fr": [
+                  "Les listes de pull requests envoient bien moins de requêtes à Bitbucket, et plusieurs projets restent sous sa limite horaire",
+                  "Les dates de commit et les checks réussis déjà lus ne sont plus redemandés tant que la pull request ne reçoit pas de nouveau commit",
+                  "Suivre une pull request qu’un agent attend ne lit plus son nombre de lignes modifiées"
+                ]
+              }
+            },
+            {
+              "version": "0.3.1",
+              "date": "2026-11-30",
+              "notes": {
+                "en": [
+                  "Merge stays available on any open pull request that is not a draft: Bitbucket alone decides whether approvals, builds or branch rules block it",
+                  "When Bitbucket refuses a merge, its own reason shows, including the merge checks that failed"
+                ],
+                "fr": [
+                  "Fusionner reste possible sur toute pull request ouverte qui n’est pas un brouillon : Bitbucket seul décide si les approbations, les builds ou les règles de branche la bloquent",
+                  "Quand Bitbucket refuse une fusion, sa propre raison s’affiche, y compris les merge checks en échec"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Open a pull request on Bitbucket from an agent's pushed branch, with its title, description and draft state",
+                  "The new pull request gets the repository's default reviewers, as when you open it on Bitbucket",
+                  "A clear message when the branch has no changes to merge or already has an open pull request"
+                ],
+                "fr": [
+                  "Ouvrez une pull request sur Bitbucket depuis la branche poussée d’un agent, avec son titre, sa description et son état brouillon",
+                  "La nouvelle pull request reçoit les relecteurs par défaut du dépôt, comme quand vous l’ouvrez sur Bitbucket",
+                  "Un message clair quand la branche n’a aucun changement à fusionner ou a déjà une pull request ouverte"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merges use the method set in Squadron's Settings › Pull requests when the destination branch allows it: merge commit, squash, or rebase",
+                  "The merge confirmation starts from the pull request's \"Close source branch\" box, and Bitbucket deletes the source branch, or keeps it, as you choose",
+                  "Merging no longer unticks \"Close source branch\" on a pull request where it was ticked after it was created",
+                  "Requires Squadron 0.56.0 or later"
+                ],
+                "fr": [
+                  "Les fusions utilisent la méthode choisie dans Réglages › Pull requests de Squadron quand la branche de destination l’autorise : commit de fusion, squash ou rebase",
+                  "La confirmation de fusion part de la case « Fermer la branche source » de la pull request, et Bitbucket supprime la branche source, ou la garde, selon votre choix",
+                  "Fusionner ne décoche plus « Fermer la branche source » sur une pull request où elle a été cochée après sa création",
+                  "Nécessite Squadron 0.56.0 ou plus récent"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "Pull requests of your Bitbucket Cloud projects in Squadron: the pull request of each agent's branch, the ones to review, yours and the others, with their checks and reviewers",
+                  "Reviews with line comments, a summary and a verdict, replies to remarks, resolved threads shown and resolved from Squadron, merges, and title and description changes",
+                  "Pipelines runs of each project, with a notification when one ends",
+                  "Pipelines run on a pull request show its number and title and are filed under PR checks",
+                  "Chips for Bitbucket pull request links in conversations",
+                  "Bitbucket accounts with an email and an API token checked before it is saved, one per Atlassian user"
+                ],
+                "fr": [
+                  "Les pull requests de vos projets Bitbucket Cloud dans Squadron : celle de la branche de chaque agent, celles à relire, les vôtres et les autres, avec leurs checks et leurs relecteurs",
+                  "Des revues avec commentaires de ligne, résumé et verdict, des réponses aux remarques, des fils résolus affichés et résolus depuis Squadron, des fusions, et le changement du titre et de la description",
+                  "Les runs Pipelines de chaque projet, avec une notification à la fin de chacun",
+                  "Les pipelines lancés sur une pull request affichent son numéro et son titre et sont rangés dans les checks de PR",
+                  "Des puces pour les liens de pull requests Bitbucket dans les conversations",
+                  "Des comptes Bitbucket avec un e-mail et un jeton d’API vérifié avant d’être enregistré, un par utilisateur Atlassian"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.3.2",
           "commit": "15ff13a6bfbf3bb6f463a3e0c95878f56525eb87",
@@ -2619,11 +2845,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzI0MjkyZiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYuMjUgNS45NSkgc2NhbGUoLjAzOTMpIiBmaWxsPSIjZmZmIiBkPSJNMjQ0LjggOEMxMDYuMSA4IDAgMTEzLjMgMCAyNTJjMCAxMTAuOSA2OS44IDIwNS44IDE2OS41IDIzOS4yIDEyLjggMi4zIDE3LjMtNS42IDE3LjMtMTIuMSAwLTYuMi0uMy00MC40LS4zLTYxLjQgMCAwLTcwIDE1LTg0LjctMjkuOCAwIDAtMTEuNC0yOS4xLTI3LjgtMzYuNiAwIDAtMjIuOS0xNS43IDEuNi0xNS40IDAgMCAyNC45IDIgMzguNiAyNS44IDIxLjkgMzguNiA1OC42IDI3LjUgNzIuOSAyMC45IDIuMy0xNiA4LjgtMjcuMSAxNi0zMy43LTU1LjktNi4yLTExMi4zLTE0LjMtMTEyLjMtMTEwLjUgMC0yNy41IDcuNi00MS4zIDIzLjYtNTguOS0yLjYtNi41LTExLjEtMzMuMyAyLjYtNjcuOSAyMC45LTYuNSA2OSAyNyA2OSAyNyAyMC01LjYgNDEuNS04LjUgNjIuOC04LjVzNDIuOCAyLjkgNjIuOCA4LjVjMCAwIDQ4LjEtMzMuNiA2OS0yNyAxMy43IDM0LjcgNS4yIDYxLjQgMi42IDY3LjkgMTYgMTcuNyAyNS44IDMxLjUgMjUuOCA1OC45IDAgOTYuNS01OC45IDEwNC4yLTExNC44IDExMC41IDkuMiA3LjkgMTcgMjIuOSAxNyA0Ni40IDAgMzMuNy0uMyA3NS40LS4zIDgzLjYgMCA2LjUgNC42IDE0LjQgMTcuMyAxMi4xQzQyOC4yIDQ1Ny44IDQ5NiAzNjIuOSA0OTYgMjUyIDQ5NiAxMTMuMyAzODMuNSA4IDI0NC44IDh6Ii8+PC9zdmc+Cg==",
       "category": "forge",
       "repository": "https://github.com/akki-team/squadron-github",
-      "version": "0.7.0",
-      "commit": "4e7969c31deadf8f14ded9171f2edcf7934521a0",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/github-0.7.0/github-0.7.0.tar.gz",
-      "sha256": "75728749835eaf78ef50247b3d39f88e03df4d09fdb15ba920be9e01d236cc7d",
-      "squadron": ">=0.84.0",
+      "version": "0.8.0",
+      "commit": "14633810f61911ccb2889c82e31d8f07bd6f9083",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/github-0.8.0/github-0.8.0.tar.gz",
+      "sha256": "2e662a33907427c1f9eefbe5e0d5bb42c43d27033761b7c325ccdaa7ff3b8852",
+      "squadron": ">=0.91.0",
       "permissions": {
         "network": [
           "api.github.com",
@@ -2646,6 +2872,18 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.8.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "An agent waiting for a pull request that GitHub merges by itself (auto-merge) shows as a background task instead of waiting for you (Squadron 0.91)"
+            ],
+            "fr": [
+              "Un agent qui attend une pull request que GitHub fusionne seule (fusion automatique) s’affiche en tâche de fond au lieu de vous attendre (Squadron 0.91)"
+            ]
+          }
+        },
         {
           "version": "0.7.0",
           "date": "2026-12-11",
@@ -2790,6 +3028,190 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.8.0",
+          "commit": "14633810f61911ccb2889c82e31d8f07bd6f9083",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/github-0.8.0/github-0.8.0.tar.gz",
+          "sha256": "2e662a33907427c1f9eefbe5e0d5bb42c43d27033761b7c325ccdaa7ff3b8852",
+          "squadron": ">=0.91.0",
+          "permissions": {
+            "network": [
+              "api.github.com",
+              "private-user-images.githubusercontent.com",
+              "user-images.githubusercontent.com",
+              "camo.githubusercontent.com"
+            ],
+            "exec": [
+              "gh",
+              "git"
+            ],
+            "agents": [
+              "read",
+              "show"
+            ]
+          },
+          "forge": {
+            "remotes": [
+              "^github\\.com/(?<owner>[A-Za-z0-9_.-]+)/(?<name>[A-Za-z0-9_.-]+)$"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.8.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "An agent waiting for a pull request that GitHub merges by itself (auto-merge) shows as a background task instead of waiting for you (Squadron 0.91)"
+                ],
+                "fr": [
+                  "Un agent qui attend une pull request que GitHub fusionne seule (fusion automatique) s’affiche en tâche de fond au lieu de vous attendre (Squadron 0.91)"
+                ]
+              }
+            },
+            {
+              "version": "0.7.0",
+              "date": "2026-12-11",
+              "notes": {
+                "en": [
+                  "The Issues panel shows the description and comments of an issue formatted as on GitHub: headings, lists, code, links and images",
+                  "The extension asks again for its network access: it now loads the images of issues from GitHub"
+                ],
+                "fr": [
+                  "Le panneau Issues affiche la description et les commentaires d’une issue mis en forme comme sur GitHub : titres, listes, code, liens et images",
+                  "L’extension redemande son accès réseau : elle charge maintenant les images des issues depuis GitHub"
+                ]
+              }
+            },
+            {
+              "version": "0.6.1",
+              "date": "2026-12-11",
+              "notes": {
+                "en": [
+                  "The Issues panel opens much faster when a project follows several repositories",
+                  "Issues settings: picking a repository keeps your search, Enter adds the first match, and adding one no longer reloads every project"
+                ],
+                "fr": [
+                  "Le panneau Issues s’ouvre bien plus vite quand un projet suit plusieurs dépôts",
+                  "Réglages des issues : choisir un dépôt garde votre recherche, Entrée ajoute le premier résultat, et l’ajout ne recharge plus tous les projets"
+                ]
+              }
+            },
+            {
+              "version": "0.6.0",
+              "date": "2026-12-11",
+              "notes": {
+                "en": [
+                  "Squadron can post a bug report from Settings › Troubleshooting straight to its GitHub repository as an issue, with your GitHub account or the GitHub CLI"
+                ],
+                "fr": [
+                  "Squadron peut publier un rapport de bug depuis Réglages › Dépannage directement en issue sur son dépôt GitHub, avec votre compte GitHub ou la CLI GitHub"
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-12-11",
+              "notes": {
+                "en": [
+                  "GitHub issues, turned on per project in Settings › Extensions › GitHub: an Issues button opens the issues of the project's repository, with those assigned to you first",
+                  "Read an issue and its comments, comment it, link a pull request, assign it to yourself, close or reopen it from the panel",
+                  "Give an issue to an agent: New agent opens linked to it, and the agent's pull request replaces the issue on its card once it is open",
+                  "Agents can list, read, comment and close the issues of their project with the github_issues, github_issue, github_comment and github_close tools"
+                ],
+                "fr": [
+                  "Les issues GitHub, activées projet par projet dans Réglages › Extensions › GitHub : un bouton Issues ouvre les issues du dépôt du projet, celles qui vous sont assignées en premier",
+                  "Lire une issue et ses commentaires, la commenter, y lier une pull request, vous l’assigner, la fermer ou la rouvrir depuis le panneau",
+                  "Donner une issue à un agent : Nouvel agent s’ouvre lié à l’issue, et la pull request de l’agent remplace l’issue sur sa carte dès qu’elle est ouverte",
+                  "Les agents peuvent lister, lire, commenter et fermer les issues de leur projet avec les outils github_issues, github_issue, github_comment et github_close"
+                ]
+              }
+            },
+            {
+              "version": "0.4.1",
+              "date": "2026-11-23",
+              "notes": {
+                "en": [
+                  "A pull request you already reviewed keeps your verdict in the list to review, instead of showing as waiting for you while GitHub's search still lists you as requested"
+                ],
+                "fr": [
+                  "Une pull request que vous avez déjà relue garde votre verdict dans la liste à relire, au lieu d’apparaître comme en attente de vous tant que la recherche de GitHub vous compte encore parmi les relecteurs demandés"
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Open a pull request from Squadron for an agent's pushed branch, as a draft where the repository allows drafts, with a clear message when one is already open or the branch has no new commit"
+                ],
+                "fr": [
+                  "Ouvrir depuis Squadron une pull request pour la branche poussée d’un agent, en brouillon quand le dépôt le permet, avec un message clair quand une pull request est déjà ouverte ou que la branche n’a aucun nouveau commit"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merging a pull request uses the method you pick in Squadron, among those the repository and its base branch rules allow",
+                  "Squadron tells before a merge whether GitHub will delete the head branch, from the repository's \"Automatically delete head branches\" setting, and when a protected branch is kept"
+                ],
+                "fr": [
+                  "La fusion d’une pull request utilise la méthode choisie dans Squadron, parmi celles que le dépôt et les règles de sa branche de base autorisent",
+                  "Squadron indique avant une fusion si GitHub supprimera la branche source, d’après le réglage « Automatically delete head branches » du dépôt, et quand une branche protégée est conservée"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "GitHub Actions runs name the pull request they check, so Squadron shows its number and title on the run and files it under PR checks"
+                ],
+                "fr": [
+                  "Les runs GitHub Actions indiquent la pull request qu’ils vérifient : Squadron affiche son numéro et son titre sur le run et le range dans « Checks de PR »"
+                ]
+              }
+            },
+            {
+              "version": "0.1.1",
+              "date": "2026-11-19",
+              "notes": {
+                "en": [
+                  "GitHub Actions runs show again for projects that go through the GitHub CLI",
+                  "Merging a pull request uses a method the repository and its base branch rules allow, when your default one is not allowed"
+                ],
+                "fr": [
+                  "Les runs GitHub Actions s’affichent de nouveau pour les projets qui passent par la GitHub CLI",
+                  "La fusion d’une pull request prend une méthode autorisée par le dépôt et les règles de sa branche de base, quand votre méthode par défaut ne l’est pas"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-18",
+              "notes": {
+                "en": [
+                  "Pull requests of your GitHub projects in Squadron: the pull request of each agent's branch, the ones to review, yours and the others, with their checks, reviewers and conflicts",
+                  "Reviews with line comments, a summary and a verdict, replies to remarks, resolved threads shown and resolved from Squadron, merges with the repository's default method, and title and description changes",
+                  "GitHub Actions runs of each project, with a notification when one ends",
+                  "Chips for GitHub pull request links in conversations",
+                  "One GitHub account per owner, with a fine-grained token checked before it is saved; without one, the GitHub CLI is used"
+                ],
+                "fr": [
+                  "Les pull requests de vos projets GitHub dans Squadron : celle de la branche de chaque agent, celles à relire, les vôtres et les autres, avec leurs checks, leurs relecteurs et leurs conflits",
+                  "Des revues avec commentaires de ligne, résumé et verdict, des réponses aux remarques, des fils résolus affichés et résolus depuis Squadron, des fusions avec la méthode par défaut du dépôt, et le changement du titre et de la description",
+                  "Les runs GitHub Actions de chaque projet, avec une notification à la fin de chacun",
+                  "Des puces pour les liens de pull requests GitHub dans les conversations",
+                  "Un compte GitHub par propriétaire, avec un jeton à granularité fine vérifié avant d’être enregistré ; sans compte, la GitHub CLI prend le relais"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.7.0",
           "commit": "4e7969c31deadf8f14ded9171f2edcf7934521a0",
@@ -3425,11 +3847,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ZjNmQyNiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNzYgNS45KSBzY2FsZSguMDQpIiBmaWxsPSIjZmZmIiBkPSJNNTAzLjUgMjA0LjZMNTAyLjggMjAyLjhMNDMzLjEgMjEuMDJDNDMxLjcgMTcuNDUgNDI5LjIgMTQuNDMgNDI1LjkgMTIuMzhDNDIzLjUgMTAuODMgNDIwLjggOS44NjUgNDE3LjkgOS41N0M0MTUgOS4yNzUgNDEyLjIgOS42NTMgNDA5LjUgMTAuNjhDNDA2LjggMTEuNyA0MDQuNCAxMy4zNCA0MDIuNCAxNS40NkM0MDAuNSAxNy41OCAzOTkuMSAyMC4xMyAzOTguMyAyMi45TDM1MS4zIDE2Ni45SDE2MC44TDExMy43IDIyLjlDMTEyLjkgMjAuMTMgMTExLjUgMTcuNTkgMTA5LjYgMTUuNDdDMTA3LjYgMTMuMzUgMTA1LjIgMTEuNzIgMTAyLjUgMTAuN0M5OS44NiA5LjY3NSA5Ni45OCA5LjI5NSA5NC4xMiA5LjU4N0M5MS4yNiA5Ljg3OCA4OC41MSAxMC44MyA4Ni4wOCAxMi4zOEM4Mi44NCAxNC40MyA4MC4zMyAxNy40NSA3OC45MiAyMS4wMkw5LjI2NyAyMDIuOEw4LjU0MyAyMDQuNkMtMS40ODQgMjMwLjgtMi43MiAyNTkuNiA1LjAyMyAyODYuNkMxMi43NyAzMTMuNSAyOS4wNyAzMzcuMyA1MS40NyAzNTQuMkw1MS43NCAzNTQuNEw1Mi4zMyAzNTQuOEwxNTguMyA0MzQuM0wyMTAuOSA0NzRMMjQyLjkgNDk4LjJDMjQ2LjYgNTAwLjEgMjUxLjIgNTAyLjUgMjU1LjkgNTAyLjVDMjYwLjYgNTAyLjUgMjY1LjIgNTAwLjEgMjY4LjkgNDk4LjJMMzAwLjkgNDc0TDM1My41IDQzNC4zTDQ2MC4yIDM1NC40TDQ2MC41IDM1NC4xQzQ4Mi45IDMzNy4yIDQ5OS4yIDMxMy41IDUwNi4xIDI4Ni42QzUxNC43IDI1OS42IDUxMy41IDIzMC44IDUwMy41IDIwNC42eiIvPjwvc3ZnPgo=",
       "category": "forge",
       "repository": "https://github.com/akki-team/squadron-gitlab",
-      "version": "0.3.0",
-      "commit": "c91d796602592c5966d6c7cd9262be93997f1de5",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gitlab-0.3.0/gitlab-0.3.0.tar.gz",
-      "sha256": "62f519b95f3e5cdcd4040fb5640e39540fbcbac8772c82df01a75182df582f08",
-      "squadron": ">=0.56.0",
+      "version": "0.4.0",
+      "commit": "48e862e3a3373aebe92bf526160d7de5e249d04b",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gitlab-0.4.0/gitlab-0.4.0.tar.gz",
+      "sha256": "aa5bde9cfb50d2ee7d041c81efd4a24fe7572d4174838f1730021d4bb25ab00a",
+      "squadron": ">=0.91.0",
       "permissions": {
         "network": [
           "gitlab.com"
@@ -3442,6 +3864,18 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "A merge request set to merge once its pipeline succeeds tells Squadron, so an agent waiting for it shows as a background task rather than waiting for you"
+            ],
+            "fr": [
+              "Une merge request réglée pour fusionner une fois son pipeline réussi le signale à Squadron : un agent qui l’attend apparaît en tâche de fond plutôt qu’en attente de votre part"
+            ]
+          }
+        },
         {
           "version": "0.3.0",
           "date": "2026-11-20",
@@ -3492,6 +3926,86 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.4.0",
+          "commit": "48e862e3a3373aebe92bf526160d7de5e249d04b",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gitlab-0.4.0/gitlab-0.4.0.tar.gz",
+          "sha256": "aa5bde9cfb50d2ee7d041c81efd4a24fe7572d4174838f1730021d4bb25ab00a",
+          "squadron": ">=0.91.0",
+          "permissions": {
+            "network": [
+              "gitlab.com"
+            ]
+          },
+          "forge": {
+            "remotes": [
+              "^(?<site>gitlab\\.com)/(?<path>[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$",
+              "^(?<site>{account})/(?<path>[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "A merge request set to merge once its pipeline succeeds tells Squadron, so an agent waiting for it shows as a background task rather than waiting for you"
+                ],
+                "fr": [
+                  "Une merge request réglée pour fusionner une fois son pipeline réussi le signale à Squadron : un agent qui l’attend apparaît en tâche de fond plutôt qu’en attente de votre part"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Open a merge request from Squadron once an agent pushed its branch, as a draft if you like"
+                ],
+                "fr": [
+                  "Ouvrez une merge request depuis Squadron une fois la branche d’un agent poussée, en brouillon si vous le souhaitez"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merging a merge request offers squash or not, as the project allows it, and whether to delete the source branch",
+                  "Merge requests tell whether their source branch is protected, so that GitLab keeps it after the merge"
+                ],
+                "fr": [
+                  "La fusion d’une merge request propose de squasher ou non, selon ce que le projet permet, et de supprimer ou non la branche source",
+                  "Les merge requests indiquent si leur branche source est protégée, et donc gardée par GitLab après la fusion"
+                ]
+              }
+            },
+            {
+              "version": "0.1.0",
+              "date": "2026-11-20",
+              "notes": {
+                "en": [
+                  "Merge requests of your GitLab projects in Squadron, on gitlab.com or your own server: the merge request of each agent's branch, the ones to review, yours and the others, with their pipeline and reviewers",
+                  "Reviews with line comments, a summary and an approval, replies to remarks, resolved threads shown and resolved from Squadron, merges, and title and description changes",
+                  "Pipelines of each project, with a notification when one ends",
+                  "Pipelines run on a merge request show its number and title and are filed under PR checks",
+                  "Chips for GitLab merge request links in conversations",
+                  "GitLab accounts with a server address and a personal access token checked before it is saved"
+                ],
+                "fr": [
+                  "Les merge requests de vos projets GitLab dans Squadron, sur gitlab.com ou votre propre serveur : celle de la branche de chaque agent, celles à relire, les vôtres et les autres, avec leur pipeline et leurs relecteurs",
+                  "Des revues avec commentaires de ligne, résumé et approbation, des réponses aux remarques, des fils résolus affichés et résolus depuis Squadron, des fusions, et le changement du titre et de la description",
+                  "Les pipelines de chaque projet, avec une notification à la fin de chacun",
+                  "Les pipelines lancés sur une merge request affichent son numéro et son titre et sont rangés dans les checks de PR",
+                  "Des puces pour les liens de merge requests GitLab dans les conversations",
+                  "Des comptes GitLab avec l’adresse du serveur et un jeton d’accès personnel vérifié avant d’être enregistré"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.3.0",
           "commit": "c91d796602592c5966d6c7cd9262be93997f1de5",
@@ -3673,11 +4187,11 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyIDQyIDg4IDY2Ij48cGF0aCBmaWxsPSIjNDI4NWY0IiBkPSJNNTggMTA4aDE0Vjc0TDUyIDU5djQzYzAgMy4zMiAyLjY5IDYgNiA2Ii8+PHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTEyMCAxMDhoMTRjMy4zMiAwIDYtMi42OSA2LTZWNTlsLTIwIDE1Ii8+PHBhdGggZmlsbD0iI2ZiYmMwNCIgZD0iTTEyMCA0OHYyNmwyMC0xNXYtOGMwLTcuNDItOC40Ny0xMS42NS0xNC40LTcuMiIvPjxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik03MiA3NFY0OGwyNCAxOCAyNC0xOHYyNkw5NiA5MiIvPjxwYXRoIGZpbGw9IiNjNTIyMWYiIGQ9Ik01MiA1MXY4bDIwIDE1VjQ4bC01LjYtNC4yYy01Ljk0LTQuNDUtMTQuNC0uMjItMTQuNCA3LjIiLz48L3N2Zz4K",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-gmail",
-      "version": "0.8.0",
-      "commit": "6ebdd8c5b9e4fdf802b2b1f10a5f2d0cbc30afd8",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.8.0/gmail-0.8.0.tar.gz",
-      "sha256": "2d23dd903d41ab466bc88103bb29383bb98ad839fc5897a65560359e16987d32",
-      "squadron": ">=0.84.0",
+      "version": "0.10.0",
+      "commit": "ed18f8d0957673c1a52a64feeb9d25086a0a7796",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.10.0/gmail-0.10.0.tar.gz",
+      "sha256": "63ddac6f962e88584d8a34313966a40a4af91de0a0a335f2bf2374bc9bd4eab9",
+      "squadron": ">=0.91.0",
       "permissions": {
         "network": [
           "accounts.google.com",
@@ -3696,6 +4210,48 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.10.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "The reply editor stays hidden until you click Reply; a thread with a draft opens with it, and × closes it without losing the draft",
+              "Attach files to a mail with the paperclip, by pasting a screenshot or by dropping files on the editor",
+              "The editor grows with a long pasted text",
+              "The Gmail page no longer flashes the setup guide before your inbox"
+            ],
+            "fr": [
+              "L’éditeur de réponse reste masqué jusqu’au clic sur Répondre ; un fil avec un brouillon s’ouvre avec lui, et × le ferme sans perdre le brouillon",
+              "Joignez des fichiers à un mail avec le trombone, en collant une capture d’écran ou en déposant des fichiers sur l’éditeur",
+              "L’éditeur s’agrandit avec un long texte collé",
+              "La page Gmail n’affiche plus brièvement le guide d’installation avant votre boîte"
+            ]
+          }
+        },
+        {
+          "version": "0.9.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "A click on a Gmail chip shows the thread in a dialog, with its attachments; Open in Gmail opens it on the page"
+            ],
+            "fr": [
+              "Un clic sur un chip Gmail affiche le fil dans une fenêtre, avec ses pièces jointes ; Ouvrir dans Gmail l’ouvre dans la page"
+            ]
+          }
+        },
+        {
+          "version": "0.8.1",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "Inbox: a new mail you were notified of is already in the list when you open the panel"
+            ],
+            "fr": [
+              "Boîte de réception : un nouveau mail notifié est déjà dans la liste quand vous ouvrez le panel"
+            ]
+          }
+        },
         {
           "version": "0.8.0",
           "date": "2026-12-09",
@@ -3927,41 +4483,309 @@
               "Les couleurs des projets dans le menu Lancer un agent"
             ]
           }
-        },
-        {
-          "version": "0.1.1",
-          "date": "2026-12-02",
-          "notes": {
-            "en": [
-              "Deleting a thread no longer fails with “Gmail answered 411.”"
-            ],
-            "fr": [
-              "Supprimer un fil n'échoue plus avec « Gmail answered 411. »"
-            ]
-          }
-        },
-        {
-          "version": "0.1.0",
-          "date": "2026-12-02",
-          "notes": {
-            "en": [
-              "The Gmail page in the Extensions menu: labels, mails, search, threads drawn as a discussion, attachments, reply and reply all",
-              "The unread count in the Overview and new-mail notifications, both optional",
-              "Gmail threads handed to agents: launch, link, or put in my message",
-              "The `gmail_linked`, `gmail_search`, `gmail_read` and `gmail_attachment` tools for agents",
-              "Needs Squadron 0.71"
-            ],
-            "fr": [
-              "La page Gmail dans le menu Extensions : libellés, mails, recherche, fils affichés comme une discussion, pièces jointes, répondre et répondre à tous",
-              "Le compteur de non-lus dans l'Overview et les notifications de nouveaux mails, tous deux facultatifs",
-              "Les fils Gmail confiés aux agents : lancer, lier ou mettre dans mon message",
-              "Les outils `gmail_linked`, `gmail_search`, `gmail_read` et `gmail_attachment` pour les agents",
-              "Nécessite Squadron 0.71"
-            ]
-          }
         }
       ],
       "versions": [
+        {
+          "version": "0.10.0",
+          "commit": "ed18f8d0957673c1a52a64feeb9d25086a0a7796",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/gmail-0.10.0/gmail-0.10.0.tar.gz",
+          "sha256": "63ddac6f962e88584d8a34313966a40a4af91de0a0a335f2bf2374bc9bd4eab9",
+          "squadron": ">=0.91.0",
+          "permissions": {
+            "network": [
+              "accounts.google.com",
+              "oauth2.googleapis.com",
+              "gmail.googleapis.com",
+              "people.googleapis.com",
+              "lh3.googleusercontent.com"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ],
+            "projects": [
+              "read"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.10.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "The reply editor stays hidden until you click Reply; a thread with a draft opens with it, and × closes it without losing the draft",
+                  "Attach files to a mail with the paperclip, by pasting a screenshot or by dropping files on the editor",
+                  "The editor grows with a long pasted text",
+                  "The Gmail page no longer flashes the setup guide before your inbox"
+                ],
+                "fr": [
+                  "L’éditeur de réponse reste masqué jusqu’au clic sur Répondre ; un fil avec un brouillon s’ouvre avec lui, et × le ferme sans perdre le brouillon",
+                  "Joignez des fichiers à un mail avec le trombone, en collant une capture d’écran ou en déposant des fichiers sur l’éditeur",
+                  "L’éditeur s’agrandit avec un long texte collé",
+                  "La page Gmail n’affiche plus brièvement le guide d’installation avant votre boîte"
+                ]
+              }
+            },
+            {
+              "version": "0.9.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "A click on a Gmail chip shows the thread in a dialog, with its attachments; Open in Gmail opens it on the page"
+                ],
+                "fr": [
+                  "Un clic sur un chip Gmail affiche le fil dans une fenêtre, avec ses pièces jointes ; Ouvrir dans Gmail l’ouvre dans la page"
+                ]
+              }
+            },
+            {
+              "version": "0.8.1",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "Inbox: a new mail you were notified of is already in the list when you open the panel"
+                ],
+                "fr": [
+                  "Boîte de réception : un nouveau mail notifié est déjà dans la liste quand vous ouvrez le panel"
+                ]
+              }
+            },
+            {
+              "version": "0.8.0",
+              "date": "2026-12-09",
+              "notes": {
+                "en": [
+                  "Link to and Put in: search your conversations by name or project, with suggestions for the thread and a folding block per project"
+                ],
+                "fr": [
+                  "Lier à et Mettre dans le message de : cherchez vos conversations par nom ou par projet, avec des suggestions pour le fil et un bloc repliable par projet"
+                ]
+              }
+            },
+            {
+              "version": "0.7.0",
+              "date": "2026-12-09",
+              "notes": {
+                "en": [
+                  "Move to has a search field and shows labels as a tree you can unfold, with arrow keys and Enter to pick one",
+                  "Clicking a label in Move to moves the thread there instead of opening the label"
+                ],
+                "fr": [
+                  "« Déplacer vers » a un champ de recherche et affiche les libellés en arbre dépliable, avec les flèches et Entrée pour en choisir un",
+                  "Cliquer un libellé dans « Déplacer vers » y déplace le fil au lieu d’ouvrir le libellé"
+                ]
+              }
+            },
+            {
+              "version": "0.6.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Choose whether unread mail shows in the Overview in Squadron's Where it shows section, which replaces Count in the Overview: a previous off is not carried over",
+                  "Needs Squadron 0.84.0 or later"
+                ],
+                "fr": [
+                  "Choisir si les non-lus s’affichent dans l’Overview dans la section « Où elle s’affiche » de Squadron, qui remplace « Compter dans l’Overview » : un ancien choix désactivé n’est pas repris",
+                  "Nécessite Squadron 0.84.0 ou plus récent"
+                ]
+              }
+            },
+            {
+              "version": "0.5.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Open a mail at its top instead of the bottom of the thread"
+                ],
+                "fr": [
+                  "Ouvrir un mail à son début au lieu du bas du fil"
+                ]
+              }
+            },
+            {
+              "version": "0.5.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "See the mail you are forwarding in a folded row under the editor, one click shows its sender, recipients, text and attachments"
+                ],
+                "fr": [
+                  "Voir le mail que vous transférez dans une ligne repliée sous l'éditeur, un clic affiche son expéditeur, ses destinataires, son texte et ses pièces jointes"
+                ]
+              }
+            },
+            {
+              "version": "0.4.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Forward any mail of a thread with the Forward button on that mail"
+                ],
+                "fr": [
+                  "Transférer n'importe quel mail d'un fil avec le bouton Transférer de ce mail"
+                ]
+              }
+            },
+            {
+              "version": "0.3.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Fold the signature under the editor by default; one click shows it"
+                ],
+                "fr": [
+                  "La signature est repliée par défaut sous l'éditeur ; un clic l'affiche"
+                ]
+              }
+            },
+            {
+              "version": "0.2.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Resize the reply editor by dragging the line above it; the height is kept"
+                ],
+                "fr": [
+                  "Redimensionner l'éditeur de réponse en tirant la ligne au-dessus ; la hauteur est conservée"
+                ]
+              }
+            },
+            {
+              "version": "0.1.10",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show the right account's mails when you switch account while a list is loading",
+                  "Load a new mail before its notification, so it is in the list when you open Gmail"
+                ],
+                "fr": [
+                  "Afficher les mails du bon compte quand on change de compte pendant un chargement",
+                  "Charger un nouveau mail avant sa notification, pour qu'il soit dans la liste à l'ouverture"
+                ]
+              }
+            },
+            {
+              "version": "0.1.9",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Show sub-labels under their parent label, and fold them away with the arrow next to it"
+                ],
+                "fr": [
+                  "Afficher les sous-libellés sous leur libellé parent, et les replier avec la flèche à côté"
+                ]
+              }
+            },
+            {
+              "version": "0.1.8",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Mark the threads with an unsent reply or forward with a red Draft",
+                  "Suggest recipients as you type in To, Cc and Forward, with their photo: the people you write to most first, then your Google domain"
+                ],
+                "fr": [
+                  "Marquer d'un Brouillon rouge les fils qui ont une réponse ou un transfert non envoyé",
+                  "Proposer les destinataires pendant la saisie dans À, Cc et Transférer, avec leur photo : les personnes à qui vous écrivez le plus d'abord, puis votre domaine Google"
+                ]
+              }
+            },
+            {
+              "version": "0.1.7",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Forward a mail with its attachments, and add a message above it",
+                  "Select several mails (checkbox, Ctrl+click, Shift+click) to mark them read, star, archive, move or delete them at once, from the bar or the right-click menu",
+                  "Sort labels like Gmail: _Test first, accents and case ignored, sub-labels under their parent",
+                  "Keep drafts, signatures, column widths and folded labels across restarts"
+                ],
+                "fr": [
+                  "Transférer un mail avec ses pièces jointes, et ajouter un message au-dessus",
+                  "Sélectionner plusieurs mails (case à cocher, Ctrl+clic, Maj+clic) pour les marquer lus, suivis, les archiver, déplacer ou supprimer d'un coup, depuis la barre ou le clic droit",
+                  "Trier les libellés comme Gmail : _Test en premier, sans tenir compte des accents ni de la casse, sous-libellés sous leur parent",
+                  "Garder les brouillons, signatures, largeurs de colonnes et libellés repliés d'un redémarrage à l'autre"
+                ]
+              }
+            },
+            {
+              "version": "0.1.6",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Write a new mail from the New mail button",
+                  "Format replies and new mails: bold, italic, underline, lists, links",
+                  "Add a signature to your mails, taken from Gmail at first and editable for each account",
+                  "Fold the labels, the panel remembers it",
+                  "Drag the edge of the nav or of the list to resize it",
+                  "Loading lists, mails, labels and image thumbnails show placeholders instead of a spinner"
+                ],
+                "fr": [
+                  "Écrire un nouveau mail depuis le bouton Nouveau message",
+                  "Mettre en forme les réponses et les nouveaux mails : gras, italique, souligné, listes, liens",
+                  "Ajouter une signature à ses mails, reprise de Gmail au départ et modifiable pour chaque compte",
+                  "Replier les libellés, le panneau s'en souvient",
+                  "Tirer le bord de la navigation ou de la liste pour changer sa largeur",
+                  "Les listes, mails, libellés et miniatures d'images en cours de chargement s'affichent en squelette au lieu d'un indicateur rotatif"
+                ]
+              }
+            },
+            {
+              "version": "0.1.5",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The account switcher no longer disappears when the account has many labels"
+                ],
+                "fr": [
+                  "Le sélecteur de compte ne disparaît plus quand le compte a beaucoup de libellés"
+                ]
+              }
+            },
+            {
+              "version": "0.1.4",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "The reply box grows with its text",
+                  "The reply draft and the open mail are kept when you leave the Gmail panel and come back"
+                ],
+                "fr": [
+                  "Le champ de réponse s'agrandit avec son texte",
+                  "Le brouillon de réponse et le mail ouvert sont gardés quand on quitte le panneau Gmail et qu'on y revient"
+                ]
+              }
+            },
+            {
+              "version": "0.1.3",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "Each account is its own mailbox: no more merged All accounts, the labels are those of the account, and the account switcher shows the unread mails of the others"
+                ],
+                "fr": [
+                  "Chaque compte est une boîte à part : plus de Tous les comptes fusionné, les libellés sont ceux du compte, et le sélecteur de compte montre les non-lus des autres"
+                ]
+              }
+            },
+            {
+              "version": "0.1.2",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "`gmail_attachment` gives agents images and PDFs, attached to its result, and saves other files to a path they can read",
+                  "Project colors in the Launch an agent menu"
+                ],
+                "fr": [
+                  "`gmail_attachment` donne aux agents les images et les PDF, joints à son résultat, et enregistre les autres fichiers à un chemin qu'ils peuvent lire",
+                  "Les couleurs des projets dans le menu Lancer un agent"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.8.0",
           "commit": "6ebdd8c5b9e4fdf802b2b1f10a5f2d0cbc30afd8",
@@ -5562,10 +6386,10 @@
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE4NjhEQiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoLjgzMzMpIiBmaWxsPSIjZmZmIiBkPSJNMTEuNTcxIDExLjUxM0gwYTUuMjE4IDUuMjE4IDAgMCAwIDUuMjMyIDUuMjE1aDIuMTN2Mi4wNTdBNS4yMTUgNS4yMTUgMCAwIDAgMTIuNTc1IDI0VjEyLjUxOGExLjAwNSAxLjAwNSAwIDAgMC0xLjAwNS0xLjAwNXptNS43MjMtNS43NTZINS43MzZhNS4yMTUgNS4yMTUgMCAwIDAgNS4yMTUgNS4yMTRoMi4xMjl2Mi4wNThhNS4yMTggNS4yMTggMCAwIDAgNS4yMTUgNS4yMTRWNi43NThhMS4wMDEgMS4wMDEgMCAwIDAtMS4wMDEtMS4wMDF6TTIzLjAxMyAwSDExLjQ1NWE1LjIxNSA1LjIxNSAwIDAgMCA1LjIxNSA1LjIxNWgyLjEyOXYyLjA1N0E1LjIxNSA1LjIxNSAwIDAgMCAyNCAxMi40ODNWMS4wMDVBMS4wMDEgMS4wMDEgMCAwIDAgMjMuMDEzIDBaIi8+PC9zdmc+Cg==",
       "category": "tools",
       "repository": "https://github.com/akki-team/squadron-jira",
-      "version": "0.24.1",
-      "commit": "ac6df7f61d743934e079dbb0c3789b246a4c5842",
-      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.24.1/jira-0.24.1.tar.gz",
-      "sha256": "9056b652263c8a59a9729f60d261ba2c5c904f78057cdb7e6f31ec9c254e62a0",
+      "version": "0.26.0",
+      "commit": "a1bfc8c553be11076af4f9ce344731e979a2e636",
+      "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.26.0/jira-0.26.0.tar.gz",
+      "sha256": "721ae7c082e47914966d5a064f20403a7bb4e4cf17bff584c255b347d653372e",
       "squadron": ">=0.84.0",
       "permissions": {
         "exec": [
@@ -5584,6 +6408,30 @@
         ]
       },
       "changelog": [
+        {
+          "version": "0.26.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "An Open in Jira button on a ticket opens it in the browser"
+            ],
+            "fr": [
+              "Un bouton « Ouvrir dans Jira » sur un ticket l’ouvre dans le navigateur"
+            ]
+          }
+        },
+        {
+          "version": "0.25.0",
+          "date": "2026-12-14",
+          "notes": {
+            "en": [
+              "The status of a ticket changes from its detail: click it to pick one of the statuses Jira allows from there"
+            ],
+            "fr": [
+              "Le statut d’un ticket se change depuis son détail : cliquez dessus pour choisir l’un des statuts que Jira permet depuis celui-ci"
+            ]
+          }
+        },
         {
           "version": "0.24.1",
           "date": "2026-12-08",
@@ -5855,47 +6703,330 @@
               "Quand il n’y a rien à afficher, Pour vous et la page Jira le disent au milieu de la page, avec un lien de Non lus vers les 14 derniers jours"
             ]
           }
-        },
-        {
-          "version": "0.9.0",
-          "date": "2026-12-01",
-          "notes": {
-            "en": [
-              "What happens to you in Jira: assignments, mentions, comments and status changes on your tickets, checked every 2 minutes. Needs Squadron 0.73",
-              "A Jira page in the header's Extensions menu lists the unread events of every project, grouped by Squadron project",
-              "The panel's For you tab lists those of the agent's project",
-              "An opened event stays in the list until you leave the page or close the panel",
-              "The unread count shows in the Overview and on the project's tab, or only in the Extensions menu if you turn off Show in the Overview",
-              "A system notification for mentions and assignments",
-              "Settings choose what to follow, how often, the Overview and the notification; each project can override any option, and each site can be left out",
-              "Send to this agent puts the ticket in your message; its ▾ sends it to another open agent of the project or opens a new one"
-            ],
-            "fr": [
-              "Ce qui vous arrive dans Jira : assignations, mentions, commentaires et changements de statut sur vos tickets, consultés toutes les 2 minutes. Nécessite Squadron 0.73",
-              "Une page Jira dans le menu Extensions du header liste les événements non lus de tous les projets, groupés par projet Squadron",
-              "L’onglet Pour vous du panneau liste ceux du projet de l’agent",
-              "Un événement ouvert reste dans la liste jusqu’à ce que vous quittiez la page ou fermiez le panneau",
-              "Le nombre de non-lus s’affiche dans la vue d’ensemble et sur l’onglet du projet, ou seulement dans le menu Extensions si vous coupez Afficher dans la vue d’ensemble",
-              "Une notification système pour les mentions et les assignations",
-              "Les réglages choisissent quoi suivre, à quelle fréquence, la vue d’ensemble et la notification ; chaque projet peut surcharger une option, et chaque site peut être exclu",
-              "Envoyer à cet agent met le ticket dans votre message ; sa flèche l’envoie à un autre agent ouvert du projet ou en ouvre un nouveau"
-            ]
-          }
-        },
-        {
-          "version": "0.8.0",
-          "date": "2026-11-26",
-          "notes": {
-            "en": [
-              "`jira_attachment` hands screenshots and PDFs straight to the agent: no more permission to read a file outside the project. Needs Squadron 0.66"
-            ],
-            "fr": [
-              "`jira_attachment` donne directement les captures d’écran et les PDF à l’agent : plus de permission à accorder pour lire un fichier hors du projet. Nécessite Squadron 0.66"
-            ]
-          }
         }
       ],
       "versions": [
+        {
+          "version": "0.26.0",
+          "commit": "a1bfc8c553be11076af4f9ce344731e979a2e636",
+          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.26.0/jira-0.26.0.tar.gz",
+          "sha256": "721ae7c082e47914966d5a064f20403a7bb4e4cf17bff584c255b347d653372e",
+          "squadron": ">=0.84.0",
+          "permissions": {
+            "exec": [
+              "claude",
+              "git"
+            ],
+            "network": [
+              "api.media.atlassian.com",
+              "secure.gravatar.com",
+              "avatar-management--avatars.us-west-2.prod.public.atl-paas.net"
+            ],
+            "agents": [
+              "read",
+              "activity",
+              "show"
+            ]
+          },
+          "changelog": [
+            {
+              "version": "0.26.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "An Open in Jira button on a ticket opens it in the browser"
+                ],
+                "fr": [
+                  "Un bouton « Ouvrir dans Jira » sur un ticket l’ouvre dans le navigateur"
+                ]
+              }
+            },
+            {
+              "version": "0.25.0",
+              "date": "2026-12-14",
+              "notes": {
+                "en": [
+                  "The status of a ticket changes from its detail: click it to pick one of the statuses Jira allows from there"
+                ],
+                "fr": [
+                  "Le statut d’un ticket se change depuis son détail : cliquez dessus pour choisir l’un des statuts que Jira permet depuis celui-ci"
+                ]
+              }
+            },
+            {
+              "version": "0.24.1",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Save in the Jira projects list of a project works again with every project turned off, which removes its Jira button"
+                ],
+                "fr": [
+                  "Enregistrer dans la liste des projets Jira d’un projet fonctionne de nouveau avec tous les projets désactivés, ce qui retire son bouton Jira"
+                ]
+              }
+            },
+            {
+              "version": "0.24.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Jira button shows only in the projects linked to a Jira project, new projects included, with nothing to hide by hand",
+                  "The Hide Jira buttons left the panel and the settings page: remove a project's last Jira project to take its button away"
+                ],
+                "fr": [
+                  "Le bouton Jira n’apparaît que dans les projets liés à un projet Jira, nouveaux projets compris, sans rien masquer à la main",
+                  "Les boutons Masquer Jira quittent le panneau et la page de réglages : retirez le dernier projet Jira d’un projet pour enlever son bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.23.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Show in the Overview and System notification left the general options: Squadron now decides them in Settings › Extensions › Jira › Where it shows. A general \"off\" you had set is not carried over: turn the place off again there",
+                  "Each project can still turn Show in the Overview or System notification off for itself alone",
+                  "The Jira button of a project counts the unread events of its Jira projects",
+                  "Fix: the Projects and sites part of the settings page stayed empty",
+                  "Needs Squadron 0.84"
+                ],
+                "fr": [
+                  "Afficher dans la vue d’ensemble et Notification système quittent les options générales : Squadron les règle désormais dans Réglages › Extensions › Jira › « Où elle s’affiche ». Un « désactivé » général que vous aviez choisi n’est pas repris : désactivez de nouveau cet endroit là-bas",
+                  "Chaque projet peut toujours désactiver Afficher dans la vue d’ensemble ou Notification système pour lui seul",
+                  "Le bouton Jira d’un projet compte les événements non lus de ses projets Jira",
+                  "Correction : la partie Projets et sites de la page de réglages restait vide",
+                  "Nécessite Squadron 0.84"
+                ]
+              }
+            },
+            {
+              "version": "0.22.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "Ticket descriptions and comments show their lists, task lists, code blocks, quotes, tables, links and rules as in Jira",
+                  "The comment reply field is a rich text editor: bold, italic, strikethrough, inline code, bulleted and numbered lists, quote and code block, with Ctrl+B and Ctrl+I",
+                  "A link button (Ctrl+K) in the reply editor adds, changes or removes a link; links you type or paste become links in Jira",
+                  "Markdown shortcuts while you type in a reply: `- ` or `* ` starts a bulleted list, `1. ` a numbered list, `> ` a quote, ` ``` ` a code block, and `**bold**`, `*italic*`, `~~strike~~` and `` `code` `` format as you close them"
+                ],
+                "fr": [
+                  "Les descriptions et commentaires des tickets affichent leurs listes, cases à cocher, blocs de code, citations, tableaux, liens et séparateurs comme dans Jira",
+                  "Le champ de réponse aux commentaires devient un éditeur de texte riche : gras, italique, barré, code, listes à puces et numérotées, citation et bloc de code, avec Ctrl+B et Ctrl+I",
+                  "Un bouton lien (Ctrl+K) dans l’éditeur de réponse ajoute, modifie ou retire un lien ; les liens tapés ou collés deviennent des liens dans Jira",
+                  "Raccourcis Markdown pendant la frappe d’une réponse : `- ` ou `* ` démarre une liste à puces, `1. ` une liste numérotée, `> ` une citation, ` ``` ` un bloc de code, et `**gras**`, `*italique*`, `~~barré~~` et `` `code` `` se mettent en forme à la fermeture"
+                ]
+              }
+            },
+            {
+              "version": "0.21.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The Jira button shows only in the Squadron projects linked to a Jira project: link or unlink one and it appears or goes away",
+                  "Settings: each linked project lists its Jira projects, added with a searchable field and removed with ×",
+                  "Settings: a search finds a Jira or Squadron project, and shows a Jira project in several projects at once, a whole folder with Add all",
+                  "Settings: Hide the Jira button removes it from every project without Jira in one click"
+                ],
+                "fr": [
+                  "Le bouton Jira n’apparaît que dans les projets Squadron liés à un projet Jira : liez-en un et il apparaît, déliez-le et il disparaît",
+                  "Réglages : chaque projet lié liste ses projets Jira, ajoutés avec un champ de recherche et retirés avec ×",
+                  "Réglages : une recherche trouve un projet Jira ou Squadron, et affiche un projet Jira dans plusieurs projets d’un coup, tout un dossier avec Tout ajouter",
+                  "Réglages : Masquer le bouton Jira le retire d’un clic de tous les projets sans Jira"
+                ]
+              }
+            },
+            {
+              "version": "0.20.0",
+              "date": "2026-12-08",
+              "notes": {
+                "en": [
+                  "The comment reply field grows with what you type, up to 60% of the panel height"
+                ],
+                "fr": [
+                  "Le champ de réponse à un commentaire s’agrandit à mesure que vous écrivez, jusqu’à 60 % de la hauteur du panneau"
+                ]
+              }
+            },
+            {
+              "version": "0.19.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Mention someone in a comment reply: type @ to pick a member of the ticket's Jira project, who gets notified by Jira"
+                ],
+                "fr": [
+                  "Mentionnez quelqu’un dans une réponse à un commentaire : tapez @ pour choisir un membre du projet Jira du ticket, que Jira prévient"
+                ]
+              }
+            },
+            {
+              "version": "0.18.1",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Replying to a reply no longer fails with \"Jira answered 400\": it goes into the comment's thread, and Jira's own message shows when Jira refuses"
+                ],
+                "fr": [
+                  "Répondre à une réponse n’échoue plus avec « Jira answered 400 » : elle va dans le fil du commentaire, et le message de Jira s’affiche quand Jira refuse"
+                ]
+              }
+            },
+            {
+              "version": "0.18.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "Reply to a comment from the ticket: the ↩ button on a comment or a reply opens a box at the end of its thread",
+                  "A button on a read event in For you marks it as unread again"
+                ],
+                "fr": [
+                  "Répondre à un commentaire depuis le ticket : le bouton ↩ d’un commentaire ou d’une réponse ouvre une zone à la fin de son fil",
+                  "Un bouton sur un événement lu de Pour vous le remet en non lu"
+                ]
+              }
+            },
+            {
+              "version": "0.17.0",
+              "date": "2026-12-07",
+              "notes": {
+                "en": [
+                  "An option in the settings turns off the Done when that Haiku writes for a new agent and in Turn into an instruction"
+                ],
+                "fr": [
+                  "Une option des réglages désactive le critère de fin que Haiku écrit pour un nouvel agent et dans En faire une consigne"
+                ]
+              }
+            },
+            {
+              "version": "0.16.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "The For you list reads as a timeline by day: the person's photo, Assigned, Mentioned and Commented badges, the ticket key in Jira blue and the comment in a bubble, with the events of one person on one ticket a few minutes apart shown together"
+                ],
+                "fr": [
+                  "La liste Pour vous se lit comme un fil par jour : la photo de la personne, des badges Assigné, Mentionné et Commentaire, la clé du ticket en bleu Jira et le commentaire dans une bulle, et les événements d’une même personne sur un même ticket à quelques minutes d’écart sont réunis"
+                ]
+              }
+            },
+            {
+              "version": "0.15.1",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "The Jira page opened from Extensions also reopens on the ticket or tab you left"
+                ],
+                "fr": [
+                  "La page Jira ouverte depuis Extensions rouvre aussi sur le ticket ou l’onglet que vous aviez quitté"
+                ]
+              }
+            },
+            {
+              "version": "0.15.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "Images pasted in comments and in the description show inline; click one to open it",
+                  "Mentions of people show as tags, and Jira's *bold* and _italic_ are rendered",
+                  "The Jira panel reopens on the page you left: the ticket you were reading or the For you tab"
+                ],
+                "fr": [
+                  "Les images collées dans les commentaires et la description s’affichent ; un clic l’ouvre",
+                  "Les mentions de personnes s’affichent en étiquettes, et le *gras* et l’_italique_ de Jira sont interprétés",
+                  "Le panneau Jira rouvre sur la page que vous aviez quittée : le ticket que vous lisiez ou l’onglet Pour vous"
+                ]
+              }
+            },
+            {
+              "version": "0.14.0",
+              "date": "2026-12-04",
+              "notes": {
+                "en": [
+                  "Comments show as one card per thread with people's photos, long messages folded behind Show more",
+                  "Replies read in order, each reply to a reply quoting the message it answers; long threads fold their middle replies",
+                  "Searching the comments highlights every match, counts them and jumps between them with Enter and Shift+Enter",
+                  "The ticket's side column shows its fields in a two-column grid with photos, readable dates, and custom fields behind a button"
+                ],
+                "fr": [
+                  "Les commentaires s’affichent en une carte par fil avec la photo des personnes, les messages longs repliés derrière Afficher plus",
+                  "Les réponses se lisent dans l’ordre, chaque réponse à une réponse cite le message auquel elle répond ; les longs fils replient leurs réponses du milieu",
+                  "La recherche dans les commentaires surligne chaque résultat, les compte et passe de l’un à l’autre avec Entrée et Maj+Entrée",
+                  "La colonne d’informations du ticket présente ses champs sur deux colonnes, avec les photos, des dates lisibles et les champs personnalisés derrière un bouton"
+                ]
+              }
+            },
+            {
+              "version": "0.13.0",
+              "date": "2026-12-03",
+              "notes": {
+                "en": [
+                  "On the board, drag a ticket to another column to move it in Jira",
+                  "The board shows every column of the Jira board, empty ones included",
+                  "Columns keep Jira's order when a project follows several Jira boards whose column names differ only by case or accents",
+                  "While the sprint loads, the board, the list and the filters show the shape of their tickets instead of a spinner"
+                ],
+                "fr": [
+                  "Sur le tableau, glissez un ticket vers une autre colonne pour le déplacer dans Jira",
+                  "Le tableau affiche toutes les colonnes du tableau Jira, vides comprises",
+                  "Les colonnes gardent l’ordre de Jira quand un projet suit plusieurs tableaux Jira dont les noms de colonnes ne diffèrent que par la casse ou les accents",
+                  "Pendant le chargement du sprint, le tableau, la liste et les filtres montrent la forme de leurs tickets au lieu d’un indicateur de chargement"
+                ]
+              }
+            },
+            {
+              "version": "0.12.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "Hide Jira for this project, at the bottom of the panel's Jira projects page (⚙) and on the welcome screen of a project not linked to Jira, removes the Jira button from that project only",
+                  "Settings › Extensions › Jira lists the projects where Jira is hidden, each with Show",
+                  "Needs Squadron 0.75"
+                ],
+                "fr": [
+                  "Masquer Jira pour ce projet, en bas de la page des projets Jira du panneau (⚙) et sur l’écran d’accueil d’un projet non lié à Jira, retire le bouton Jira de ce seul projet",
+                  "Réglages › Extensions › Jira liste les projets où Jira est masqué, chacun avec Afficher",
+                  "Nécessite Squadron 0.75"
+                ]
+              }
+            },
+            {
+              "version": "0.11.0",
+              "date": "2026-12-02",
+              "notes": {
+                "en": [
+                  "A Squadron project not linked to Jira opens the Jira panel on a welcome screen that leads to its Jira projects",
+                  "The Jira page has a Projects tab: every Squadron project with its Jira projects, linked or changed in place",
+                  "Settings › Extensions › Jira lists every Squadron project too, with Link and Edit",
+                  "Jira projects are picked with switches",
+                  "A spinner and what is loading replace “Loading…”",
+                  "Needs Squadron 0.74"
+                ],
+                "fr": [
+                  "Un projet Squadron qui n’est pas lié à Jira ouvre le panneau Jira sur un écran d’accueil qui mène à ses projets Jira",
+                  "La page Jira a un onglet Projets : chaque projet Squadron avec ses projets Jira, à lier ou modifier sur place",
+                  "Réglages › Extensions › Jira liste aussi chaque projet Squadron, avec Lier et Modifier",
+                  "Les projets Jira se choisissent avec des interrupteurs",
+                  "Un indicateur de chargement et ce qui charge remplacent « Chargement… »",
+                  "Nécessite Squadron 0.74"
+                ]
+              }
+            },
+            {
+              "version": "0.10.0",
+              "date": "2026-12-01",
+              "notes": {
+                "en": [
+                  "From the Jira page of the Extensions menu, a ticket starts a new agent in its Squadron project, or goes to one of its open agents with ▾",
+                  "With nothing to show, For you and the Jira page say so in the middle of the page, with a link from Unread to the last 14 days"
+                ],
+                "fr": [
+                  "Depuis la page Jira du menu Extensions, un ticket lance un nouvel agent dans son projet Squadron, ou part vers l’un de ses agents ouverts avec ▾",
+                  "Quand il n’y a rien à afficher, Pour vous et la page Jira le disent au milieu de la page, avec un lien de Non lus vers les 14 derniers jours"
+                ]
+              }
+            }
+          ]
+        },
         {
           "version": "0.24.1",
           "commit": "ac6df7f61d743934e079dbb0c3789b246a4c5842",
@@ -8089,147 +9220,6 @@
                 ]
               }
             },
-            {
-              "version": "0.5.0",
-              "date": "2026-11-24",
-              "notes": {
-                "en": [
-                  "Once a ticket has agents, Launch agent becomes Agent ▾: launch a new agent or bring back one of the ticket's agents, and hover one to see its state, its branch and when it was launched",
-                  "Needs Squadron 0.52.0 and asks to see your agents and show them"
-                ],
-                "fr": [
-                  "Dès qu’un ticket a des agents, Lancer un agent devient Agent ▾ : lancez un nouvel agent ou reprenez un agent du ticket, et survolez-le pour voir son état, sa branche et quand il a été lancé",
-                  "Demande Squadron 0.52.0 et l’accès à vos agents pour les afficher"
-                ]
-              }
-            },
-            {
-              "version": "0.4.2",
-              "date": "2026-11-20",
-              "notes": {
-                "en": [
-                  "The current sprint shows the tickets of projects whose key is a JQL reserved word, such as MAX"
-                ],
-                "fr": [
-                  "Le sprint en cours affiche les tickets des projets dont la clé est un mot réservé du JQL, comme MAX"
-                ]
-              }
-            },
-            {
-              "version": "0.4.1",
-              "date": "2026-11-19",
-              "notes": {
-                "en": [
-                  "The filters of the panel stay as you set them when you switch conversation or reopen the panel"
-                ],
-                "fr": [
-                  "Les filtres du panneau restent tels que vous les avez réglés quand vous changez de conversation ou rouvrez le panneau"
-                ]
-              }
-            },
-            {
-              "version": "0.4.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "Test the connection before saving a Jira site, and see in the list whether each one works: connected as whom and how many projects, or why it fails",
-                  "Scrollbars in the panel take their own space instead of covering the filter counts"
-                ],
-                "fr": [
-                  "Testez la connexion avant d’enregistrer un site Jira, et voyez dans la liste si chacun marche : connecté en tant que qui et combien de projets, ou pourquoi il échoue",
-                  "Les barres de défilement du panneau prennent leur propre place au lieu de couvrir les compteurs des filtres"
-                ]
-              }
-            },
-            {
-              "version": "0.3.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The board and the list follow the columns of your Jira board, in its order, with the statuses each column holds",
-                  "Drag a column header to move it; Jira order puts them back",
-                  "The filters on the left of the board fold away and come back with the button next to the search",
-                  "Launch agent on a card is an outlined button with a sparkle, no longer an arrow"
-                ],
-                "fr": [
-                  "Le tableau et la liste suivent les colonnes de votre board Jira, dans son ordre, avec les statuts que chaque colonne regroupe",
-                  "Glissez l’en-tête d’une colonne pour la déplacer ; Ordre de Jira les remet en place",
-                  "Les filtres à gauche du tableau se replient et reviennent avec le bouton à côté de la recherche",
-                  "Lancer un agent, sur une carte, est un bouton à contour avec une étincelle, plus une flèche"
-                ]
-              }
-            },
-            {
-              "version": "0.2.0",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The Jira logo on the extension and on the Jira button of each agent",
-                  "Board: the open sprint in a column per status, with filters by project, assignee, status, type, priority and epic",
-                  "Launch agent opens the New agent window filled by Haiku from the ticket, with the fields it reads to check or uncheck",
-                  "The ticket shows its fields beside its description when the panel is wide, and its comments can be searched and sorted"
-                ],
-                "fr": [
-                  "Le logo Jira sur l’extension et sur le bouton Jira de chaque agent",
-                  "Tableau : le sprint en cours en une colonne par statut, avec des filtres par projet, assigné, statut, type, priorité et epic",
-                  "Lancer un agent ouvre la fenêtre Nouvel agent remplie par Haiku à partir du ticket, avec les champs qu’il lit à cocher ou décocher",
-                  "Le ticket montre ses champs à côté de sa description quand le panneau est large, et ses commentaires se cherchent et se trient"
-                ]
-              }
-            },
-            {
-              "version": "0.1.1",
-              "date": "2026-11-16",
-              "notes": {
-                "en": [
-                  "The API token field links to the Atlassian page that creates it, and says to pick the token without scopes"
-                ],
-                "fr": [
-                  "Le champ du jeton d’API mène à la page Atlassian qui le crée, et indique de prendre le jeton sans portées"
-                ]
-              }
-            },
-            {
-              "version": "0.1.0",
-              "date": "2026-11-13",
-              "notes": {
-                "en": [
-                  "The open sprint of the Jira projects of a Squadron project in a panel next to the agent",
-                  "A ticket goes into your message, or Haiku turns it into an instruction",
-                  "Attachments open in their app",
-                  "Agents get jira_ticket, jira_sprint and jira_search"
-                ],
-                "fr": [
-                  "Le sprint en cours des projets Jira d’un projet Squadron, dans un panneau à côté de l’agent",
-                  "Un ticket va dans votre message, ou Haiku en fait une consigne",
-                  "Les pièces jointes s’ouvrent dans leur application",
-                  "Les agents disposent de jira_ticket, jira_sprint et jira_search"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "version": "0.5.0",
-          "commit": "151cf346a23ea8cb96fdf813d2b23cc2b2103ac3",
-          "archive": "https://github.com/akki-team/squadron-extensions/releases/download/jira-0.5.0/jira-0.5.0.tar.gz",
-          "sha256": "f7af6837054222ca75df1e03f78ac34a69ec4931011bc987ae40b312b283a980",
-          "squadron": ">=0.52.0",
-          "permissions": {
-            "exec": [
-              "claude",
-              "git"
-            ],
-            "network": [
-              "api.media.atlassian.com"
-            ],
-            "agents": [
-              "read",
-              "activity",
-              "show"
-            ]
-          },
-          "changelog": [
             {
               "version": "0.5.0",
               "date": "2026-11-24",
