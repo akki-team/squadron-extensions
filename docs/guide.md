@@ -599,6 +599,24 @@ fn on_event(name: String, _agent: Option<Agent>, data: String) {
 }
 ```
 
+### Pasting an image
+
+On Linux, WebKitGTK fires `paste` in the page on Ctrl+V, but `event.clipboardData` is empty, with no types and no items, when the clipboard holds only an image, such as a screenshot. `squadron.clipboard()` returns a promise of that image, `{ mime: 'image/png', data }` with `data` the PNG in base64, or `null`. It works in a panel, a page of `header.pages`, a panel in its own window and the settings page.
+
+The clipboard is never readable at will: Squadron answers only within 2 s of a Ctrl+V the user pressed in Squadron, once per keypress, and only while the page's frame holds the focus. Any other call gets `null`. Paste in the context menu and Shift+Insert do not count. On other systems it always answers `null`: read `event.clipboardData` first, and call `squadron.clipboard()` only when it holds no file and no text. WebKitGTK still inserts the image itself in a `contenteditable`, so call `event.preventDefault()` before inserting it yourself:
+
+```js
+addEventListener('paste', async (event) => {
+  const data = event.clipboardData
+  if ([...data.items].some((i) => i.kind === 'file') || data.getData('text/plain')) return
+  event.preventDefault()
+  const image = await squadron.clipboard()
+  if (image) insert(`data:${image.mime};base64,${image.data}`)
+})
+```
+
+Since Squadron 0.94.0, with no API change: declare `"squadron": ">=0.94.0"`, since in an older Squadron the promise never settles.
+
 ### Opening a page from a panel
 
 `host::page_open` opens one of the extension's `header.pages` items from a click in its panel, for example a "New connection" button in a project's panel that opens the page where the connections of every project are kept. Since API 1.29.0, Squadron 0.81.0, so declare `"squadron": ">=0.81.0"`.
